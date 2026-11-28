@@ -141,6 +141,18 @@ test.describe('Landing page', () => {
     await expect(inFocus(page)).toHaveText('Saturn');
   });
 
+  test('opens the world shown when the arrow keys are used from a world, then Enter @REQ LAND-011', async ({ page }) => {
+    // Focus has to travel with the row. Left on the Sun, Enter would act on
+    // the Sun, which is no longer the world on show.
+    await page.locator('.stage[data-world="sun"]').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(inFocus(page)).toHaveText('Mercury');
+    await atRest(page, 'mercury');
+    await expect(page.locator('.stage[data-world="mercury"]')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/solar-system\.dc\.html#3$/);
+  });
+
   // With motion reduced the row jumps, and the press that began on a waiting
   // world ends on nothing. With motion allowed the row glides, the press lands,
   // and only the page's own handling keeps the visitor from being sent away.

@@ -103,6 +103,10 @@ of the route, gets the same link, so the walk does not stop at a dead end.
 - **It works without its script.** Every world is visible and every link works
   with scripting off. The script adds the focus on the middle world, the arrows
   and the index, and those are hidden until it has run.
+- **Keyboard focus travels with the row.** Arrow keys pressed from a world
+  move focus to the world that comes into the middle, so Enter opens the one
+  on show. Review of the first version found that it did not: focus stayed on
+  the world left behind, and Enter sent the row back to it.
 - **No motion of its own.** No canvas, no keyframe animation, no parallax. The
   only transitions answer something the visitor did.
 - **Kept:** the `1`, `2` and `3` keys open the decks. The route section keeps
@@ -172,9 +176,9 @@ Added to `docs/specs/journeys.spec.md`:
 
 - Whether the page should say anything about how long the walk takes.
 - None of this has been tried on a real phone, or in Safari or Firefox. The
-  arrow keys are the case to check there: in Chromium the browser moves a
-  snapping row one stop per key press by itself, and the page's own handler,
-  which is there for browsers that do not, cannot be told apart from it.
+  arrow keys are the case to check there. With the row itself in focus,
+  Chromium moves a snapping row one stop per key press by itself, so the
+  page's own handler is only exercised by the test that starts from a world.
 
 ## Rollout and migration
 

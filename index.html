@@ -481,8 +481,14 @@
   next.addEventListener('click', function () { go(current + 1); });
   ticks.forEach(function (tick, index) { tick.addEventListener('click', function () { go(index); }); });
   track.addEventListener('keydown', function (event) {
-    if (event.key === 'ArrowRight') { event.preventDefault(); go(current + 1); }
-    if (event.key === 'ArrowLeft') { event.preventDefault(); go(current - 1); }
+    var step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    var target = Math.max(0, Math.min(stages.length - 1, current + step));
+    go(target);
+    /* Focus travels with the row, so that Enter opens the world now on show
+       and not the one the visitor has just left. */
+    if (stages.indexOf(document.activeElement) !== -1) stages[target].focus({ preventScroll: true });
   });
   /* A world waiting at the edge comes to the middle first. Only the one in
      focus opens its slide. */

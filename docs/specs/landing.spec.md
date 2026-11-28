@@ -51,6 +51,10 @@ which rebuilt the page, and `LAND-002` was revised by it: Sol left the navigatio
 Before it the page linked to Sol in three places, the first of them above
 everything the site itself has to show.
 
+`LAND-011` covers a case review found in the first version: arrow keys pressed from
+a world moved the row and left keyboard focus behind, so Enter acted on the world
+the visitor had just left. Focus travels with the row.
+
 `LAND-013` records a failure. A version of the row sized its worlds by the height of
 the window, and inside a short embedded frame they were drawn 63 px wide. Nothing on
 the page is sized by that height now.
