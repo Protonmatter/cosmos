@@ -62,12 +62,12 @@ h2 { font-size: clamp(40px, 5vw, 76px); }
 
 /* The opening: the same portrait the reader chose on the landing page, then the question. */
 .world { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.world .disc { --w: clamp(220px, 16vw + 200px, 460px); width: var(--w); aspect-ratio: 1; mix-blend-mode: lighten;
+.world .disc { --w: min(clamp(220px, 16vw + 200px, 460px), calc(100vw / var(--zoom, 1))); width: var(--w); aspect-ratio: 1; mix-blend-mode: lighten;
   /* The Sun's and Saturn's canvases are drawn larger by --zoom, as on the landing row; make room for the overflow. */
   margin-block: calc((var(--zoom, 1) - 1) * var(--w) / 2); }
 .world .disc img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--zoom, 1)); }
 /* Saturn is drawn across its rings on a canvas twice as wide as tall, as on the landing row. */
-.world .disc.wide { --w: clamp(300px, 22vw + 280px, 640px); aspect-ratio: 2; margin-block: calc((var(--zoom, 1) - 1) * var(--w) / 4); }
+.world .disc.wide { --w: min(clamp(300px, 22vw + 280px, 640px), calc(100vw / var(--zoom, 1))); aspect-ratio: 2; margin-block: calc((var(--zoom, 1) - 1) * var(--w) / 4); }
 .world .name { font-family: var(--heading); font-size: clamp(44px, 5.2vw, 76px); line-height: 1; letter-spacing: -.02em; margin: 6px 0 10px; }
 .world .fact { font-size: 15px; color: var(--ink-2); font-feature-settings: 'tnum'; }
 .world .fact i { font-style: normal; color: var(--ink-3); }
@@ -139,7 +139,8 @@ dialog::backdrop { background: rgba(0,0,0,.92); }
 .viewport img.native { max-height: none; max-width: none; }
 
 /* Present: the same scene, composed in 16:9. */
-.present .top, .present .outline, .present .world, .present .endlinks { display: none !important; }
+/* The top bar stays: it holds Exit presentation, the only way back for a reader without a keyboard. */
+.present .outline, .present .world, .present .endlinks { display: none !important; }
 .present main { width: min(100%, calc((100dvh - 6rem) * 16 / 9)); margin: auto; }
 .present .scene { aspect-ratio: 16 / 9; padding-block: 3%; }
 .present .plate img { height: min(70dvh, 38vw); }
@@ -161,8 +162,9 @@ dialog::backdrop { background: rgba(0,0,0,.92); }
   .scene > .copy, .scene > .evidence { padding: 0 var(--pad); }
   .scene > .evidence { margin-top: 36px; }
   .plate { width: 100%; }
-  .plate img { width: 100%; height: auto; max-height: 82vh;
-    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 16%, #000 86%, transparent); mask-image: linear-gradient(0deg, transparent 0, #000 16%, #000 86%, transparent); }
+  .plate img { width: auto; height: auto; max-width: 100%; max-height: 82vh; margin-inline: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent 0, #000 16%, #000 86%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent 0, #000 16%, #000 86%, transparent); mask-composite: intersect; }
   .scene > figure:not(.evidence) figcaption, .scene > figure:not(.evidence) .credit { width: auto; margin: 0 var(--pad); text-align: left; }
   .scene > figure:not(.evidence) .credit { margin-bottom: 28px; }
   .chapter-nav .progress { display: none; }
@@ -175,7 +177,7 @@ dialog::backdrop { background: rgba(0,0,0,.92); }
   .top nav a, .top nav button { font-size: 11px; letter-spacing: .1em; }
 }
 @media (max-height: 530px) and (orientation: landscape) {
-  .plate img { height: 78vh; }
+  .plate img { max-height: 78vh; }
   h1 { font-size: clamp(36px, 5vw, 56px); }
 }
 @media (prefers-reduced-motion: reduce) {

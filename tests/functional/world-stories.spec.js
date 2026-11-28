@@ -171,3 +171,47 @@ for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) 
     });
   });
 }
+
+test('presentation keeps a pointer-reachable way back to reading @REQ STORY-002', async ({ page }) => {
+  // A touch-only reader has no Escape key: the control that entered presentation must stay on screen.
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/stories/mars.html');
+  await page.getByRole('button', { name: 'Present' }).click();
+  await expect(page.locator('body')).toHaveClass(/present/);
+  const exit = page.getByRole('button', { name: 'Exit presentation' });
+  await expect(exit).toBeVisible();
+  await exit.click();
+  await expect(page.locator('body')).not.toHaveClass(/present/);
+});
+
+test('every story opening fits 320 CSS pixels without sideways scrolling @REQ STORY-003', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const world of worlds) {
+    await page.goto(`/stories/${world}.html`);
+    await page.locator('.scene:visible .world img').evaluate(img => img.decode());
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), world).toBeLessThanOrEqual(320);
+  }
+});
+
+// Scientific photographs are measurements: at no layout may one be stretched or squeezed.
+for (const size of [{ width: 1440, height: 900 }, { width: 1024, height: 1366 }, { width: 740, height: 390 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
+  test(`story photographs keep their proportions at ${size.width} × ${size.height} @REQ STORY-008`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(size);
+    for (const world of worlds) {
+      await page.goto(`/stories/${world}.html`);
+      const ids = await page.locator('.scene').evaluateAll(scenes => scenes.filter(s => s.querySelector('.plate img')).map(s => s.id));
+      for (const id of ids) {
+        await page.goto(`/stories/${world}.html#${id}`);
+        const shape = await page.locator(`#${id} .plate img`).evaluate(async img => {
+          await img.decode();
+          const box = img.getBoundingClientRect();
+          return { drawn: box.width / box.height, recorded: img.naturalWidth / img.naturalHeight, fit: getComputedStyle(img).objectFit };
+        });
+        // object-fit: contain would keep the pixels in proportion inside a wrong box, but then the
+        // box's edges, not the photograph's, would meet the fade; so the box itself must match.
+        expect(Math.abs(shape.drawn / shape.recorded - 1), `${world}#${id}: ${JSON.stringify(shape)}`).toBeLessThanOrEqual(0.015);
+      }
+    }
+  });
+}

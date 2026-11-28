@@ -37,7 +37,7 @@ The stories are the next step of the walk that [RFC 0009](0009-the-landing-page.
 
 - **One set of tokens.** `stories/reader.css` declares the landing page's ground, ink, gold, rules and type, copied from `index.html` rather than shared, so that the landing page stays one file. `STORY-006` holds the two equal.
 - **The opening is the portrait the reader chose.** Each story opens on the same drawing from `site/worlds/`, with the same label, name and size line as on the landing row. Below it, the question and the first photograph.
-- **Photographs are never framed.** Each sits beside its copy, never under it, runs to the edge of the window and fades to black on its other sides. Colours inside the frame are left as published, and the inspector still shows the whole image. `STORY-007` checks the rendered edges at 1440 and 390 CSS pixels.
+- **Photographs are never framed.** Each sits beside its copy, never under it, runs to the edge of the window and fades to black on its other sides. Colours inside the frame are left as published, and the inspector still shows the whole image. `STORY-007` checks the rendered edges at 1440 and 390 CSS pixels, and `STORY-008` that no layout stretches or squeezes a photograph: on phones and upright tablets each is bounded on both axes and fades on every side.
 - **Diagrams lose their card.** A gold label, the diagram on black and hairline rows.
 - **Navigation is the landing's.** The chapters are a hairline rail with a gold mark, segments on a phone. Back is a round arrow, Next chapter the gold pill. The end of a story hands on to its related world with that world's portrait, as the route's "then" joins one leg to the next.
 
