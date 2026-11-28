@@ -1,0 +1,197 @@
+/* World stories, in the landing page's design (RFC 0009): true black, Cormorant
+   headings over Lora, one gold, hairlines, pills. The tokens below are copied from
+   index.html and must stay equal to it. Photographs are never framed: their edges
+   fade into the black, and their colours inside the frame are left as published. */
+:root {
+  color-scheme: dark;
+  --bg: #000; --ink: #f0ece5; --ink-2: #c9c2b6; --ink-3: #958e82;
+  --line: rgba(240,236,229,.16); --gold: #e1ad66;
+  --heading: 'Cormorant Garamond', Georgia, serif; --body: 'Lora', Georgia, serif;
+  --pad: clamp(20px, 4.4vw, 72px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+h1, h2, h3, p, figure, dl, dd, ol { margin: 0; }
+[hidden], .js-only { display: none !important; }
+.enhanced .js-only:not([hidden]) { display: inline-flex !important; }
+.skip { position: absolute; top: -100px; left: 8px; padding: 12px; background: #111; z-index: 5; }
+.skip:focus { top: 5px; }
+.kicker, .eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+
+/* The top bar is the landing's: a wordmark and a few quiet words, no rule. */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 14px var(--pad) 0; }
+.top .home { font-family: var(--heading); font-size: 26px; display: inline-flex; align-items: baseline; gap: .55em; min-height: 44px; align-items: center; }
+.top .home small { font-family: var(--body); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+.top nav { display: flex; align-items: center; gap: 4px clamp(14px, 2.6vw, 30px); flex-wrap: wrap; }
+.top nav a, .top nav button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 12px var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.top nav a:hover, .top nav button:hover { color: var(--ink); }
+.top nav button[aria-pressed="true"] { color: var(--gold); }
+
+/* Chapters: the landing's hairline index, one segment per chapter. Plain anchors. */
+.outline { margin: 10px var(--pad) 0; }
+.outline summary { display: none; }
+.outline ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 10px; counter-reset: ch; }
+.outline li { counter-increment: ch; min-width: 0; }
+.outline a { position: relative; display: block; min-height: 44px; padding: 14px 0 6px; font-size: 13px; line-height: 1.3; color: var(--ink-3); transition: color .25s; }
+.outline a::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
+.outline a::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.outline a span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.outline a span::before { content: counter(ch, decimal-leading-zero); display: block; font-size: 11px; letter-spacing: .16em; margin-bottom: 2px; }
+.outline a:hover { color: var(--ink); }
+.outline a[aria-current] { color: var(--gold); }
+.outline a[aria-current]::after { transform: scaleX(1); }
+
+main { display: block; }
+/* With scripting on, no chapter is laid out until reader.js has chosen one, so that no other
+   chapter's photograph, and not the ending's portrait, is fetched first (STORY-005). The class is set
+   by one line in the head, which takes it off again if reader.js never runs. */
+.reading:not(.enhanced) .scene, .reading:not(.enhanced) .endlinks { display: none; }
+.scene { padding: clamp(36px, 5vw, 80px) 0 clamp(40px, 5vw, 80px); }
+.copy { min-width: 0; }
+h1, h2 { font-family: var(--heading); font-weight: 400; letter-spacing: -.022em; line-height: .98; margin: .14em 0 .2em -.03em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6.3vw, 96px); }
+h2 { font-size: clamp(40px, 5vw, 76px); }
+.question { font-family: var(--heading); font-style: italic; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.18; color: var(--gold); margin-bottom: .7em; text-wrap: balance; }
+.prose { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; color: var(--ink-2); max-width: 34em; text-wrap: pretty; }
+.source { margin-top: 20px; font-size: 13px; color: var(--ink-3); }
+.source a { border-bottom: 1px solid var(--line); padding: 6px 0 2px; display: inline-block; }
+.source a:hover { color: var(--ink); }
+
+/* The opening: the same portrait the reader chose on the landing page, then the question. */
+.world { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.world .disc { --w: min(clamp(220px, 16vw + 200px, 460px), calc(100vw / var(--zoom, 1))); width: var(--w); aspect-ratio: 1; mix-blend-mode: lighten;
+  /* The Sun's and Saturn's canvases are drawn larger by --zoom, as on the landing row; make room for the overflow. */
+  margin-block: calc((var(--zoom, 1) - 1) * var(--w) / 2); }
+.world .disc img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--zoom, 1)); }
+/* Saturn is drawn across its rings on a canvas twice as wide as tall, as on the landing row. */
+.world .disc.wide { --w: min(clamp(300px, 22vw + 280px, 640px), calc(100vw / var(--zoom, 1))); aspect-ratio: 2; margin-block: calc((var(--zoom, 1) - 1) * var(--w) / 4); }
+.world .name { font-family: var(--heading); font-size: clamp(44px, 5.2vw, 76px); line-height: 1; letter-spacing: -.02em; margin: 6px 0 10px; }
+.world .fact { font-size: 15px; color: var(--ink-2); font-feature-settings: 'tnum'; }
+.world .fact i { font-style: normal; color: var(--ink-3); }
+.world .fact i::before { content: '·'; margin: 0 .6em; }
+.scene.opening > .world { grid-column: 1 / -1; grid-row: 1; margin-bottom: clamp(8px, 2vw, 32px); }
+
+/* Photographs: the route panel. On black, edges feathered away, the copy beside the photograph and
+   never over it, so no word hides part of an observation. The photograph runs to the window's edge. */
+.scene:has(> figure:not(.evidence)) { --gap: clamp(24px, 3.4vw, 56px); display: grid; grid-template-columns: max(0px, calc(var(--pad) - var(--gap))) minmax(0, 34rem) minmax(0, 1fr); column-gap: var(--gap); align-items: center; }
+.scene:has(> figure:not(.evidence)) > .copy { grid-column: 2; grid-row: 1; position: relative; z-index: 1; }
+.scene > figure:not(.evidence) { grid-column: 3; grid-row: 1; display: grid; justify-items: end; min-width: 0; }
+.scene.opening:has(> figure:not(.evidence)) > .copy, .scene.opening:has(> figure:not(.evidence)) > figure:not(.evidence) { grid-row: 2; }
+.plate { display: block; width: fit-content; max-width: 100%; position: relative; cursor: zoom-in; }
+.plate img { display: block; width: auto; height: auto; max-width: 100%; max-height: clamp(460px, 54vw, 820px);
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 50%, #000 50%, transparent 100%), linear-gradient(180deg, transparent 0, #000 20%, #000 82%, transparent 100%); -webkit-mask-composite: source-in; mask-image: radial-gradient(ellipse 100% 100% at 100% 50%, #000 50%, transparent 100%), linear-gradient(180deg, transparent 0, #000 20%, #000 82%, transparent 100%); mask-composite: intersect; }
+.plate::after { content: 'Inspect'; position: absolute; right: var(--pad); top: 18px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .2s; }
+.plate:hover::after, .plate:focus-visible::after { opacity: 1; }
+.plate:focus-visible { outline-offset: -6px; }
+.scene > figure:not(.evidence) figcaption, .scene > figure:not(.evidence) .credit { width: min(100%, 34rem); margin-right: var(--pad); text-align: right; }
+figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.credit { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--ink-3); }
+.credit a { border-bottom: 1px solid var(--line); }
+
+/* Evidence: no card. A gold label, the diagram on the black, and hairline rows. */
+.scene:has(> .evidence) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(28px, 5vw, 96px); padding-inline: var(--pad); }
+.evidence > figcaption { margin: 0 0 18px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.evidence svg { display: block; width: 100%; max-height: 240px; margin: 0 0 22px; }
+.evidence svg text { font: 13px var(--body); fill: var(--ink-2); }
+.evidence dl { border-top: 1px solid var(--line); }
+.evidence dl > div { display: grid; grid-template-columns: minmax(7rem, .7fr) minmax(0, 1.3fr); gap: 1rem; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.evidence dt { font-family: var(--heading); font-size: 24px; line-height: 1.15; color: var(--ink); }
+.evidence dd { color: var(--ink-2); align-self: center; }
+.leader { stroke: var(--ink-3); stroke-width: 1.6; fill: none; }
+.ray { stroke: var(--gold); stroke-width: 2.5; fill: none; }
+
+/* Moving on: the landing's round arrows either side of where you are, and the gold pill. */
+.chapter-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 var(--pad); padding: 22px 0; border-top: 1px solid var(--line); }
+.chapter-nav .progress { flex: 1; text-align: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+.chapter-nav .previous { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 20px; }
+.chapter-nav .previous:hover { border-color: var(--gold); color: var(--gold); }
+.chapter-nav .next { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 999px; background: var(--gold); color: #120d05; font-family: var(--heading); font-size: 21px; font-weight: 600; line-height: 1; transition: transform .2s, background .2s; }
+.chapter-nav .next:hover { background: #efc283; transform: translateX(3px); }
+
+/* The end of a story hands on, the way the route's "then" joins one leg to the next. */
+.endlinks { margin: 0 var(--pad); padding: clamp(40px, 6vw, 90px) 0 clamp(60px, 7vw, 110px); border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
+.onward { display: grid; grid-template-columns: clamp(120px, 14vw, 200px) auto; align-items: center; gap: clamp(16px, 2.6vw, 40px); }
+.onward img { display: block; width: 100%; height: auto; mix-blend-mode: lighten; }
+.onward.wide { grid-template-columns: clamp(200px, 22vw, 340px) auto; }
+.onward b { display: block; font-family: var(--heading); font-weight: 400; font-size: clamp(40px, 4.6vw, 68px); line-height: 1; letter-spacing: -.02em; margin: 8px 0 6px; }
+.onward .what { color: var(--ink-2); }
+.onward .pill { display: inline-block; margin-top: 16px; padding: 10px 20px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-family: var(--heading); font-size: 19px; line-height: 1; transition: background .2s, color .2s; }
+.onward:hover .pill, .onward:focus-visible .pill { background: var(--gold); color: #120d05; }
+.also { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.also a { font-size: 14px; color: var(--ink-2); padding: 10px 0 2px; border-bottom: 1px solid var(--line); }
+.also a:hover { color: var(--ink); }
+.back { font-size: 14px; color: var(--ink-3); border-bottom: 1px solid var(--line); padding: 10px 0 2px; }
+.back:hover { color: var(--ink); }
+
+/* The image inspector, on black, with pill controls. */
+dialog { width: min(96vw, 1400px); max-height: 94dvh; padding: 16px; background: #000; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+dialog::backdrop { background: rgba(0,0,0,.92); }
+.viewer-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.viewer-tools button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: 14px var(--body); cursor: pointer; }
+.viewer-tools button:hover, .viewer-tools button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.viewer-tools a { margin-inline: auto 4px; font-size: 13px; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+.zoom-status { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
+.viewport { overflow: auto; max-height: 70dvh; margin: 10px 0; background: #000; }
+.viewport img { display: block; max-height: 68dvh; max-width: 100%; margin: auto; }
+.viewport img.native { max-height: none; max-width: none; }
+
+/* Present: the same scene, composed in 16:9. */
+/* The top bar stays: it holds Exit presentation, the only way back for a reader without a keyboard. */
+.present .outline, .present .world, .present .endlinks { display: none !important; }
+.present main { width: min(100%, calc((100dvh - 6rem) * 16 / 9)); margin: auto; }
+.present .scene { aspect-ratio: 16 / 9; padding-block: 3%; }
+/* Bounded, never fixed, so a wide photograph capped by its column shrinks in both directions. */
+.present .plate img { max-height: min(70dvh, 38vw); }
+
+/* Phones and upright tablets: one column, the photograph first, fading into the copy. */
+@media (max-width: 820px), (orientation: portrait) and (max-width: 1100px) {
+  body { font-size: 16px; }
+  .outline ol { gap: 0 4px; }
+  .outline a { font-size: 0; padding: 12px 0; }
+  .outline a span::before { display: none; }
+  .outline a::before, .outline a::after { top: 50%; height: 2px; border-radius: 2px; }
+  .scene.opening > .world { order: -2; margin-bottom: 28px; }
+  .also { align-items: flex-start; }
+  .onward, .onward.wide { grid-template-columns: minmax(0, 120px) auto; }
+  .onward.wide { grid-template-columns: minmax(0, 170px) auto; }
+  .scene:has(> figure:not(.evidence)), .scene:has(> .evidence) { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-inline: 0; }
+  .scene > figure:not(.evidence) { order: -1; justify-items: stretch; }
+  .opening > figure:not(.evidence) { order: 2; margin-top: 36px; }
+  .scene > .copy, .scene > .evidence { padding: 0 var(--pad); }
+  .scene > .evidence { margin-top: 36px; }
+  .plate { width: 100%; }
+  .plate img { width: auto; height: auto; max-width: 100%; max-height: 82vh; margin-inline: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent 0, #000 16%, #000 86%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent 0, #000 16%, #000 86%, transparent); mask-composite: intersect; }
+  .scene > figure:not(.evidence) figcaption, .scene > figure:not(.evidence) .credit { width: auto; margin: 0 var(--pad); text-align: left; }
+  .scene > figure:not(.evidence) .credit { margin-bottom: 28px; }
+  .chapter-nav .progress { display: none; }
+  .present main { width: 100%; }
+  .present .scene { aspect-ratio: auto; }
+}
+@media (max-width: 35em) {
+  .evidence dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .top nav { gap: 0 14px; }
+  .top nav a, .top nav button { font-size: 11px; letter-spacing: .1em; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .plate img { max-height: 78vh; }
+  h1 { font-size: clamp(36px, 5vw, 56px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .outline a::after, .chapter-nav .next, .plate::after { transition: none; }
+  .chapter-nav .next:hover { transform: none; }
+}
+@media print {
+  :root { color-scheme: light; --bg: #fff; --ink: #000; --ink-2: #222; --ink-3: #333; --gold: #513812; --line: #bbb; }
+  .top, .outline, .chapter-nav, .endlinks, .skip, dialog, .js-only, .plate::after { display: none !important; }
+  .scene, .scene[hidden] { display: block !important; break-after: page; padding: 1cm; }
+  .world .disc { width: 6cm; mix-blend-mode: normal; }
+  figure { margin-top: .5cm; break-inside: avoid; }
+  .plate img { height: 8cm; -webkit-mask-image: none; mask-image: none; }
+  .plate img:not(.print-ready) { content: var(--print-photo, normal); }
+  h1, h2 { font-size: 28pt; }
+}

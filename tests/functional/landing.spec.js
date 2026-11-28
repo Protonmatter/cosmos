@@ -76,7 +76,7 @@ test.describe('Landing page', () => {
 
   test('names the deck each card opens @REQ LAND-007', async ({ page }) => {
     const named = {
-      'solar-system.dc.html': /Sun and its planets/,
+      'solar-system.dc.html': /Solar System Atlas/,
       'the-moons.dc.html': /moons/i,
       'junocam-deck.dc.html': /Jupiter/,
     };
@@ -100,14 +100,14 @@ test.describe('Landing page', () => {
     await expect(page.locator('a[href*="github.com/Protonmatter/sol"]')).toHaveCount(0);
   });
 
-  test('shows ten worlds in order, each a photograph and a door to its slide @REQ LAND-010', async ({ page }) => {
+  test('shows ten worlds in order, each a photograph and a door to its story @REQ LAND-010', async ({ page }) => {
     const stages = page.locator('.track .stage');
     await expect(stages).toHaveCount(WORLDS.length);
     for (let index = 0; index < WORLDS.length; index += 1) {
       const stage = stages.nth(index);
       await expect(stage.locator('.name')).toHaveText(WORLDS[index]);
-      // The Sun is the deck's second slide, and the rest follow in order.
-      await expect(stage).toHaveAttribute('href', `solar-system.dc.html#${index + 2}`);
+      // The separate atlas keeps its original numbered deep links.
+      await expect(stage).toHaveAttribute('href', `stories/${WORLDS[index].replace(/^The /, '').toLowerCase()}.html`);
       await stage.scrollIntoViewIfNeeded();
       // naturalWidth is divided by the density the sizes attribute implies, so
       // decode the chosen file itself to learn how many pixels it really holds.
@@ -124,7 +124,7 @@ test.describe('Landing page', () => {
     }
   });
 
-  test('moves the focus along the worlds by arrow, key and name @REQ LAND-011', async ({ page }) => {
+  test('moves the focus along the worlds by arrow and key @REQ LAND-011', async ({ page }) => {
     await expect(inFocus(page)).toHaveText('Sun');
     await expect(page.getByRole('button', { name: 'Previous world' })).toBeDisabled();
 
@@ -137,8 +137,7 @@ test.describe('Landing page', () => {
     await page.keyboard.press('ArrowLeft');
     await expect(inFocus(page)).toHaveText('Mercury');
 
-    await page.locator('.tick', { hasText: 'Saturn' }).click();
-    await expect(inFocus(page)).toHaveText('Saturn');
+    await expect(page.getByRole('navigation', { name: 'World stories' }).getByRole('link', { name: 'Saturn' })).toHaveAttribute('href', 'stories/saturn.html');
   });
 
   test('opens the world shown when the arrow keys are used from a world, then Enter @REQ LAND-011', async ({ page }) => {
@@ -150,35 +149,50 @@ test.describe('Landing page', () => {
     await atRest(page, 'mercury');
     await expect(page.locator('.stage[data-world="mercury"]')).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/solar-system\.dc\.html#3$/);
+    await expect(page).toHaveURL(/stories\/mercury\.html$/);
   });
 
-  // With motion reduced the row jumps, and the press that began on a waiting
-  // world ends on nothing. With motion allowed the row glides, the press lands,
-  // and only the page's own handling keeps the visitor from being sent away.
+  test('Tab centres an already visible portrait and arrows advance from keyboard focus @REQ LAND-011', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.locator('#world-sun').focus();
+    await page.keyboard.press('Tab');
+    const mercury = page.locator('#world-mercury');
+    await expect(mercury).toBeFocused();
+    await expect(inFocus(page)).toHaveText('Mercury');
+    await atRest(page, 'mercury');
+    await expect(mercury.locator('.plate')).toHaveCSS('opacity', '1');
+    await expect(mercury).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#world-venus')).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(inFocus(page)).toHaveText('Mercury');
+  });
+
+  test('Back restores the most recent story after returning through an older world fragment @REQ LAND-011', async ({ page }) => {
+    await page.goto('/stories/mars.html');
+    await page.getByRole('link', { name: /^Cosmos\s+Worlds$/ }).click();
+    await expect(inFocus(page)).toHaveText('Mars');
+    await page.locator('.tick[href="stories/neptune.html"]').click();
+    await expect(page).toHaveURL(/stories\/neptune\.html$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#world-neptune$/);
+    await expect(inFocus(page)).toHaveText('Neptune');
+    await page.reload();
+    await expect(inFocus(page)).toHaveText('Neptune');
+    await page.goForward();
+    await expect(page).toHaveURL(/stories\/neptune\.html$/);
+  });
+
   for (const motion of ['reduce', 'no-preference']) {
-    test(`brings a waiting world into focus without leaving, motion ${motion} @REQ LAND-011`, async ({ page }) => {
+    test(`one activation opens an off-centre world with motion ${motion} @REQ LAND-011`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: motion });
       await page.goto('/');
-      await page.locator('.tick', { hasText: 'Saturn' }).click();
-      await expect(inFocus(page)).toHaveText('Saturn');
-      await atRest(page, 'saturn');
-
-      // The request is what is counted: a page that is leaving still answers
-      // to its old address for a moment.
-      let leaving = 0;
-      const count = (request) => { if (request.isNavigationRequest()) leaving += 1; };
-      page.on('request', count);
-      await page.locator('.stage[data-world="uranus"] img').click();
-      await expect(inFocus(page)).toHaveText('Uranus');
-      await atRest(page, 'uranus');
-      expect(leaving).toBe(0);
-      await expect(page).toHaveURL(/\/(index\.html)?$/);
-      page.off('request', count);
-
-      // Chosen again, now that it is in focus, it opens its slide.
-      await page.locator('.stage[data-world="uranus"] .enter').click();
-      await expect(page).toHaveURL(/solar-system\.dc\.html#10$/);
+      await page.locator('.stage[data-world="mercury"] img').click();
+      await expect(page).toHaveURL(/stories\/mercury\.html$/);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Firelight and Permanent Shadow');
+      await page.goBack();
+      await expect(inFocus(page)).toHaveText('Mercury');
     });
   }
 
@@ -291,7 +305,7 @@ test.describe('Landing page without scripting', () => {
     }
     // Nothing is offered that only a script could make work.
     await expect(page.locator('.step').first()).toBeHidden();
-    await expect(page.locator('.index')).toBeHidden();
+    await expect(page.locator('.index a')).toHaveCount(10);
   });
 });
 

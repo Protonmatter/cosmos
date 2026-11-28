@@ -28,7 +28,7 @@
     .poster-bar a { color:#c9c2b6; }
     .poster-bar a:hover { color:#f0ece5; }
     .poster-bar .home { font-family:var(--font-heading); font-size:22px; letter-spacing:0; text-transform:none; color:#f0ece5; }
-    .poster-bar nav { display:flex; align-items:center; gap:clamp(14px, 3vw, 28px); }
+    .poster-bar nav { display:flex; flex-wrap:wrap; align-items:center; gap:clamp(14px, 3vw, 28px); }
     .poster-bar button { font-family:var(--font-heading); font-size:17px; letter-spacing:0; text-transform:none; padding:9px 18px; cursor:pointer;
       color:var(--color-accent-400); background:transparent; border:1px solid var(--color-accent-400); border-radius:999px; }
     .poster-bar button:hover { color:#000; background:var(--color-accent-400); }
@@ -43,6 +43,7 @@
   <span>JunoCam poster · 18 × 24 in</span>
   <nav aria-label="Related pages">
     <a href="junocam-explorer.dc.html">Explorer</a>
+    <button type="button" data-fit-mode aria-pressed="false">Fit page</button>
     <button type="button" data-print>Print or save as PDF</button>
   </nav>
 </div>
@@ -70,9 +71,9 @@
 
       <div style="display:flex;flex-direction:column;gap:24px">
         <p style="margin:0;font-size:25px;line-height:1.5;text-align:justify;hyphens:auto">JunoCam is a pushframe imager. Its filter strips are bonded straight onto the detector — 1600 pixels wide, about 155 rows high — and the spacecraft's own rotation drags them across the planet. At two revolutions per minute a frame arrives roughly every 400 milliseconds.</p>
-        <p style="margin:0;font-size:25px;line-height:1.5;text-align:justify;hyphens:auto">The spin would smear any exposure longer than 3.2 milliseconds, so the camera shifts the image down one row every 3.2 milliseconds to cancel the motion. Pixels leave the detector 12 bits deep and are compressed to 8 inside the instrument. That 8-bit form is what the public receives.</p>
+        <p style="margin:0;font-size:25px;line-height:1.5;text-align:justify;hyphens:auto">The spin would smear any exposure longer than 3.2 milliseconds, so the camera shifts the image down one row every 3.2 milliseconds to cancel the motion. Pixels leave the detector 12 bits deep and are compressed to 8 inside the instrument. Calibrated radiance products are also archived in the PDS.</p>
         <p style="margin:0;font-size:25px;line-height:1.5;text-align:justify;hyphens:auto">What happens next is not the mission's work. Cropping counts. So does pulling one storm out of the murk, pushing colour past what an eye would see, stitching frames into collages, reconstructing colour from the separate strips. No two people develop the same frame the same way, and the disagreement is the record.</p>
-        <p style="margin:0;font-size:25px;line-height:1.5;text-align:justify;hyphens:auto">The camera is also wearing out. Jupiter’s radiation belts have cut its dynamic range and raised its noise floor, and the mission has asked the public to find new ways to read what still comes back.</p>
+        <p style="margin:0;font-size:25px;line-height:1.5;text-align:justify;hyphens:auto">Radiation affected JunoCam’s electronics. In 2025 NASA described how heating the camera through annealing helped restore usable imagery.</p>
       </div>
     </div>
 
@@ -84,7 +85,7 @@
       <div style="font-feature-settings:'tnum'"><div style="font-family:var(--font-heading);font-size:48px;line-height:1;color:var(--color-accent-700)">9h 56m</div><div style="font-size:19px;line-height:1.4;color:var(--color-neutral-600);margin-top:10px">One Jupiter day</div></div>
       <div style="font-feature-settings:'tnum'"><div style="font-family:var(--font-heading);font-size:48px;line-height:1;color:var(--color-accent-700)">318×</div><div style="font-size:19px;line-height:1.4;color:var(--color-neutral-600);margin-top:10px">Earth's mass</div></div>
       <div style="font-feature-settings:'tnum'"><div style="font-family:var(--font-heading);font-size:48px;line-height:1;color:var(--color-accent-700)">8 + 1</div><div style="font-size:19px;line-height:1.4;color:var(--color-neutral-600);margin-top:10px">Cyclones held in formation at the north pole</div></div>
-      <div style="font-feature-settings:'tnum'"><div style="font-family:var(--font-heading);font-size:48px;line-height:1;color:var(--color-accent-700)">320 km</div><div style="font-size:19px;line-height:1.4;color:var(--color-neutral-600);margin-top:10px">How deep the Red Spot's roots run</div></div>
+      <div style="font-feature-settings:'tnum'"><div style="font-family:var(--font-heading);font-size:48px;line-height:1;color:var(--color-accent-700)">Hundreds of km</div><div style="font-size:19px;line-height:1.4;color:var(--color-neutral-600);margin-top:10px">Storm depth inferred from Juno measurements in 2021</div></div>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:26px">

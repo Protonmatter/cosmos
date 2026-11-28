@@ -1,7 +1,7 @@
 # Specification — The landing page and the beta preview
 
 **Areas:** `LAND`, `BETA` · **Introduced by:** [RFC 0002](../rfcs/0002-quality-gates-and-cicd.md) ·
-**Revised by:** [RFC 0009](../rfcs/0009-the-landing-page.md) · **Status:** Active
+**World stories:** [RFC 0010](../rfcs/0010-world-stories.md) · **Revised by:** [RFC 0009](../rfcs/0009-the-landing-page.md) · **Status:** Active
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are to be interpreted as
 described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
@@ -33,8 +33,8 @@ of search results, and deliberately honest that it is unfinished.
 | `LAND-007` | SHOULD | Each deck card names the deck it opens |
 | `LAND-008` | SHOULD | Every card and row that opens a deck, the explorer or the poster shows a picture of it |
 | `LAND-009` | MUST | The page links to Sol exactly once |
-| `LAND-010` | MUST | The opening shows ten worlds in order, each with its photograph and a link to its own slide of the Solar System deck, and each photograph holds at least as many pixels as it is drawn with |
-| `LAND-011` | MUST | The Next and Previous controls, the arrow keys and the names under the row change which world is in focus, and choosing a world that is not in focus brings it into focus without leaving the page |
+| `LAND-010` | MUST | The opening shows ten worlds in order, each with its photograph and a link which opens its own complete world story on one activation, and each photograph holds at least as many pixels as it is drawn with |
+| `LAND-011` | MUST | The Next and Previous controls and arrow keys centre a portrait. Activating any portrait or named link opens that world’s story immediately, including an off-centre portrait |
 | `LAND-012` | MUST | With scripting off every world and its link is visible, and no control is offered that needs the script |
 | `LAND-013` | MUST | The worlds are drawn at least 200 px wide in a window only 200 px high, and at 390 px wide the page does not scroll sideways |
 | `LAND-014` | MUST | Nothing on the page moves unless the visitor acts: no canvas and no running animation |
