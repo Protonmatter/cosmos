@@ -215,3 +215,37 @@ for (const size of [{ width: 1440, height: 900 }, { width: 1024, height: 1366 },
     }
   });
 }
+
+// Presentation and print draw the same photographs at other sizes; neither may change their shape.
+// Print is measured on an A4 page's width (794 CSS pixels), not on a desktop window.
+for (const mode of ['present', 'print']) {
+  test(`story photographs keep their proportions in ${mode} @REQ STORY-008`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(mode === 'print' ? { width: 794, height: 1123 } : { width: 1440, height: 900 });
+    for (const world of worlds) {
+      await page.emulateMedia({ media: 'screen' });
+      await page.goto(`/stories/${world}.html`);
+      const ids = await page.locator('.scene').evaluateAll(scenes => scenes.filter(s => s.querySelector('.plate img')).map(s => s.id));
+      if (mode === 'present') {
+        await page.getByRole('button', { name: 'Present', exact: true }).click();
+        await expect(page.locator('body')).toHaveClass(/present/);
+      } else {
+        await page.emulateMedia({ media: 'print' });
+      }
+      for (const id of ids) {
+        if (mode === 'present') {
+          await page.evaluate(target => { location.hash = target; }, id);
+          await expect(page.locator(`#${id}`)).toBeVisible();
+        }
+        const shape = await page.locator(`#${id} .plate img`).evaluate(async img => {
+          img.loading = 'eager';
+          await img.decode();
+          const box = img.getBoundingClientRect();
+          return { drawn: box.width / box.height, recorded: img.naturalWidth / img.naturalHeight };
+        });
+        expect(Math.abs(shape.drawn / shape.recorded - 1), `${mode} ${world}#${id}: ${JSON.stringify(shape)}`).toBeLessThanOrEqual(0.015);
+      }
+    }
+    await page.emulateMedia({ media: 'screen' });
+  });
+}
