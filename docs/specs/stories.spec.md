@@ -7,5 +7,5 @@ Introduced by [RFC 0010](../rfcs/0010-world-stories.md).
 | `STORY-001` | MUST | Each of the ten named destinations contains a distinct opening question, eight substantive addressable chapters, explanatory visuals, linked evidence and a related destination. |
 | `STORY-002` | MUST | With scripting enabled, semantic chapter links survive reload and Back/Forward. Presentation and image inspection preserve the current chapter. |
 | `STORY-003` | MUST | With scripting disabled each story and its chapter links remain readable. Reader pages fit a 320 CSS-pixel viewport and a landscape phone without horizontal scrolling. |
-| `STORY-004` | MUST | Image inspection offers fit and native-pixel display, keeps keyboard focus within the dialog and returns focus to the opener on close. |
+| `STORY-004` | MUST | Image inspection offers fit, native pixels and stepped zoom, describes magnification above recorded detail, keeps keyboard focus within the dialog and returns focus to the opener on close. |
 | `STORY-005` | MUST | Chapter media resolves to local files, each raster has text alternatives and source attribution, and reader navigation does not fetch the full collection of other worlds. |

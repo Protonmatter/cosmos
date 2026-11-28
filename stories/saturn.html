@@ -151,8 +151,9 @@
     </nav>
   </main>
   <dialog aria-label="Inspect this image">
-    <div class="viewer-tools"><button type="button" data-close>Close</button><button type="button" data-fit>Fit</button><button type="button" data-native aria-pressed="false">Native pixels</button><a data-product>Image record</a></div>
-    <figure><div class="viewport" tabindex="0" aria-label="Scroll the image at native size"><img alt=""></div><figcaption></figcaption></figure>
+    <div class="viewer-tools"><button type="button" data-close>Close</button><button type="button" data-fit>Fit</button><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button><button type="button" data-native aria-pressed="false">Native pixels</button><a data-product>Image record</a></div>
+    <p class="zoom-status" role="status"></p>
+    <figure><div class="viewport" tabindex="0" aria-label="Scroll the enlarged image"><img alt=""></div><figcaption></figcaption></figure>
   </dialog>
 </body>
 </html>

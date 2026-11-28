@@ -12,6 +12,7 @@
   const image = viewer.querySelector('img');
   const native = viewer.querySelector('[data-native]');
   const viewport = viewer.querySelector('.viewport');
+  const zoomStatus = viewer.querySelector('.zoom-status');
   let activeIndex = 0;
 
   function showChapter(focusHeading = false) {
@@ -52,7 +53,18 @@
     image.classList.remove('native');
     image.style.width = '';
     native.setAttribute('aria-pressed', 'false');
+    zoomStatus.textContent = 'Fit to view';
     viewport.scrollTo(0, 0);
+  }
+
+  function zoomTo(width) {
+    const nativeWidth = Number(image.dataset.width) / (window.devicePixelRatio || 1);
+    const actual = Math.max(Math.min(nativeWidth, 32), Math.min(width, nativeWidth * 4));
+    image.classList.add('native');
+    image.style.width = actual + 'px';
+    native.setAttribute('aria-pressed', String(Math.abs(actual - nativeWidth) < .01));
+    const percent = Math.round(100 * actual / nativeWidth);
+    zoomStatus.textContent = percent + '% of native size' + (percent > 100 ? ' · enlarged beyond recorded detail' : '');
   }
 
   document.addEventListener('click', event => {
@@ -82,10 +94,12 @@
   viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close());
   viewer.querySelector('[data-fit]').addEventListener('click', fit);
   native.addEventListener('click', () => {
-    image.classList.add('native');
-    image.style.width = (Number(image.dataset.width) / (window.devicePixelRatio || 1)) + 'px';
-    native.setAttribute('aria-pressed', 'true');
+    zoomTo(Number(image.dataset.width) / (window.devicePixelRatio || 1));
   });
+  viewer.querySelectorAll('[data-zoom]').forEach(button => button.addEventListener('click', () => {
+    const width = image.getBoundingClientRect().width;
+    if (width) zoomTo(width * (button.dataset.zoom === '1' ? 1.5 : 1 / 1.5));
+  }));
   viewer.addEventListener('close', () => { image.removeAttribute('src'); });
   mode.addEventListener('click', () => changeMode(!document.body.classList.contains('present')));
   document.addEventListener('keydown', event => {

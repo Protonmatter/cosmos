@@ -59,6 +59,7 @@ dialog { width:min(95vw,1250px); max-height:94dvh; padding:1rem; background:#121
 dialog::backdrop { background:#000d; }
 .viewer-tools { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
 .viewer-tools a { margin-inline:auto .25rem; }
+.zoom-status { margin:.5rem 0 0; font: .9rem/1.4 system-ui,sans-serif; }
 .viewport { overflow:auto; max-height:67dvh; margin:.7rem 0; background:#000; }
 .viewport img { display:block; max-height:65dvh; max-width:100%; margin:auto; }
 .viewport img.native { max-height:none; max-width:none; }

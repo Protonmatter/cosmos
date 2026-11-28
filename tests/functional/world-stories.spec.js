@@ -58,6 +58,10 @@ test('the image dialog keeps and restores focus @REQ STORY-004', async ({ page }
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Native pixels' }).click();
   await expect(dialog.locator('img')).toHaveClass('native');
+  await dialog.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(dialog.getByRole('status')).toContainText('enlarged beyond recorded detail');
+  await dialog.getByRole('button', { name: 'Zoom out' }).click();
+  await expect(dialog.getByRole('status')).toHaveText('100% of native size');
   await dialog.getByRole('button', { name: 'Fit', exact: true }).click();
   await expect(dialog.locator('img')).not.toHaveClass('native');
   for (const key of ['Shift+Tab','Shift+Tab','Tab','Tab','Tab','Tab','Tab']) {
