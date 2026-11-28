@@ -209,8 +209,16 @@ test('opens a frame from the keyboard @REQ EXPL-017', async ({ page }) => {
 
   // The keyboard goes into the viewer, and comes back to the frame on leaving.
   await expect(page.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
+  await expect(page.locator('.ex-main')).toHaveJSProperty('inert', true);
+  const controls = viewer(page).locator('a[href]:visible, button:enabled:visible');
+  await controls.last().focus();
+  await page.keyboard.press('Tab');
+  await expect(controls.first()).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(controls.last()).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(viewer(page)).toHaveCount(0);
+  await expect(page.locator('.ex-main')).toHaveJSProperty('inert', false);
   await expect(openers.nth(2)).toBeFocused();
 });
 

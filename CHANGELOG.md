@@ -6,7 +6,13 @@ and image swaps are left to the commit history.
 
 ## 2026-11-28
 
+### Added
+
+- Ten illustrated, eight-chapter world stories with source records, accessible reading and presentation controls, and eleven additional mission image products ([RFC 0010](docs/rfcs/0010-world-stories.md)).
+
 ### Changed
+
+- The world rail and named index open stories directly. The Solar System Atlas links back to each narrative. Revised physical parameters, JunoCam processing descriptions and image credits across the collection.
 
 - **The landing page, rebuilt round one idea: walk outward from the Sun**
   ([RFC 0009](docs/rfcs/0009-the-landing-page.md)). It opens on the Sun, the

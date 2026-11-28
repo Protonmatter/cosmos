@@ -173,7 +173,7 @@
 
   <div class="ex-main">
 
-    <p class="ex-intro">The gallery it feeds now runs to hundreds of pages of public submissions. The thirty frames collected here are a small sample of what happens when a spinning camera's output is handed to a crowd. Filter them, open one, and look closely. Two of them — Cyclone, As Received and Cyclone, Lifted — are the same frame twice; press Compare to put them side by side.</p>
+    <p class="ex-intro">The gallery it feeds now runs to hundreds of pages of public submissions. The thirty frames collected here are a small sample of what happens when a spinning camera's output is handed to a crowd. Filter them, open one, and look closely. Two of them — Cyclone, Natural Colour and Cyclone, Lifted — are the same frame twice; press Compare to put them side by side.</p>
 
     <section id="frames" aria-label="The frames">
       <div class="ex-filters">
@@ -237,21 +237,21 @@
           <div class="ex-kicker">The subject</div>
           <h3>What you are<br>looking at</h3>
         </div>
-        <p>Jupiter has about 318 times the mass of Earth and no surface to land on — it is hydrogen and helium nearly all the way down, thickening from gas into a hot metallic fluid. It also spins faster than anything else in the solar system, turning once in under ten hours, which is why the disc in these frames is visibly wider than it is tall. That rotation is what organises the weather into stripes: pale <em>zones</em> where gas rises, dark <em>belts</em> where it sinks, separated by jet streams that Juno has found run thousands of kilometres deep rather than sitting on the surface like Earth's.</p>
+        <p>Jupiter has about 318 times the mass of Earth and no surface to land on — it is hydrogen and helium nearly all the way down, thickening from gas into a hot metallic fluid. It also spins faster than any other planet, turning once in under ten hours, which is why the disc in these frames is visibly wider than it is tall. That rotation is what organises the weather into stripes: pale <em>zones</em> where gas rises, dark <em>belts</em> where it sinks, separated by jet streams that Juno has found run thousands of kilometres deep rather than sitting on the surface like Earth's.</p>
         <p>The poles look nothing like the stripes. Juno was the first spacecraft to fly over them, and found cyclones parked in a geometric arrangement: one giant storm at the north pole with eight more encircling it, and a smaller group at the south. They do not wander off or die out the way hurricanes do — they oscillate around fixed positions and drift slowly around the pole. Almost every polar frame in this gallery is a picture of that arrangement seen from a different angle.</p>
       </div>
       <div class="ex-stats">
-<div class="ex-stat"><b>9h 56m</b><span>One Jupiter day — the fastest rotation in the solar system</span></div>
-        <div class="ex-stat"><b>318×</b><span>Earth's mass, and more than twice that of every other planet combined</span></div>
-        <div class="ex-stat"><b>1.3×</b><span>Earth's width — the Great Red Spot today, down from twice that in 1979</span></div>
-        <div class="ex-stat"><b>320 km</b><span>How far the Red Spot's roots reach below the cloud tops</span></div>
+<div class="ex-stat"><b>9h 56m</b><span>One Jupiter day — the shortest rotation period among the planets</span></div>
+        <div class="ex-stat"><b>318×</b><span>Earth's mass, and more than twice that of the other seven planets combined</span></div>
+        <div class="ex-stat"><b>2021</b><span>Juno reports depth constraints for the Great Red Spot</span></div>
+        <div class="ex-stat"><b>Hundreds of km</b><span>Inferred depth, from Juno gravity and microwave measurements</span></div>
       </div>
     </section>
 
     <section class="ex-essay ex-cols-3 is-even">
       <div><h4>A camera that cannot hold still</h4><p>JunoCam is a pushframe imager. Its filter strips are bonded directly onto the detector — 1600 pixels wide, about 155 rows high — and the spacecraft's own rotation scans them across the planet. At the nominal two revolutions per minute, a frame lands roughly every 400 milliseconds.</p></div>
       <div><h4>Four filters and a trick</h4><p>Three visible strips — red, green, blue — plus a narrowband methane filter near 890 nanometres. The spin would smear anything exposed longer than 3.2 milliseconds, so the camera shifts the image down one row every 3.2 milliseconds to cancel the motion, up to about a hundred steps.</p></div>
-      <div><h4>Eight bits, and fading</h4><p>Pixels leave the detector 12 bits deep and are companded to 8 bits inside the instrument; that is the form the public gets. Jupiter's radiation belts are steadily degrading the camera — later perijoves show reduced dynamic range and more noise, which is now part of the processing problem.</p></div>
+      <div><h4>Encoding and recovery</h4><p>The detector’s 12-bit samples can be companded to 8 bits for transmission. The PDS archive provides calibrated products for quantitative work.</p></div>
     </section>
 
     <section class="ex-essay ex-cols-2">
@@ -263,7 +263,7 @@
       <div>
         <h3>Why the pictures keep changing</h3>
         <p>No two people develop the same frame the same way. Colour balance, stretch, sharpening and geometry are all judgement calls, and the raw 8-bit data leaves plenty of room for them. Compare any two versions of the same perijove and the disagreement is the point.</p>
-        <p>The camera is also getting harder to read. Radiation has cut its dynamic range and raised its noise floor, and the mission has openly asked citizen scientists to find new ways to work with what is left.</p>
+        <p>NASA reported in 2025 that heating the camera helped restore its performance after radiation damage.</p>
       </div>
     </section>
 
@@ -338,9 +338,9 @@ class Component extends DCLogic {
     { id:'k', name:'11-pale-dome-oval', title:'Pale Dome', region:'North', treatment:'Natural colour', w:7638, h:4296, widths:[640,960,1440,1920,2560,4096], by:'Gerald Eichstädt and Jackie Branc', entry:16958,
       note:'A restrained treatment of much the same geometry — cream and dust rather than blue. One bright oval sits near the centre with a wake of small curls trailing behind it.' },
     { id:'l', name:'12-jonsson-bright', title:'Cyclone, Lifted', region:'Close-up', treatment:'Enhanced colour', w:1646, h:2520, widths:[640,960,1646], by:'Björn Jónsson', entry:16969,
-      note:'The same frame as Cyclone, As Received, brightened and stretched until the cloud structure is fully legible. The blue speckle at the top left is noise the stretch has amplified along with everything else.' },
-    { id:'m', name:'13-jonsson-dark', title:'Cyclone, As Received', region:'Close-up', treatment:'Low light', w:1646, h:2520, widths:[640,960,1646], by:'Björn Jónsson', entry:16968,
-      note:'The unbrightened version of the frame beside it. Almost everything in the lifted version is present here — it is simply too dark to see, which is the whole argument for processing in one picture.' },
+      note:'Björn Jónsson increased contrast and saturation and sharpened details for this second rendering of PJ65 image 36. See Mission Juno entry 16969.' },
+    { id:'m', name:'13-jonsson-dark', title:'Cyclone, Natural Colour', region:'Close-up', treatment:'Low light', w:1646, h:2520, widths:[640,960,1646], by:'Björn Jónsson', entry:16968,
+      note:'The darker, approximately natural-colour rendering of PJ65 image 36 includes selective brightening near the terminator. See Mission Juno entry 16968.' },
     { id:'n', name:'14-crescent-north', title:'Northern Crescent', region:'Limb', treatment:'Enhanced colour', w:1600, h:1600, widths:[640,960,1600], by:'YanaDJ', entry:16966,
       note:'A crescent cut hard against black by the terminator. The teal fringe along the straight edge is a mosaicking artifact where the strips were joined and not cropped away.' },
     { id:'o', name:'15-vortex-grain', title:'Vortex, Grain and All', region:'Close-up', treatment:'High contrast', w:1836, h:1840, widths:[640,960,1440,1836], by:'Gerald Eichstädt and Thomas Thomopoulos', entry:16962,
@@ -386,6 +386,16 @@ class Component extends DCLogic {
   componentDidMount() {
     this._key = (e) => {
       if (this.state.open === null) return;
+      if (e.key === 'Tab') {
+        const dialog = document.querySelector('.ex-viewer');
+        if (!dialog) return;
+        const controls = [...dialog.querySelectorAll('a[href], button:not(:disabled)')].filter(el => el.getClientRects().length);
+        const first = controls[0], last = controls[controls.length - 1];
+        if (first && (e.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }
       if (e.key === 'Escape') this.setOpen(null);
       if (e.key === 'ArrowRight') this.step(1);
       if (e.key === 'ArrowLeft') this.step(-1);
@@ -426,6 +436,9 @@ class Component extends DCLogic {
     document.documentElement.style.overflow = id === null ? '' : 'hidden';
     this.setState({ open:id, zoom:1, tx:0, ty:0, dragging:false });
     setTimeout(() => {
+      document.querySelectorAll('.ex > .ex-hero, .ex > .ex-main').forEach(section => {
+        section.inert = id !== null;
+      });
       const target = id === null
         ? document.querySelector('.ex-open[data-frame="' + was + '"]')
         : document.querySelector('.ex-viewer .ex-close');

@@ -2,17 +2,25 @@
 
 **Live site: https://protonmatter.github.io/cosmos/**
 
-A landing page, three presentation decks on the solar system — the planets, the moons, and
+Ten illustrated world stories, a landing page and three reference and specialist decks on the solar system — the planets, the moons, and
 JunoCam — the JunoCam explorer and poster, and a beta iOS prototype called the Pocket
 Planetarium. Built as standalone HTML: no build step and nothing to install. Open any file
 in a browser, or serve the folder.
 
 [`index.html`](index.html) is the landing page. It opens on the Sun, the planets and the
-Moon in a row of photographs, each a door to its own slide, then sets out the three decks
+Moon in a row of photographs, each a door to its own eight-chapter story, then sets out the three decks
 in the order they are meant to be read, the explorer, and at the end the way on to
 [Sol](https://protonmatter.github.io/sol/).
 
 ![The Cosmos landing page at desktop size: the headline "Walk outward from the Sun" above a large photograph of the Sun, with Mercury waiting beside it](site/readme-landing.png)
+
+## World stories
+
+Choose a portrait or a name to open the story in one step. Each story has a chapter outline, image records, presentation mode and a printable reading view. Stable chapter links work directly from disk.
+
+[Sun](stories/sun.html) · [Mercury](stories/mercury.html) · [Venus](stories/venus.html) · [Earth](stories/earth.html) · [Moon](stories/moon.html) · [Mars](stories/mars.html) · [Jupiter](stories/jupiter.html) · [Saturn](stories/saturn.html) · [Uranus](stories/uranus.html) · [Neptune](stories/neptune.html)
+
+See the [editorial decisions](docs/rfcs/0010-world-stories.md) and [observation credits](docs/editorial/observations.md).
 
 ## What's here
 
@@ -103,7 +111,7 @@ vendored bundles.
 
 ## Where the numbers come from
 
-Every figure in the decks is read from the body and satellite tables in
+The atlas draws physical parameters from the body and satellite tables in
 [Protonmatter/sol](https://github.com/Protonmatter/sol) — `apps/web/js/bodyData.js` and
 `apps/web/js/moons.js` — which cite the NASA Planetary Fact Sheets and IAU WGCCRE 2015
 (Archinal et al. 2018) for radii and rotation. The descriptive text is that project's own,
@@ -113,7 +121,7 @@ Each deck ends with a sources slide giving per-image provenance.
 
 ## Image credits
 
-Spacecraft imagery is NASA/JPL-Caltech and partner institutions, in the public domain:
+Credits and reuse terms vary by product and processor. Check the linked record before reuse. The collection includes imagery from these missions:
 
 - **Sun and planets** — SDO (Sun), MESSENGER (Mercury), Magellan (Venus), DSCOVR (Earth),
   Viking (Mars), JunoCam (Jupiter), Cassini (Saturn), Voyager 2 (Uranus, Neptune)
@@ -168,7 +176,7 @@ the previews the gallery serves. The Pocket Planetarium shows all thirty of them
 its gallery, through `beta/pocket-planetarium/cosmos-data.js`.
 
 The Solar System deck shows four bodies from larger originals than the rest of the
-site uses, all NASA and in the public domain:
+site uses, with credits given by their mission records:
 
 | Body | Image | Credit |
 | --- | --- | --- |
@@ -190,7 +198,7 @@ The older `planets/*.png`, `moons/*.png` and `images/*.png` files remain because
 Pocket Planetarium still uses them: all thirty of the `images/` frames, and some of
 the others.
 
-Two files are **not** public domain and are used under **CC BY 4.0**: `textures/moon.jpg`
+Two textures are used under **CC BY 4.0**: `textures/moon.jpg`
 and `textures/saturn_ring.png`, from [Solar System
 Scope](https://www.solarsystemscope.com/textures/), which composites NASA source data.
 

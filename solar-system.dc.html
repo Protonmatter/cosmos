@@ -41,17 +41,18 @@
   a { color:var(--color-accent-700); text-decoration:none; }
   a:hover { color:var(--color-accent-600); }
 
+  .story-link { display:inline-block; font-size:26px; color:#f2e7d5; text-decoration:underline; padding:6px 0; }
 </style>
 </helmet>
 
 <x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
 
-  <section class="fb cover" data-label="Cover" data-screen-label="01" data-speaker-notes="One card per body: the Sun, the eight planets, the Moon, and the wider moon systems. Every figure comes from the same table the orrery renders from." style="--fb-w:1920px; --fb-x:0px; --fb-y:0px; --fb-ar:16/9">
+  <section class="fb cover" data-label="Cover" data-screen-label="01" data-speaker-notes="One card per body: the Sun, the eight planets, the Moon, and the wider moon systems. Use the same units and reference levels when comparing bodies." style="--fb-w:1920px; --fb-x:0px; --fb-y:0px; --fb-ar:16/9">
     <div class="fb-plate"><img loading="lazy" src="planets/lineup-1920.webp" srcset="planets/lineup-960.webp 960w, planets/lineup-1440.webp 1440w, planets/lineup-1920.webp 1920w, planets/lineup-2560.webp 2560w" sizes="100vw" width="1920" height="1080" alt="The Sun's limb fills the left edge. To its right, in a row and drawn to one scale: Mercury, Venus, Earth with the Moon, Mars, Jupiter with Io, Saturn, Uranus and Neptune. The inner planets are specks beside Jupiter and Saturn."></div>
     <div class="cover-copy">
       <div class="fb-kicker">Sol · Body reference</div>
-      <h1>Eleven bodies, one table</h1>
-      <p>The Sun, the eight planets, the Moon and Io, with the size, spin, gravity, field and atmosphere the renderer works from.</p>
+      <h1>Solar System Atlas</h1>
+      <p>How do the worlds compare? Follow their sizes, spins and atmospheres from the Sun to Neptune.</p>
     </div>
     <ul class="cover-names">
       <li style="left:350px">Mercury</li>
@@ -69,7 +70,7 @@
   </section>
 
   <section class="fb" data-label="The Sun" data-screen-label="02" data-speaker-notes="A G2V main-sequence star holding 99.86% of the system's mass. Rotates differentially — about 25 days at the equator, 34 at the poles." style="--fb-w:1852px; --fb-x:786px; --fb-y:-357px; --fb-ar:1920/1920; --fb-scrim:1000px">
-    <div class="fb-plate"><img loading="lazy" src="planets/sun-1920.webp" srcset="planets/sun-960.webp 960w, planets/sun-1440.webp 1440w, planets/sun-1920.webp 1920w" sizes="96vw" width="1920" height="1920" alt="The Sun as a full orange disc, mottled with active regions and a flare at the limb"></div>
+    <div class="fb-plate"><img loading="lazy" src="stories/observations/solar-flare-1440.webp" srcset="stories/observations/solar-flare-720.webp 720w, stories/observations/solar-flare-1440.webp 1440w, stories/observations/solar-flare-1536.webp 1536w" sizes="96vw" width="1920" height="1920" alt="SDO ultraviolet composite showing a white flare above the centre of the violet disc"></div>
     <div class="fb-scrim"></div>
     <div class="fb-copy">
       <div class="fb-kicker">The star</div>
@@ -82,13 +83,14 @@
         <div><dt>Rotation</dt><dd>25.38 d<span class="fb-note">Carrington sidereal</span></dd></div>
         <div><dt>Axial tilt</dt><dd>7.25°</dd></div>
         <div><dt>Effective temperature</dt><dd>5,772 K<span class="fb-note">5,499 °C</span></dd></div>
-        <div><dt>Composition</dt><dd>H₂ plasma<span class="fb-note">73% H, 25% He by mass</span></dd></div>
+        <div><dt>Composition</dt><dd>Hydrogen–helium plasma<span class="fb-note">predominantly hydrogen</span></dd></div>
         <div><dt>Escape velocity</dt><dd>617.5 km/s</dd></div>
       </dl>
     </div>
     <div class="fb-aside">
-      <button type="button" class="fb-explore" data-zoom="planets/sun-1920.webp" data-zoom-w="1920" data-zoom-h="1920" data-zoom-label="The Sun, full resolution">Explore the image</button>
-      <p class="fb-credit">Full disc in extreme ultraviolet. NASA/SDO.</p>
+      <button type="button" class="fb-explore" data-zoom="stories/observations/solar-flare-1536.webp" data-zoom-w="1536" data-zoom-h="1536" data-zoom-label="The Sun, full resolution">Explore the image</button>
+      <p class="fb-credit"><a href="https://science.nasa.gov/blogs/solar-cycle-25/2026/02/04/sun-releases-strong-flare-10/">SDO/AIA, 4 February 2026</a>. Extreme ultraviolet, assigned colour. NASA/SDO.</p>
+      <a class="story-link" href="stories/sun.html">Read the Sun story →</a>
     </div>
   </section>
 
@@ -113,10 +115,11 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/mercury-2147.webp" data-zoom-w="2147" data-zoom-h="2147" data-zoom-label="Mercury, full resolution">Explore the image</button>
       <p class="fb-credit">Global mosaic. NASA/Johns Hopkins APL/Carnegie Institution.</p>
+      <a class="story-link" href="stories/mercury.html">Read the Mercury story →</a>
     </div>
   </section>
 
-  <section class="fb" data-label="Venus" data-screen-label="04" data-speaker-notes="A runaway greenhouse. 92 bar of CO2, 464 C, and a day longer than its year — turning backwards." style="--fb-w:1513px; --fb-x:844px; --fb-y:-226px; --fb-ar:4096/4096; --fb-scrim:880px">
+  <section class="fb" data-label="Venus" data-screen-label="04" data-speaker-notes="A runaway greenhouse. 92 bar of CO2, 464 C, and a sidereal rotation period longer than its year — turning backwards." style="--fb-w:1513px; --fb-x:844px; --fb-y:-226px; --fb-ar:4096/4096; --fb-scrim:880px">
     <div class="fb-plate"><img loading="lazy" src="planets/venus-1920.webp" srcset="planets/venus-960.webp 960w, planets/venus-1440.webp 1440w, planets/venus-1920.webp 1920w, planets/venus-2560.webp 2560w" sizes="79vw" width="4096" height="4096" alt="Venus as a full ochre disc, its surface picked out in radar"></div>
     <div class="fb-scrim"></div>
     <div class="fb-copy">
@@ -137,6 +140,7 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/venus-4096.webp" data-zoom-w="4096" data-zoom-h="4096" data-zoom-label="Venus, full resolution">Explore the image</button>
       <p class="fb-credit">Magellan radar surface on a simulated globe, simulated colour. NASA/JPL.</p>
+      <a class="story-link" href="stories/venus.html">Read the Venus story →</a>
     </div>
   </section>
 
@@ -161,6 +165,7 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/earth-4096.webp" data-zoom-w="4096" data-zoom-h="4096" data-zoom-label="Earth, full resolution">Explore the image</button>
       <p class="fb-credit">Blue Marble 2012, composite from Suomi NPP. NASA.</p>
+      <a class="story-link" href="stories/earth.html">Read the Earth story →</a>
     </div>
   </section>
 
@@ -170,7 +175,7 @@
     <div class="fb-copy">
       <div class="fb-kicker">Earth&#x27;s satellite</div>
       <h2>The Moon</h2>
-      <p class="fb-hook">Earth&#x27;s tidally-locked companion: dark basaltic maria, bright cratered highlands, no atmosphere or global field. Libration (7.9° in longitude, 6.7° in latitude) exposes 59% of the surface over time.</p>
+      <p class="fb-hook">Earth&#x27;s tidally-locked companion: dark basaltic maria, bright cratered highlands, a tenuous exosphere and no global magnetic field. Libration (7.9° in longitude, 6.7° in latitude) exposes 59% of the surface over time.</p>
       <dl class="fb-ledger">
         <div><dt>Equatorial radius</dt><dd>1,737.4 km</dd></div>
         <div><dt>Mass</dt><dd>7.346×10²² kg<span class="fb-note">0.0123 Earths</span></dd></div>
@@ -185,6 +190,7 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/moon-4096.webp" data-zoom-w="4096" data-zoom-h="4096" data-zoom-label="The Moon, full resolution">Explore the image</button>
       <p class="fb-credit">Near side, Lunar Reconnaissance Orbiter mosaic, 2010. NASA/GSFC/Arizona State University.</p>
+      <a class="story-link" href="stories/moon.html">Read the Moon story →</a>
     </div>
   </section>
 
@@ -209,16 +215,17 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/mars-2970.webp" data-zoom-w="2970" data-zoom-h="2970" data-zoom-label="Mars, full resolution">Explore the image</button>
       <p class="fb-credit">Global view centred on Valles Marineris. NASA/JPL-Caltech.</p>
+      <a class="story-link" href="stories/mars.html">Read the Mars story →</a>
     </div>
   </section>
 
-  <section class="fb" data-label="Jupiter" data-screen-label="08" data-speaker-notes="The largest planet, visibly oblate, fastest rotation, and a magnetosphere 20,000 times Earth's dipole." style="--fb-w:1299px; --fb-x:802px; --fb-y:-272px; --fb-ar:1920/2400; --fb-scrim:880px">
+  <section class="fb" data-label="Jupiter" data-screen-label="08" data-speaker-notes="The largest planet, visibly oblate, fastest rotation, and a magnetosphere a magnetic dipole moment about 20,000 times Earth’s." style="--fb-w:1299px; --fb-x:802px; --fb-y:-272px; --fb-ar:1920/2400; --fb-scrim:880px">
     <div class="fb-plate"><img loading="lazy" src="planets/jupiter-1920.webp" srcset="planets/jupiter-960.webp 960w, planets/jupiter-1440.webp 1440w, planets/jupiter-1920.webp 1920w" sizes="68vw" width="1920" height="2400" alt="Jupiter half in shadow, its cloud bands and the Great Red Spot in true colour"></div>
     <div class="fb-scrim"></div>
     <div class="fb-copy">
       <div class="fb-kicker">Fifth planet from the Sun</div>
       <h2>Jupiter</h2>
-      <p class="fb-hook">The largest planet, visibly oblate (flattening 6.5%). Fastest rotation (9.9 h) drives zonal bands and the centuries-old Great Red Spot. A colossal magnetosphere ~20,000× Earth&#x27;s dipole.</p>
+      <p class="fb-hook">The largest planet, visibly oblate (flattening 6.5%). Fastest rotation (9.9 h) drives zonal bands and the centuries-old Great Red Spot. Its magnetic dipole moment is about 20,000 times Earth’s.</p>
       <dl class="fb-ledger">
         <div><dt>Equatorial radius</dt><dd>71,492 km<span class="fb-note">polar 66,854 km</span></dd></div>
         <div><dt>Mass</dt><dd>1.898×10²⁷ kg<span class="fb-note">318 Earths</span></dd></div>
@@ -233,6 +240,7 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/jupiter-1920.webp" data-zoom-w="1920" data-zoom-h="2400" data-zoom-label="Jupiter, full resolution">Explore the image</button>
       <p class="fb-credit">True-colour mosaic, Cassini, 29 December 2000. NASA/JPL/Space Science Institute.</p>
+      <a class="story-link" href="stories/jupiter.html">Read the Jupiter story →</a>
     </div>
   </section>
 
@@ -257,6 +265,7 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/saturn-3545.webp" data-zoom-w="3545" data-zoom-h="1834" data-zoom-label="Saturn, full resolution">Explore the image</button>
       <p class="fb-credit">Cassini mosaic, 2016. NASA/JPL-Caltech/Space Science Institute. Ring profile: NASA/Cassini photometry.</p>
+      <a class="story-link" href="stories/saturn.html">Read the Saturn story →</a>
     </div>
   </section>
 
@@ -281,16 +290,17 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/uranus-1920.webp" data-zoom-w="1920" data-zoom-h="1080" data-zoom-label="Uranus, full resolution">Explore the image</button>
       <p class="fb-credit">Voyager 2, 1986. NASA/JPL-Caltech.</p>
+      <a class="story-link" href="stories/uranus.html">Read the Uranus story →</a>
     </div>
   </section>
 
-  <section class="fb" data-label="Neptune" data-screen-label="11" data-speaker-notes="Deepest blue, strongest winds in the solar system at around 2,000 km/h, and a pole that precesses about Triton's orbit normal." style="--fb-w:1850px; --fb-x:525px; --fb-y:21px; --fb-ar:1920/1080; --fb-scrim:880px">
+  <section class="fb" data-label="Neptune" data-screen-label="11" data-speaker-notes="Enhanced Voyager colour; very fast winds in the solar system at around 2,000 km/h, and a pole that precesses about Triton's orbit normal." style="--fb-w:1850px; --fb-x:525px; --fb-y:21px; --fb-ar:1920/1080; --fb-scrim:880px">
     <div class="fb-plate"><img loading="lazy" src="planets/neptune-1920.webp" srcset="planets/neptune-960.webp 960w, planets/neptune-1440.webp 1440w, planets/neptune-1920.webp 1920w" sizes="96vw" width="1920" height="1080" alt="Neptune as a deep blue disc with the Great Dark Spot near the centre"></div>
     <div class="fb-scrim"></div>
     <div class="fb-copy">
       <div class="fb-kicker">Eighth planet from the Sun</div>
       <h2>Neptune</h2>
-      <p class="fb-hook">Deepest blue of the giants, with the strongest winds in the solar system (~2,000 km/h) and transient dark storms. A field tilted 47° and offset.</p>
+      <p class="fb-hook">Enhanced Voyager colour emphasizes clouds and transient dark storms. Winds can reach roughly 2,000 km/h. A field tilted 47° and offset.</p>
       <dl class="fb-ledger">
         <div><dt>Equatorial radius</dt><dd>24,764 km<span class="fb-note">polar 24,341 km</span></dd></div>
         <div><dt>Mass</dt><dd>1.024×10²⁶ kg<span class="fb-note">17.1 Earths</span></dd></div>
@@ -305,13 +315,14 @@
     <div class="fb-aside">
       <button type="button" class="fb-explore" data-zoom="planets/neptune-1920.webp" data-zoom-w="1920" data-zoom-h="1080" data-zoom-label="Neptune, full resolution">Explore the image</button>
       <p class="fb-credit">Voyager 2, 1989. NASA/JPL-Caltech.</p>
+      <a class="story-link" href="stories/neptune.html">Read the Neptune story →</a>
     </div>
   </section>
 
-  <section class="duo" data-label="The moons" data-screen-label="12" data-speaker-notes="Two moons at real resolution: our own, and Io seen by JunoCam. The rest of the moon set is in the repo's moons.js if we want to expand this.">
+  <section class="duo" data-label="The moons" data-screen-label="12" data-speaker-notes="The Moon and Io illustrate two different geological histories. Cassini also imaged the surface of Enceladus at close range.">
     <div class="duo-head">
       <h2>The moons</h2>
-      <p>Only two of them have been photographed close enough to fill a frame from a spacecraft in orbit around their primary. One is ours; the other is the most volcanic body in the solar system.</p>
+      <p>Compare the Moon’s ancient lava plains with Io’s active volcanism. Spacecraft have also photographed the surfaces of many other moons, including Enceladus.</p>
       <a class="fb-explore duo-next" href="the-moons.dc.html">Continue to The Moons <span aria-hidden="true">→</span></a>
     </div>
     <figure class="duo-panel">
@@ -324,11 +335,11 @@
     </figure>
   </section>
 
-  <section data-label="Sources" data-screen-label="13" data-speaker-notes="Where every number came from. The point of the table is that it is time-independent — the engine supplies positions, this supplies the bodies." style="background:#1a1815;color:#f0ece5;font-family:var(--font-body);padding:110px;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1fr);gap:100px;grid-template-rows:minmax(0,1fr);align-items:center">
+  <section data-label="Sources" data-screen-label="13" data-speaker-notes="Check the definition and units before comparing two worlds." style="background:#1a1815;color:#f0ece5;font-family:var(--font-body);padding:110px;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1fr);gap:100px;grid-template-rows:minmax(0,1fr);align-items:center">
     <div style="min-height:0">
       <div style="font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:var(--color-accent-400);margin-bottom:34px">Provenance</div>
       <h2 style="font-family:var(--font-heading);font-weight:400;font-size:96px;line-height:1;letter-spacing:-0.02em;margin:0 0 34px">Where the numbers come from</h2>
-      <p style="margin:0;font-size:30px;line-height:1.45;color:#bdb6ab">Every figure here is time-independent: size, shape, spin, gravity, field and atmosphere. Positions come from the ephemeris engine, not from this table.</p>
+      <p style="margin:0;font-size:30px;line-height:1.45;color:#bdb6ab">Compare like with like. An equatorial radius measures centre to equator. A rotation period follows a turn relative to the stars. Clouds and weather can change between observations.</p>
     </div>
     <dl style="margin:0;border-top:1px solid rgba(255,255,255,0.3);min-height:0">
       <div style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1.3fr);gap:40px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.14)">
@@ -345,7 +356,7 @@
       </div>
       <div style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1.3fr);gap:40px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.14)">
         <dt style="font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8e877c">Earth and Sun</dt>
-        <dd style="margin:0;font-size:28px;line-height:1.35;color:#e8e3da">NASA Blue Marble 2012, Suomi NPP (PIA18033); NASA/SDO HMI continuum (both public domain)</dd>
+        <dd style="margin:0;font-size:28px;line-height:1.35;color:#e8e3da">NASA Blue Marble 2012, Suomi NPP (PIA18033); NASA/SDO AIA flare composite, 4 February 2026, 131 and 171 Å</dd>
       </div>
       <div style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1.3fr);gap:40px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.14)">
         <dt style="font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8e877c">Venus, Moon, Jupiter</dt>
