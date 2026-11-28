@@ -128,7 +128,7 @@ Added:
 | `LAND-012` | MUST | With scripting off every world and its link is visible, and no control is offered that needs the script |
 | `LAND-013` | MUST | The worlds are drawn at least 200 px wide in a window only 200 px high, and at 390 px wide the page does not scroll sideways |
 | `LAND-014` | MUST | Nothing on the page moves unless the visitor acts: no canvas and no running animation |
-| `LAND-015` | MUST | Opening the page at 1440 by 900 fetches no more than 680 kB of images |
+| `LAND-015` | MUST | Opening the page at 1440 by 900 fetches no more than 1 MB of images |
 | `LAND-016` | MUST | No world's photograph shows the edge of its frame: the outermost pixels of each are black |
 | `LAND-017` | MUST | The round worlds are drawn at one size: from Mercury to Neptune, Saturn apart, no body is more than 3% larger than another |
 
@@ -143,7 +143,9 @@ Added to `docs/specs/journeys.spec.md`:
 ## Drawbacks
 
 - The page is heavier than it was: it shows real photographs where it showed
-  thumbnails. It fetches 560 kB of images on opening at 1440 by 900.
+  thumbnails. On opening at 1440 by 900 it fetched 560 kB of images in desktop
+  Chrome and 880 kB in the CI runner's Chromium, which fetches lazy images from
+  further away.
 - Twenty-eight more image files are committed, 3.6 MB in all, and they must be
   redrawn if a deck's photograph of a planet is replaced.
 - The row of worlds is not to scale, on a site that makes a point of scale. The

@@ -38,7 +38,7 @@ of search results, and deliberately honest that it is unfinished.
 | `LAND-012` | MUST | With scripting off every world and its link is visible, and no control is offered that needs the script |
 | `LAND-013` | MUST | The worlds are drawn at least 200 px wide in a window only 200 px high, and at 390 px wide the page does not scroll sideways |
 | `LAND-014` | MUST | Nothing on the page moves unless the visitor acts: no canvas and no running animation |
-| `LAND-015` | MUST | Opening the page at 1440 by 900 fetches no more than 680 kB of images |
+| `LAND-015` | MUST | Opening the page at 1440 by 900 fetches no more than 1 MB of images |
 | `LAND-016` | MUST | No world's photograph shows the edge of its frame: the outermost pixels of each are black |
 | `LAND-017` | MUST | The round worlds are drawn at one size: from Mercury to Neptune, Saturn apart, no body is more than 3% larger than another |
 
@@ -61,8 +61,10 @@ the page. The row uses portraits redrawn for it by `tools/world-portraits.py`.
 Saturn is left out of `LAND-017` because it is measured across its rings, and the Sun
 because its prominences reach past its disc.
 
-`LAND-015` is set a fifth above what the page fetches as built, 560 kB. Loading all
-ten worlds at once, instead of the ones near the window, takes it to 760 kB.
+`LAND-015` cannot be set close. How far ahead a lazy image is fetched is the
+browser's decision: desktop Chrome fetched 560 kB on opening and the CI runner's
+Chromium, which reaches further, 880 kB. With no image on the page lazy at all it is
+1.25 MB, and that is what the limit is there to catch.
 
 ### Beta preview
 

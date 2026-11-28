@@ -204,7 +204,9 @@ test('the landing page opens within its image budget @REQ LAND-015', async ({ pa
   const breakdown = images.map((image) => `${image.path} ${(image.bytes / 1000).toFixed(0)} KB`).join(', ');
 
   expect(images.length, 'the landing page opened without requesting any image').toBeGreaterThan(0);
-  // About 560 KB as built. Loading all ten worlds at once takes it to 760 KB.
-  expect(total, `opening images: ${breakdown}`).toBeLessThanOrEqual(680_000);
+  // How far ahead a browser fetches a lazy image is its own business. Desktop
+  // Chrome fetched 560 KB here and the CI runner's Chromium 880 KB. With no
+  // image on the page lazy at all it is 1.25 MB.
+  expect(total, `opening images: ${breakdown}`).toBeLessThanOrEqual(1_000_000);
 });
 
