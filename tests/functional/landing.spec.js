@@ -171,7 +171,7 @@ test.describe('Landing page', () => {
 
   test('Back restores the most recent story after returning through an older world fragment @REQ LAND-011', async ({ page }) => {
     await page.goto('/stories/mars.html');
-    await page.getByRole('link', { name: 'Cosmos / Worlds' }).click();
+    await page.getByRole('link', { name: /^Cosmos\s+Worlds$/ }).click();
     await expect(inFocus(page)).toHaveText('Mars');
     await page.locator('.tick[href="stories/neptune.html"]').click();
     await expect(page).toHaveURL(/stories\/neptune\.html$/);

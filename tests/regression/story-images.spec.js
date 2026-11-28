@@ -56,8 +56,23 @@ for (const sample of cases) {
       const plate = page.locator('.scene:visible .plate img');
       await plate.evaluate(el => el.decode());
       await page.waitForLoadState('networkidle');
-      expect(images.map(response => response.url())).toEqual([await plate.evaluate(el => el.currentSrc)]);
-      expect((await images[0].body()).byteLength).toBeLessThanOrEqual(sample.bytes);
+      const plateSrc = await plate.evaluate(el => el.currentSrc);
+      const expected = [plateSrc];
+      // The opening also shows the world's own portrait from the landing row; a chapter link does not.
+      const portrait = page.locator('.scene:visible .world img');
+      if (await portrait.count()) expected.push(await portrait.evaluate(el => el.currentSrc));
+      expect(images.map(response => response.url()).sort()).toEqual([...expected].sort());
+      const plateResponse = images.find(response => response.url() === plateSrc);
+      expect((await plateResponse.body()).byteLength).toBeLessThanOrEqual(sample.bytes);
     });
   });
 }
+
+test('a story whose reader script fails to load still shows every chapter @REQ STORY-003', async ({ page }) => {
+  // Chapters wait for reader.js so that no other chapter's photograph is fetched first;
+  // the line in the head that hides them must give them back when the script never runs.
+  await page.route('**/stories/reader.js', route => route.abort());
+  await page.goto('/stories/mars.html');
+  await expect(page.locator('.scene:visible')).toHaveCount(8);
+  await expect(page.locator('html')).not.toHaveClass(/reading/);
+});

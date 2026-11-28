@@ -5,28 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Where did the water that shaped Mars go? An illustrated Cosmos story about Mars.">
   <title>Reading a Lost Landscape · Mars · Cosmos</title>
+  <script>(function (root) { root.classList.add('reading'); document.addEventListener('DOMContentLoaded', function () { if (!root.classList.contains('enhanced')) root.classList.remove('reading'); }); })(document.documentElement)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:wght@400;600&display=swap">
   <link rel="stylesheet" href="reader.css">
   <link rel="stylesheet" href="print/mars.css" media="print">
   <script defer src="reader.js"></script>
 </head>
 <body>
   <a class="skip" href="#a-hill-that-once-belonged-to-a-river">Skip to the story</a>
-  <header class="bar">
-    <a href="../index.html#world-mars"><span class="wordmark">Cosmos</span> / Worlds</a>
-    <div class="tools"><a href="../solar-system.dc.html#7">Mars in the Atlas</a><button class="js-only" type="button" data-print-story>Print story</button><button class="js-only" type="button" data-mode aria-pressed="false">Present</button></div>
+  <header class="top">
+    <a class="home" href="../index.html#world-mars">Cosmos <small>Worlds</small></a>
+    <nav aria-label="Story tools"><a href="../solar-system.dc.html#7">Mars in the Atlas</a><button class="js-only" type="button" data-print-story>Print story</button><button class="js-only" type="button" data-mode aria-pressed="false">Present</button></nav>
   </header>
   <main>
-    <details class="outline"><summary>Chapters · Mars</summary>
-      <ol><li><a href="#a-hill-that-once-belonged-to-a-river">A hill that once belonged to a river</a></li>
-        <li><a href="#a-delta-leaves-a-signature">A delta leaves a signature</a></li>
-        <li><a href="#a-planet-is-a-different-scale">A planet is a different scale</a></li>
-        <li><a href="#air-changes-what-water-can-do">Air changes what water can do</a></li>
-        <li><a href="#measuring-escape">Measuring escape</a></li>
-        <li><a href="#water-can-stay-behind">Water can stay behind</a></li>
-        <li><a href="#a-habitable-lake-and-the-question-of-life">A habitable lake and the question of life</a></li>
-        <li><a href="#read-the-hill-again">Read the hill again</a></li></ol>
-    </details>
-    <section class="scene" id="a-hill-that-once-belonged-to-a-river" data-chapter="A hill that once belonged to a river" aria-labelledby="title-a-hill-that-once-belonged-to-a-river">
+    <nav class="outline" aria-label="Chapters of Mars">
+      <ol><li><a href="#a-hill-that-once-belonged-to-a-river"><span>A hill that once belonged to a river</span></a></li>
+        <li><a href="#a-delta-leaves-a-signature"><span>A delta leaves a signature</span></a></li>
+        <li><a href="#a-planet-is-a-different-scale"><span>A planet is a different scale</span></a></li>
+        <li><a href="#air-changes-what-water-can-do"><span>Air changes what water can do</span></a></li>
+        <li><a href="#measuring-escape"><span>Measuring escape</span></a></li>
+        <li><a href="#water-can-stay-behind"><span>Water can stay behind</span></a></li>
+        <li><a href="#a-habitable-lake-and-the-question-of-life"><span>A habitable lake and the question of life</span></a></li>
+        <li><a href="#read-the-hill-again"><span>Read the hill again</span></a></li></ol>
+    </nav>
+    <section class="scene opening" id="a-hill-that-once-belonged-to-a-river" data-chapter="A hill that once belonged to a river" aria-labelledby="title-a-hill-that-once-belonged-to-a-river">
+      <div class="world" aria-hidden="true">
+        <span class="disc"><img loading="lazy" src="../site/worlds/mars-720.webp" srcset="../site/worlds/mars-720.webp 720w, ../site/worlds/mars-1080.webp 1080w, ../site/worlds/mars-1440.webp 1440w" sizes="(max-width: 820px) 68vw, 460px" width="1440" height="1440" alt=""></span>
+        <span class="kicker">Fourth planet from the Sun</span>
+        <span class="name">Mars</span>
+        <span class="fact">Radius 3,396.2 km<i>53% of Earth's width</i></span>
+      </div>
       <div class="copy">
         <p class="eyebrow">Mars · 3 min read</p>
         <h1 tabindex="-1" id="title-a-hill-that-once-belonged-to-a-river">Reading a Lost Landscape</h1>
@@ -143,12 +153,11 @@
       </figure>
     </section>
     <nav class="chapter-nav" aria-label="Chapter navigation" hidden>
-      <a class="next-link previous" href="#a-hill-that-once-belonged-to-a-river">← Previous</a><span class="progress" aria-live="polite"></span><a class="next-link next" href="#a-delta-leaves-a-signature">Next chapter →</a>
+      <a class="previous" href="#a-hill-that-once-belonged-to-a-river" aria-label="Previous chapter">←</a><span class="progress" aria-live="polite"></span><a class="next" href="#a-delta-leaves-a-signature">Next chapter <span aria-hidden="true">→</span></a>
     </nav>
     <nav class="endlinks" aria-label="Continue exploring">
-      <a class="next-link" href="earth.html">Earth · A Planet That Keeps Changing →</a>
-
-      <a class="next-link" href="../index.html#world-mars">Return to the worlds</a>
+      <a class="onward" href="earth.html"><img class="portrait" loading="lazy" src="../site/worlds/earth-720.webp" srcset="../site/worlds/earth-720.webp 720w, ../site/worlds/earth-1080.webp 1080w, ../site/worlds/earth-1440.webp 1440w" sizes="(max-width: 820px) 40vw, 200px" width="1440" height="1440" alt=""><span><span class="kicker">Then</span><b>Earth</b><span class="what">A Planet That Keeps Changing</span><br><span class="pill">Read the story <span aria-hidden="true">→</span></span></span></a>
+      <div class="also"><a class="back" href="../index.html#world-mars">Return to the worlds</a></div>
     </nav>
   </main>
   <dialog aria-label="Inspect this image">

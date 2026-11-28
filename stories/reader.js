@@ -25,8 +25,8 @@
       if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
-    const plate = active.querySelector('.plate img');
-    if (plate) { plate.fetchPriority = 'high'; plate.loading = 'eager'; }
+    // The active chapter's photograph, and on the opening the world's portrait, load first.
+    active.querySelectorAll('.plate img, .world img').forEach(img => { img.fetchPriority = 'high'; img.loading = 'eager'; });
     const before = scenes[activeIndex - 1];
     const after = scenes[activeIndex + 1];
     previous.hidden = !before;

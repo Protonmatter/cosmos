@@ -31,6 +31,18 @@ Each opening poses a question. The next six chapters build the explanation throu
 
 The reader alternates whole-image plates, comparison tables and diagrams with equivalent text. Controls and credits sit outside the image. Source width descriptors follow the committed raster dimensions. Fit shows the whole image. Native pixels uses one device pixel per derivative pixel at the current display density. Enlarge the page to increase text size. The source link opens the archive or identifies a legacy project asset.
 
+## In the landing page's design
+
+The stories are the next step of the walk that [RFC 0009](0009-the-landing-page.md) opens, so they are drawn the same way. The first version imported `classical.css`, the decks' paper theme, and overrode it piece by piece. It drew a light mat round every photograph and let the edges of wide frames show against a slate ground.
+
+- **One set of tokens.** `stories/reader.css` declares the landing page's ground, ink, gold, rules and type, copied from `index.html` rather than shared, so that the landing page stays one file. `STORY-006` holds the two equal.
+- **The opening is the portrait the reader chose.** Each story opens on the same drawing from `site/worlds/`, with the same label, name and size line as on the landing row. Below it, the question and the first photograph.
+- **Photographs are never framed.** Each sits beside its copy, never under it, runs to the edge of the window and fades to black on its other sides. Colours inside the frame are left as published, and the inspector still shows the whole image. `STORY-007` checks the rendered edges at 1440 and 390 CSS pixels.
+- **Diagrams lose their card.** A gold label, the diagram on black and hairline rows.
+- **Navigation is the landing's.** The chapters are a hairline rail with a gold mark, segments on a phone. Back is a round arrow, Next chapter the gold pill. The end of a story hands on to its related world with that world's portrait, as the route's "then" joins one leg to the next.
+
+A cross-document view transition that carried the portrait from the landing row into the story was built and taken out. With it, Chromium lays the page out before `reader.js` hides the other chapters, and their photographs load, which `STORY-005` forbids.
+
 ## Review
 
 The [original slide audit](../editorial/slide-audit.md) covers all 42 existing plates. The [observation ledger](../editorial/observations.md) records the input used for each new image and credits. The [requirements](../specs/stories.spec.md) cover the new journeys. Source checking and automated tests do not substitute for a planetary-science editor, rights review for a particular venue, assistive-technology testing and evaluation with visitors.

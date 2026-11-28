@@ -9,3 +9,5 @@ Introduced by [RFC 0010](../rfcs/0010-world-stories.md).
 | `STORY-003` | MUST | With scripting disabled each story and its chapter links remain readable. Reader pages fit a 320 CSS-pixel viewport and a landscape phone without horizontal scrolling. |
 | `STORY-004` | MUST | Image inspection offers fit, native pixels and stepped zoom, describes magnification above recorded detail, keeps keyboard focus within the dialog and returns focus to the opener on close. |
 | `STORY-005` | MUST | Chapter media resolves to local files, each raster has text alternatives and source attribution, and reader navigation does not fetch the full collection of other worlds. |
+| `STORY-006` | MUST | Every story uses the landing page's ground, ink, gold and type tokens, and loads no deck theme. |
+| `STORY-007` | MUST | No story photograph shows the edge of its frame: each meets the edge of the window or fades to black before its own edge, at 1440 and 390 CSS pixels wide. |

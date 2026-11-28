@@ -99,3 +99,75 @@ test('enlarged evidence and chapter controls reflow on a small screen @REQ STORY
   await page.keyboard.press('Enter');
   await expect(page.locator('.scene:visible')).toHaveAttribute('id', 'where-daylight-escapes');
 });
+
+// RFC 0010, "In the landing page's design": the stories are drawn with the
+// landing page's own ground, ink, gold and type, so the walk does not change
+// hands at the first click.
+test('every story shares the landing page tokens and loads no deck theme @REQ STORY-006', async ({ page }) => {
+  const tokens = ['--bg', '--ink', '--ink-2', '--ink-3', '--line', '--gold', '--heading', '--body'];
+  const read = () => page.evaluate(names => {
+    const style = getComputedStyle(document.documentElement);
+    return Object.fromEntries(names.map(name => [name, style.getPropertyValue(name).trim()]));
+  }, tokens);
+  await page.goto('/');
+  const landing = await read();
+  for (const name of tokens) expect(landing[name], name).not.toBe('');
+  for (const world of worlds) {
+    await page.goto(`/stories/${world}.html`);
+    expect(await read(), world).toEqual(landing);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+    const sheets = await page.evaluate(() => [...document.styleSheets].map(sheet => sheet.href || ''));
+    expect(sheets.filter(href => href.includes('classical.css')), world).toEqual([]);
+  }
+});
+
+// A photograph either meets the edge of the window or fades to black before
+// its own edge: no mat, no frame, no visible rectangle of someone else's sky.
+// 24 of 255 is under a tenth of full brightness; a hard edge reads far above it.
+async function brightestEdges(page, img) {
+  const box = await img.boundingBox();
+  const viewport = page.viewportSize();
+  const shot = await page.screenshot({ clip: box, animations: 'disabled' });
+  const edges = await page.evaluate(async ({ data }) => {
+    const bitmap = await createImageBitmap(await (await fetch('data:image/png;base64,' + data)).blob());
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bitmap, 0, 0);
+    const { width, height } = canvas;
+    const pixels = ctx.getImageData(0, 0, width, height).data;
+    const at = (x, y) => { const i = (y * width + x) * 4; return Math.max(pixels[i], pixels[i + 1], pixels[i + 2]); };
+    const line = (points) => Math.max(...points);
+    const span = (n) => Array.from({ length: n }, (_, i) => i);
+    // One pixel in, so that a fractional box does not count its neighbour's row.
+    return {
+      top: line(span(width).map(x => at(x, 1))), bottom: line(span(width).map(x => at(x, height - 2))),
+      left: line(span(height).map(y => at(1, y))), right: line(span(height).map(y => at(width - 2, y))),
+    };
+  }, { data: shot.toString('base64') });
+  return { edges, meetsLeft: box.x <= 1, meetsRight: box.x + box.width >= viewport.width - 1 };
+}
+
+for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test.describe(`story photographs at ${size.width} px`, () => {
+    test.use({ viewport: size });
+    test('show no frame edge @REQ STORY-007', async ({ page }) => {
+      test.setTimeout(120_000);
+      for (const world of worlds) {
+        await page.goto(`/stories/${world}.html`);
+        const ids = await page.locator('.scene').evaluateAll(scenes => scenes.filter(s => s.querySelector('.plate img')).map(s => s.id));
+        for (const id of ids) {
+          await page.goto(`/stories/${world}.html#${id}`);
+          const img = page.locator(`#${id} .plate img`);
+          await img.evaluate(el => el.decode());
+          await img.scrollIntoViewIfNeeded();
+          const { edges, meetsLeft, meetsRight } = await brightestEdges(page, img);
+          const where = `${world}#${id}`;
+          expect(edges.top, `${where}: top edge`).toBeLessThanOrEqual(24);
+          expect(edges.bottom, `${where}: bottom edge`).toBeLessThanOrEqual(24);
+          if (!meetsLeft) expect(edges.left, `${where}: left edge`).toBeLessThanOrEqual(24);
+          if (!meetsRight) expect(edges.right, `${where}: right edge`).toBeLessThanOrEqual(24);
+        }
+      }
+    });
+  });
+}
