@@ -117,6 +117,34 @@
     if (link && link.hash === location.hash) showChapter(true);
   });
   window.addEventListener('hashchange', () => showChapter(true));
+  const printButton = document.querySelector('[data-print-story]');
+  const plates = [...document.querySelectorAll('.scene .plate img')];
+
+  function preparePrint() {
+    return Promise.all(plates.map(plate => {
+      plate.loading = 'eager';
+      if (plate.complete && plate.naturalWidth) plate.classList.add('print-ready');
+      return plate.decode().then(() => plate.classList.add('print-ready'), () => {});
+    }));
+  }
+
+  async function printStory() {
+    if (printButton.disabled) return;
+    printButton.disabled = true;
+    printButton.textContent = 'Preparing images…';
+    try {
+      await preparePrint();
+      window.print();
+    } finally {
+      printButton.disabled = false;
+      printButton.textContent = 'Print story';
+    }
+  }
+
+  printButton.addEventListener('click', printStory);
+  // Native print events cannot wait for promises. Print CSS supplies a compact
+  // copy of each observation until its normal image has finished decoding.
+  window.addEventListener('beforeprint', preparePrint);
   document.documentElement.classList.add('enhanced');
   nav.hidden = false;
   showChapter();

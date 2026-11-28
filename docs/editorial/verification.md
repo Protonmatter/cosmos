@@ -18,6 +18,8 @@ From the home page, click an off-centre portrait. It should open that world's ow
 
 ## Cold entry and image cost
 
+Each story links one low-priority, print-only stylesheet containing compact copies of its own photographs. Stylesheet sizes range from about 14 to 46 KiB before HTTP compression. This is an additional stylesheet transfer on browsers that fetch print styles during screen reading. The full plates retain their normal lazy loading. “Print story” waits for their decoding. A native print dialog can take its snapshot immediately and uses the compact photograph wherever a plate is still loading. Regenerate these styles with `python tools/story-print-previews.py` after updating a story's photographs.
+
 Each measurement used a fresh Chromium 151 context with a cold cache. The local file-backed HTTP response handler introduced no network throttling and blocked external fonts. Only the active chapter requested a raster in each case. The estimated decoded footprint is width × height × four bytes and excludes browser overhead. The regression suite repeats these entries against the repository HTTP server.
 
 | Entry | CSS viewport and pixel ratio | Selected image | Raster bytes | Estimated decoded size |

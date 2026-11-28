@@ -91,6 +91,7 @@ dialog::backdrop { background:#000d; }
   .scene,.scene[hidden] { display:block !important; break-after:page; padding:1cm; color:black; }
   figure { margin-top:.5cm; break-inside:avoid; }
   .plate img { height:8cm; }
+  .plate img:not(.print-ready) { content:var(--print-photo, normal); }
   .evidence { background:#eee; }
   figcaption,.credit { color:#222; }
   h1,h2 { font-size:28pt; }

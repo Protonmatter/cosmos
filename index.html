@@ -70,7 +70,7 @@
   .plate .fact i::before { content: '·'; margin: 0 .6em; }
   .plate .enter { margin-top: 16px; padding: 10px 20px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-family: var(--heading); font-size: 19px; line-height: 1; transition: background .2s, color .2s; }
   .stage:hover .enter, .stage:focus-visible .enter { background: var(--gold); color: #120d05; }
-  .stage:focus-visible { outline: none; }
+  .stage:focus-visible { outline-offset: -3px; }
   .stage:focus-visible .name { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 8px; text-decoration-thickness: 1px; }
   /* The arrows sit either side of the name they change, never over a photograph. */
   .step { position: absolute; top: calc(var(--stage) + 34px + clamp(44px, 5.2vw, 76px) / 2); z-index: 3; width: 48px; height: 48px; margin-top: -24px; border-radius: 50%; border: 1px solid var(--line); background: #000; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s, opacity .2s; }
@@ -470,13 +470,19 @@
     prev.disabled = best === 0; next.disabled = best === stages.length - 1;
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(measure); } }
-  function go(index) {
+  function go(index, instant) {
     index = Math.max(0, Math.min(stages.length - 1, index));
     var stage = stages[index];
-    track.scrollTo({ left: stage.offsetLeft + stage.offsetWidth / 2 - track.clientWidth / 2, behavior: calm.matches ? 'instant' : 'smooth' });
+    track.scrollTo({ left: stage.offsetLeft + stage.offsetWidth / 2 - track.clientWidth / 2, behavior: instant || calm.matches ? 'instant' : 'smooth' });
   }
 
   track.addEventListener('scroll', queue, { passive: true });
+  track.addEventListener('focusin', function (event) {
+    if (event.target.matches('.stage:focus-visible')) {
+      go(stages.indexOf(event.target), true);
+      measure();
+    }
+  });
   window.addEventListener('resize', queue);
   prev.addEventListener('click', function () { go(current - 1); });
   next.addEventListener('click', function () { go(current + 1); });
@@ -484,25 +490,24 @@
     var step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     if (!step) return;
     event.preventDefault();
-    var target = Math.max(0, Math.min(stages.length - 1, current + step));
-    go(target);
-    /* Focus travels with the row, so that Enter opens the world now on show
-       and not the one the visitor has just left. */
-    if (stages.indexOf(document.activeElement) !== -1) stages[target].focus({ preventScroll: true });
+    var focused = stages.indexOf(document.activeElement);
+    var target = Math.max(0, Math.min(stages.length - 1, (focused < 0 ? current : focused) + step));
+    if (focused < 0) go(target);
+    else stages[target].focus({ preventScroll: true });
   });
   function restoreWorld() {
     var returnId = location.hash.slice(1) || (history.state && history.state.world);
     var stage = document.getElementById(returnId);
     if (stage && stages.includes(stage)) {
-      track.scrollTo({ left: stage.offsetLeft + (stage.offsetWidth - track.clientWidth) / 2, behavior: 'instant' });
+      go(stages.indexOf(stage), true);
     }
     measure();
   }
   document.querySelector('.worlds').addEventListener('click', function (event) {
     var link = event.target.closest('a[href]');
-    if (!link) return;
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var stage = stages.find(function (item) { return item.href === link.href; });
-    if (stage) history.replaceState({ world: stage.id }, '');
+    if (stage) history.replaceState({ ...history.state, world: stage.id }, '', '#' + stage.id);
   });
   window.addEventListener('pageshow', restoreWorld);
   window.addEventListener('hashchange', restoreWorld);

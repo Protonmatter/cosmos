@@ -152,6 +152,38 @@ test.describe('Landing page', () => {
     await expect(page).toHaveURL(/stories\/mercury\.html$/);
   });
 
+  test('Tab centres an already visible portrait and arrows advance from keyboard focus @REQ LAND-011', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.locator('#world-sun').focus();
+    await page.keyboard.press('Tab');
+    const mercury = page.locator('#world-mercury');
+    await expect(mercury).toBeFocused();
+    await expect(inFocus(page)).toHaveText('Mercury');
+    await atRest(page, 'mercury');
+    await expect(mercury.locator('.plate')).toHaveCSS('opacity', '1');
+    await expect(mercury).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#world-venus')).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(inFocus(page)).toHaveText('Mercury');
+  });
+
+  test('Back restores the most recent story after returning through an older world fragment @REQ LAND-011', async ({ page }) => {
+    await page.goto('/stories/mars.html');
+    await page.getByRole('link', { name: 'Cosmos / Worlds' }).click();
+    await expect(inFocus(page)).toHaveText('Mars');
+    await page.locator('.tick[href="stories/neptune.html"]').click();
+    await expect(page).toHaveURL(/stories\/neptune\.html$/);
+    await page.goBack();
+    await expect(page).toHaveURL(/#world-neptune$/);
+    await expect(inFocus(page)).toHaveText('Neptune');
+    await page.reload();
+    await expect(inFocus(page)).toHaveText('Neptune');
+    await page.goForward();
+    await expect(page).toHaveURL(/stories\/neptune\.html$/);
+  });
+
   for (const motion of ['reduce', 'no-preference']) {
     test(`one activation opens an off-centre world with motion ${motion} @REQ LAND-011`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: motion });

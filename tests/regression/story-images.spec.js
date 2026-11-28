@@ -1,5 +1,43 @@
 import { test, expect } from '../support/fixtures.js';
 
+test('printing waits for unvisited plates and native print has a photo while they load @REQ STORY-005', async ({ page }) => {
+  await page.goto('/stories/saturn.html');
+  const photos = page.locator('.scene .plate img');
+  await photos.first().evaluate(img => img.decode());
+  const unvisited = photos.nth(1);
+  await expect(unvisited).toHaveAttribute('loading', 'lazy');
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/daphnis-*.webp', async route => {
+    await gate;
+    await route.continue();
+  });
+  await page.evaluate(() => {
+    window.print = () => {
+      window.printedPhotos = [...document.querySelectorAll('.scene .plate img')]
+        .map(img => img.complete && img.naturalWidth > 0);
+    };
+  });
+  const request = page.waitForRequest('**/daphnis-*.webp');
+  try {
+    await page.getByRole('button', { name: 'Print story' }).click();
+    await request;
+    await expect(unvisited).toHaveAttribute('loading', 'eager');
+    expect(await page.evaluate(() => window.printedPhotos)).toBeUndefined();
+    await page.emulateMedia({ media: 'print' });
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await expect(page.locator('.scene:visible')).toHaveCount(8);
+    const content = await unvisited.evaluate(img => getComputedStyle(img).content);
+    expect(content).toMatch(/^url\("data:image\/webp;base64,/);
+    await expect(photos.first()).toHaveClass(/print-ready/);
+    await page.emulateMedia({ media: 'screen' });
+  } finally {
+    release();
+  }
+  await expect.poll(() => page.evaluate(() => window.printedPhotos)).toEqual([true, true, true, true]);
+  await expect(page.locator('.scene:visible')).toHaveCount(1);
+});
+
 const cases = [
   { world: 'mars', width: 1440, height: 900, dpr: 1, bytes: 132_000 },
   { world: 'uranus', width: 390, height: 844, dpr: 2, bytes: 16_000 },
