@@ -85,3 +85,15 @@ test.describe('plain HTML reader', () => {
     }
   });
 });
+
+test('enlarged evidence and chapter controls reflow on a small screen @REQ STORY-003', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/stories/sun.html#beneath-the-light');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(page.locator('.scene:visible .evidence')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  const next = page.locator('.chapter-nav .next');
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.scene:visible')).toHaveAttribute('id', 'where-daylight-escapes');
+});

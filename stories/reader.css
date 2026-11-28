@@ -68,12 +68,17 @@ dialog::backdrop { background:#000d; }
 .present .plate img { height:min(40vh,27vw); }
 .present .outline:not([open]) { margin-block: .2rem; }
 @media (max-width:760px), (orientation:portrait) and (max-width:1100px) {
-  .scene { grid-template-columns:1fr; gap:1.3rem; }
+  .scene { grid-template-columns:minmax(0,1fr); gap:1.3rem; overflow-wrap:anywhere; }
   .plate img { height:auto; max-height:65vh; }
   .outline ol { columns:1; }
   .bar,.chapter-nav { gap:.4rem .8rem; }
   .present main { width:100%; }
   .present .scene { aspect-ratio:auto; }
+}
+@media (max-width:35em) {
+  .evidence dl>div { grid-template-columns:minmax(0,1fr); gap:.25rem; }
+  .chapter-nav { flex-wrap:wrap; }
+  .endlinks, .chapter-nav, .outline { overflow-wrap:anywhere; }
 }
 @media (max-height:530px) and (orientation:landscape) {
   .scene { padding-block:1.5rem; }

@@ -13,6 +13,7 @@ From the home page, click an off-centre portrait. It should open that world's ow
 - Static validation and requirement traceability ran against the working tree.
 - A separate Chromium 151 direct-file check exercised all ten home-page portrait links, all 80 chapters and their active images, each return-to-world link, browser history and refresh, plus keyboard focus in the story image dialog.
 - The check measured horizontal document overflow in all 80 chapters at 320 × 568, 360 × 800, 390 × 844, 844 × 390, 768 × 1024, 1024 × 1366, 1440 × 900 and 3840 × 2160. All 640 measurements fit the viewport.
+- A second pass used Chromium 151 and Playwright WebKit 26.5 on Windows at 320 × 568, DPR 2, doubled root text size and reduced motion. All 80 chapters fit in both engines after the evidence lists and chapter navigation were adjusted. Blocking the Mars opening image in each engine preserved its description, caption, narrative and next-chapter link. Safari on Apple devices and Firefox were not exercised.
 - The repository browser suite includes coverage of single-click navigation, direct entry, history, modal focus, no-script reading and the JunoCam explorer. The pull request's checks record the result against the project lockfile.
 
 ## Cold entry and image cost
