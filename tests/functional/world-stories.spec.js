@@ -53,9 +53,11 @@ test('named chapters keep their position through history and presentation @REQ S
 test('the image dialog keeps and restores focus @REQ STORY-004', async ({ page }) => {
   await page.goto('/stories/venus.html#a-globe-built-from-echoes');
   const trigger = page.locator('.scene:visible .plate');
+  await expect(trigger).toHaveCSS('filter', 'none');
   await trigger.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
+  await expect(dialog.locator('img')).toHaveCSS('filter', 'none');
   await dialog.getByRole('button', { name: 'Native pixels' }).click();
   await expect(dialog.locator('img')).toHaveClass('native');
   await dialog.getByRole('button', { name: 'Zoom in' }).click();

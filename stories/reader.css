@@ -34,7 +34,7 @@ h2 { font-size:clamp(2.65rem,4.8vw,5.3rem); }
 .source { margin-top:1.2rem; font-size:.84rem; color:var(--quiet); }
 .source a { display:inline-block; padding:.3rem 0; }
 figure { min-width:0; }
-.plate { background:#050708; display:flex; justify-content:center; align-items:center; }
+.plate { background:#050708; display:flex; justify-content:center; align-items:center; filter:none; }
 .plate img { display:block; width:100%; height:clamp(270px,48vh,620px); object-fit:contain; }
 figcaption { font-size:.93rem; line-height:1.55; margin:.75rem 0 .4rem; color:#e3ded5; }
 .credit { margin:.45rem 0; font-size:.8rem; color:var(--quiet); }
