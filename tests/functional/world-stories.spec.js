@@ -535,3 +535,37 @@ test('without its script the heat-balance figure shows today and no controls @RE
   await expect(figure.locator('.trap-readout')).toHaveText(/about 15 °C\.$/);
   await expect(figure.getByRole('slider')).toHaveCount(0);
 });
+
+// RFC 0011 stage 2: chapter 12 of the Earth story puts Earth's history on one day.
+test('the deep-time clock follows the chosen moment @REQ STORY-011', async ({ page }) => {
+  await page.goto('/stories/earth.html#a-young-violent-world');
+  const figure = page.locator('#a-young-violent-world figure[data-deep-time]');
+  const moment = figure.getByRole('slider', { name: 'Moment in Earth’s history' });
+  const readout = figure.locator('.trap-readout');
+  await expect(moment).toBeVisible();
+  await expect(readout).toHaveText('4.4 billion years ago is 01:02 on Earth’s 24-hour day. Nearest marked moment: the oldest zircons, about 4.4 billion years ago, at 01:02.');
+  const handAtStart = await figure.locator('.d-hand').getAttribute('x2');
+
+  await moment.fill('2.2');
+  await expect(readout).toHaveText(/^2\.4 billion years ago is 11:28 .* the Great Oxidation/);
+  await expect(moment).toHaveAttribute('aria-valuetext', '2.4 billion years ago');
+  expect(await figure.locator('.d-hand').getAttribute('x2')).not.toBe(handAtStart);
+
+  await moment.fill('4.6');
+  await expect(readout).toHaveText(/^Today is 24:00 .* our species, about 300,000 years ago, at 23:59:54\.$/);
+  await expect(moment).toHaveAttribute('aria-valuetext', 'today');
+  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+
+  await moment.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(moment).toHaveAttribute('aria-valuetext', '10 million years ago');
+});
+
+test('without its script the deep-time clock shows the oldest zircons and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+  await page.route('**/stories/deep-time.js', route => route.abort());
+  await page.goto('/stories/earth.html#a-young-violent-world');
+  const figure = page.locator('#a-young-violent-world figure[data-deep-time]');
+  await expect(figure.locator('svg')).toBeVisible();
+  await expect(figure.locator('.trap-readout')).toHaveText(/^4\.4 billion years ago is 01:02/);
+  await expect(figure.getByRole('slider')).toHaveCount(0);
+});
