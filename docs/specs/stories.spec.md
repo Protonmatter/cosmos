@@ -17,3 +17,4 @@ Introduced by [RFC 0010](../rfcs/0010-world-stories.md).
 | `STORY-011` | MUST | Each interactive diagram in the Earth story (RFC 0011) lets the reader set its inputs with labelled, keyboard-operable controls. The drawing and a text readout follow the model stated on the figure. Without scripting the figure shows its default drawing and readout and no controls. |
 | `STORY-012` | MUST | Every Sun, Mercury and Venus chapter ends with a topic-specific interactive diagram. Every existing Earth evidence figure is interactive. A keyboard action changes the drawing and a text explanation. |
 | `STORY-013` | MUST | Without scripting these figures show their default drawing and explanation, with inactive controls hidden. Figures and labels fit a phone viewport. |
+| `STORY-014` | MUST | The Moon story lets readers reveal the Vavilov and Hertzsprung rim traces by keyboard. Each trace stays registered to the same terrain in the reading view and while zooming the photograph. |

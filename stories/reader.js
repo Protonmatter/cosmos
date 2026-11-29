@@ -79,6 +79,7 @@
     viewer.querySelector('figcaption').textContent = figure.querySelector('figcaption').textContent;
     viewer.querySelector('[data-product]').href = figure.querySelector('.product').href;
     fit();
+    viewer.dispatchEvent(new CustomEvent('cosmos:inspect-photo', { detail: figure }));
     viewer.showModal();
     viewer.querySelector('[data-close]').focus();
     // Some browsers do not focus a link on pointer activation.
