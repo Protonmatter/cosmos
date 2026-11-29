@@ -38,10 +38,19 @@ export function tidesSentence(days) {
   return `Day ${Math.round(days)} after new Moon (${phaseName(days)}): the tidal range is ${range.toFixed(2)} times the Moon’s tide alone, ${tideKind(range)}.`;
 }
 
-// Drawing, in the figure's 400 x 172 viewBox, seen from above: the Sun to the left, Earth in
-// the middle wrapped in an exaggerated ocean, the Moon on its orbit, and a bar for the range.
-const EX = 150, EY = 86, ORBIT = 64, BAR_X = 262, BAR_W = 120;
+// North-polar view above the monthly range chart. The solid Earth lies
+// inside even the lowest model tide (radius 34 - 10 - 4.6).
+const EX = 150, EY = 86, ORBIT = 64;
 const n = (v) => Math.round(v * 10) / 10;
+const tideX = days => n(54 + 322 * days / SYNODIC);
+const tideY = range => n(215 - 54 * (range - 1));
+
+export function monthCurve() {
+  return Array.from({length: 121}, (_, i) => {
+    const day = SYNODIC * i / 120;
+    return `${i ? 'L' : 'M'}${tideX(day)} ${tideY(tidalRange(moonAngle(day)))}`;
+  }).join(' ');
+}
 
 /** SVG geometry for a number of days after new Moon. */
 export function tidesShapes(days) {
@@ -57,7 +66,7 @@ export function tidesShapes(days) {
   return {
     ocean: `M${points.join('L')}Z`,
     moon: { x: n(EX + ORBIT * Math.cos(moonDir)), y: n(EY - ORBIT * Math.sin(moonDir)) },
-    bar: n(BAR_W * range / 1.5),
+    plot: {x: tideX(days), y: tideY(range)},
     range,
   };
 }
@@ -67,7 +76,11 @@ function draw(figure, days) {
   figure.querySelector('.t-ocean').setAttribute('d', s.ocean);
   const moon = figure.querySelector('.t-moon');
   moon.setAttribute('cx', s.moon.x); moon.setAttribute('cy', s.moon.y);
-  figure.querySelector('.t-bar').setAttribute('width', s.bar);
+  figure.querySelector('.t-axis').setAttribute('d', `M${2 * EX - s.moon.x} ${2 * EY - s.moon.y}L${s.moon.x} ${s.moon.y}`);
+  figure.querySelector('.t-cursor').setAttribute('d', `M${s.plot.x} 186V247`);
+  const point = figure.querySelector('.t-point');
+  point.setAttribute('cx', s.plot.x); point.setAttribute('cy', s.plot.y);
+  figure.querySelector('.t-phase').textContent = phaseName(days);
   figure.querySelector('.t-value').textContent = `${s.range.toFixed(2)} ×`;
   const sentence = tidesSentence(days);
   figure.querySelector('.trap-readout').textContent = sentence;

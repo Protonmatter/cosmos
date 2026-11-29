@@ -37,7 +37,15 @@ export function heatSentence(albedo, epsilon) {
   return `Reflecting ${percent(albedo)} of sunlight, Earth absorbs ${Math.round(absorbed(albedo))} W/m² averaged over the globe; ${greenhouse} the surface averages about ${celsiusLabel(surfaceCelsius(albedo, epsilon))}.`;
 }
 
-// Drawing, in the figure's 400 x 172 viewBox: a thermometer from −80 °C to 60 °C on the right.
+// Shortwave and longwave fluxes in the one-layer model, in W/m².
+export function heatBudget(albedo, epsilon) {
+  const incoming = SOLAR / 4;
+  const escaping = absorbed(albedo);
+  const emitted = escaping / (1 - epsilon / 2);
+  return {incoming, reflected: incoming * albedo, escaping, emitted, returned: emitted * epsilon / 2};
+}
+
+// Thermometer coordinates are local to its translated group.
 const T_MIN = -80, T_MAX = 60, TUBE_TOP = 20, TUBE_BOTTOM = 130;
 const n = (v) => Math.round(v * 10) / 10;
 
@@ -59,19 +67,22 @@ export function heatShapes(albedo, epsilon) {
 
 function draw(figure, albedo, epsilon) {
   const s = heatShapes(albedo, epsilon);
+  const flux = heatBudget(albedo, epsilon);
   const q = (sel) => figure.querySelector(sel);
-  q('.h-reflected').setAttribute('stroke-width', s.reflected);
-  q('.h-reflected-label').textContent = s.reflectedLabel;
-  q('.h-band').setAttribute('opacity', s.band);
-  q('.h-band-label').textContent = s.bandLabel;
-  q('.h-back').setAttribute('stroke-width', s.back);
+  for (const key of ['reflected', 'escaping']) {
+    q(`.h-${key}`).setAttribute('width', n(170 * flux[key] / flux.incoming));
+  }
+  for (const key of ['reflected', 'escaping', 'emitted', 'returned']) {
+    q(`[data-flux="${key}"]`).textContent = Math.round(flux[key]);
+  }
+  q('.h-back').setAttribute('visibility', epsilon === 0 ? 'hidden' : 'visible');
+  q('.h-back').setAttribute('stroke-width', n(1.2 + s.back));
   q('.h-mercury').setAttribute('y', s.mercury.y);
   q('.h-mercury').setAttribute('height', s.mercury.height);
-  q('.h-back-label').setAttribute('opacity', epsilon === 0 ? 0 : 1);
   q('.h-temp').textContent = s.temperature;
   const sentence = heatSentence(albedo, epsilon);
   q('.trap-readout').textContent = sentence;
-  q('svg').setAttribute('aria-label', `Incoming sunlight, the reflected share, the greenhouse layer and the surface temperature. ${sentence}`);
+  q('svg').setAttribute('aria-label', `Global radiation budget in watts per square metre. Of ${Math.round(flux.incoming)} incoming, ${Math.round(flux.reflected)} is reflected and ${Math.round(flux.escaping)} escapes as infrared. The surface emits ${Math.round(flux.emitted)} and the air returns ${Math.round(flux.returned)}. Model surface temperature ${s.temperature}.`);
   q('[data-value="albedo"]').textContent = percent(albedo);
   q('[data-value="epsilon"]').textContent = strength(epsilon);
 }

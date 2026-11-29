@@ -10,8 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:wght@400;600&display=swap">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="chapter-lab.css">
   <link rel="stylesheet" href="print/sun.css" media="print">
   <script defer src="reader.js"></script>
+  <script type="module" src="chapter-lab.js"></script>
 </head>
 <body>
   <a class="skip" href="#a-flash-above-the-disc">Skip to the story</a>
@@ -51,6 +53,57 @@
         <figcaption>The X4.2 flare from Active Region 4366 at its peak, in light from plasma near 10 million kelvin. The spikes and the vertical streak are the instrument overwhelmed by the flash, not structures on the Sun.</figcaption>
         <p class="credit">SDO / AIA · 4 February 2026, 12:13:07 UTC · extreme ultraviolet, 131 Å<br>NASA/SDO and the AIA science team · rendered with Helioviewer.org · <a class="product" href="https://helioviewer.org/?date=2026-02-04T12:13:07.000Z&amp;imageScale=0.6&amp;centerX=0&amp;centerY=0&amp;imageLayers=%5BSDO,AIA,131,1,100%5D">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>How bright was the February flare?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-describedby="a-flash-above-the-disc-reading" aria-label="Logarithmic GOES flare scale with C, M and X classes and a movable peak-flux marker.">
+            <text x="31" y="36" text-anchor="start">Peak soft X-ray flux at Earth</text>
+            <text x="31" y="181" text-anchor="start">Flux in watts per square metre</text>
+            <rect x="32" y="86" width="112" height="30" fill="#263c41" stroke="none" stroke-width="1"/>
+            <text x="88" y="106" text-anchor="middle">C</text>
+            <text x="32" y="143" text-anchor="middle">10⁻⁶</text>
+            <path d="M32.0 118v6 M65.7 118v3 M85.4 118v3 M99.4 118v3 M110.3 118v3 M119.2 118v3 M126.7 118v3 M133.1 118v3 M138.9 118v3 " fill="none" stroke="#87928f" stroke-width="1"/>
+            <rect x="144" y="86" width="112" height="30" fill="#3e4340" stroke="none" stroke-width="1"/>
+            <text x="200" y="106" text-anchor="middle">M</text>
+            <text x="144" y="143" text-anchor="middle">10⁻⁵</text>
+            <path d="M144.0 118v6 M177.7 118v3 M197.4 118v3 M211.4 118v3 M222.3 118v3 M231.2 118v3 M238.7 118v3 M245.1 118v3 M250.9 118v3 " fill="none" stroke="#87928f" stroke-width="1"/>
+            <rect x="256" y="86" width="112" height="30" fill="#624632" stroke="none" stroke-width="1"/>
+            <text x="312" y="106" text-anchor="middle">X</text>
+            <text x="256" y="143" text-anchor="middle">10⁻⁴</text>
+            <path d="M256.0 118v6 M289.7 118v3 M309.4 118v3 M323.4 118v3 M334.3 118v3 M343.2 118v3 M350.7 118v3 M357.1 118v3 M362.9 118v3 " fill="none" stroke="#87928f" stroke-width="1"/>
+            <path d="M32 117H368 M368 117v7" fill="none" stroke="#87928f" stroke-width="1"/>
+            <text x="368" y="143" text-anchor="middle">10⁻³</text>
+            <g data-lab-frame data-reading="The February 4 flare peaked at X4.2, equivalent to 0.00042 W/m² in the GOES soft X-ray band. SDO’s image shows where the flare occurred. GOES measures the flux from the whole solar disc.">
+            <text x="326" y="63" text-anchor="middle">X4.2 observed</text>
+            <path d="M326 69v14" fill="none" stroke="#ffdea0" stroke-width="2.2"/>
+            <path d="M322 79l4 6 4-6" fill="none" stroke="#ffdea0" stroke-width="1.8"/>
+            <circle cx="326" cy="117" r="4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            </g>
+            <g data-lab-frame hidden data-reading="X1 begins at 0.00010 W/m². The observed flare reached 4.2 times this threshold in the same X-ray band.">
+            <text x="256" y="63" text-anchor="middle">X1 threshold</text>
+            <path d="M256 69v14" fill="none" stroke="#ffdea0" stroke-width="2.2"/>
+            <path d="M252 79l4 6 4-6" fill="none" stroke="#ffdea0" stroke-width="1.8"/>
+            <circle cx="256" cy="117" r="4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            </g>
+            <g data-lab-frame hidden data-reading="M1 begins at 0.000010 W/m². X1 is ten times stronger on this scale, and the February 4 peak was 42 times the M1 threshold.">
+            <text x="144" y="63" text-anchor="middle">M1 threshold</text>
+            <path d="M144 69v14" fill="none" stroke="#ffdea0" stroke-width="2.2"/>
+            <path d="M140 79l4 6 4-6" fill="none" stroke="#ffdea0" stroke-width="1.8"/>
+            <circle cx="144" cy="117" r="4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Compare peak X-ray flux</legend>
+            <button type="button" data-lab-choice>4 Feb flare</button>
+            <button type="button" data-lab-choice>X1 threshold</button>
+            <button type="button" data-lab-choice>M1 threshold</button>
+          </fieldset>
+          <p id="a-flash-above-the-disc-reading" data-lab-readout>The February 4 flare peaked at X4.2, equivalent to 0.00042 W/m² in the GOES soft X-ray band. SDO’s image shows where the flare occurred. GOES measures the flux from the whole solar disc.</p>
+          <p class="lab-model">Each class boundary marks a tenfold change in the 0.1 to 0.8 nm band. X-class continues above the plotted range. <a href="https://hdrl.gsfc.nasa.gov/LWS_Space_Weather/GOES_Xray_descrip.html">GOES scale</a> · <a href="https://science.nasa.gov/blogs/solar-cycle-25/2026/02/04/sun-releases-strong-flare-10/">NASA event record</a></p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="beneath-the-light" data-chapter="Beneath the light" aria-labelledby="title-beneath-the-light">
       <div class="copy">
@@ -66,11 +119,88 @@
         <figcaption>Motion along SDO’s line of sight: darker is toward the spacecraft, lighter away. The shading from left to right is the Sun’s rotation. The fine mottling is the surface rising and falling as sound waves ring through the interior; timing those waves lets helioseismology probe layers no camera can see.</figcaption>
         <p class="credit">SDO / HMI · 4 February 2026, 12:10:38 UTC · quick-look Dopplergram, label strip removed<br>NASA/SDO and the HMI science team · <a class="product" href="https://sdo.gsfc.nasa.gov/assets/img/browse/2026/02/04/20260204_121038_4096_HMID.jpg">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>From centre to daylight · schematic</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="From centre to daylight · schematic. A text explanation follows."><circle cx="140" cy="86" r="68" fill="#6e3e25"/><circle cx="140" cy="86" r="48" fill="#b0713c"/><circle cx="140" cy="86" r="19" fill="#ffe09c"/><g class="leader"><path d="M140 86h110"/><path d="M164 58l26-22h60"/><path d="M190 125l25 11h35"/></g><text x="258" y="90">Core</text><text x="258" y="40">Radiative zone</text><text x="258" y="140">Convection zone</text></svg><dl><div><dt>Core</dt><dd>Hydrogen nuclei fuse into helium.</dd></div>
-          <div><dt>Radiative interior</dt><dd>Radiation carries energy through dense plasma.</dd></div>
-          <div><dt>Outer interior</dt><dd>Rising and sinking plasma carries heat toward the surface.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>How energy moves from the core toward daylight</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-describedby="beneath-the-light-reading" aria-label="A solar cross-section marks the selected layer and magnifies fusion, radiative transport or circulating plasma.">
+            <defs>
+            <radialGradient id="sun-interior"><stop offset="0%" stop-color="#cd924f"/><stop offset="56%" stop-color="#8e5334"/><stop offset="100%" stop-color="#5d3930"/></radialGradient>
+            </defs>
+            <circle cx="95" cy="98" r="66" fill="#6a4030" stroke="#d89458" stroke-width="1.5"/>
+            <circle cx="95" cy="98" r="47" fill="url(#sun-interior)" stroke="#b97848" stroke-width="1"/>
+            <circle cx="95" cy="98" r="15" fill="#ffd284" stroke="#eaae66" stroke-width="1"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(0 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(24 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(48 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(72 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(96 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(120 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(144 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(168 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(192 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(216 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(240 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(264 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(288 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(312 95 98)"/>
+            <path d="M142 97q4-9 15-7q3 8-14 11" fill="none" stroke="#a46b43" stroke-width="0.8" transform="rotate(336 95 98)"/>
+            <text x="95" y="186" text-anchor="middle">Solar cross-section</text>
+            <path d="M194 26v135" fill="none" stroke="#43514f" stroke-width="1"/>
+            <g data-lab-frame data-reading="In the core, a sequence of nuclear reactions turns four hydrogen nuclei into one helium nucleus. A small loss of mass supplies energy. The circles show the starting and ending nuclei.">
+            <circle cx="95" cy="98" r="6" fill="none" stroke="#8ce0d2" stroke-width="2"/>
+            <path d="M101 98L177 98l17 -12" fill="none" stroke="#8ce0d2" stroke-width="1.1"/>
+            <text x="292" y="45" text-anchor="middle">Nuclear fusion</text>
+            <circle cx="237" cy="74" r="5.5" fill="#ffdea0" stroke="#be6a3e" stroke-width="1"/>
+            <circle cx="258" cy="71" r="5.5" fill="#ffdea0" stroke="#be6a3e" stroke-width="1"/>
+            <circle cx="237" cy="103" r="5.5" fill="#ffdea0" stroke="#be6a3e" stroke-width="1"/>
+            <circle cx="259" cy="100" r="5.5" fill="#ffdea0" stroke="#be6a3e" stroke-width="1"/>
+            <path d="M274 87l34 0 M302.0 84.0L308 87 302.0 90.0" fill="none" stroke="#8ce0d2" stroke-width="1.9"/>
+            <circle cx="330" cy="82" r="7" fill="#ffdea0" stroke="#be6a3e" stroke-width="1"/>
+            <circle cx="339" cy="82" r="7" fill="#85c4c1" stroke="none" stroke-width="1"/>
+            <circle cx="330" cy="93" r="7" fill="#85c4c1" stroke="none" stroke-width="1"/>
+            <circle cx="339" cy="93" r="7" fill="#ffdea0" stroke="#be6a3e" stroke-width="1"/>
+            <text x="249" y="143" text-anchor="middle">Hydrogen</text>
+            <text x="335" y="143" text-anchor="middle">Helium</text>
+            </g>
+            <g data-lab-frame hidden data-reading="In the radiative interior, photons repeatedly interact with plasma. Each step can point in a new direction, while energy gradually diffuses outward.">
+            <circle cx="125" cy="94" r="6" fill="none" stroke="#8ce0d2" stroke-width="2"/>
+            <path d="M131 94L177 94l17 -12" fill="none" stroke="#8ce0d2" stroke-width="1.1"/>
+            <text x="292" y="45" text-anchor="middle">Radiative transport</text>
+            <path d="M229 125l11-24 18 11-2-26 22 10 13-23 11 18 12-25 18 8" fill="none" stroke="#ffdea0" stroke-width="2.4"/>
+            <path d="M332 74l17 -12 M342.4 63.0L349 62 345.8 67.9" fill="none" stroke="#ffdea0" stroke-width="1.9"/>
+            <circle cx="240" cy="101" r="3.3" fill="#be6a3e" stroke="#ffdea0" stroke-width="1"/>
+            <circle cx="258" cy="112" r="3.3" fill="#be6a3e" stroke="#ffdea0" stroke-width="1"/>
+            <circle cx="256" cy="86" r="3.3" fill="#be6a3e" stroke="#ffdea0" stroke-width="1"/>
+            <circle cx="278" cy="96" r="3.3" fill="#be6a3e" stroke="#ffdea0" stroke-width="1"/>
+            <circle cx="291" cy="73" r="3.3" fill="#be6a3e" stroke="#ffdea0" stroke-width="1"/>
+            <circle cx="302" cy="91" r="3.3" fill="#be6a3e" stroke="#ffdea0" stroke-width="1"/>
+            <circle cx="314" cy="66" r="3.3" fill="#be6a3e" stroke="#ffdea0" stroke-width="1"/>
+            <text x="289" y="148" text-anchor="middle">Many interactions</text>
+            </g>
+            <g data-lab-frame hidden data-reading="In the outer interior, hotter plasma rises and gives up heat near the photosphere. Cooler, denser plasma sinks. The moving gas carries energy outward.">
+            <circle cx="148" cy="95" r="6" fill="none" stroke="#8ce0d2" stroke-width="2"/>
+            <path d="M154 95L177 95l17 -12" fill="none" stroke="#8ce0d2" stroke-width="1.1"/>
+            <text x="292" y="45" text-anchor="middle">Convection</text>
+            <path d="M229 78Q267 71 291 76T355 76" fill="none" stroke="#be6a3e" stroke-width="2"/>
+            <path d="M248 121C235 96 247 79 269 80S287 105 283 124" fill="none" stroke="#eab570" stroke-width="2"/>
+            <path d="M321 125c12-16 14-46-5-46s-26 21-23 39" fill="none" stroke="#8ce0d2" stroke-width="2"/>
+            <path d="M245 103l2 -15 M243.2 93.6L247 88 249.2 94.3" fill="none" stroke="#eab570" stroke-width="1.9"/>
+            <path d="M326 99l-1 18 M328.3 111.2L325 117 322.3 110.8" fill="none" stroke="#8ce0d2" stroke-width="1.9"/>
+            <text x="244" y="150" text-anchor="middle">Rising</text>
+            <text x="329" y="150" text-anchor="middle">Sinking</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Follow the energy outward</legend>
+            <button type="button" data-lab-choice>Core</button>
+            <button type="button" data-lab-choice>Radiative zone</button>
+            <button type="button" data-lab-choice>Convection zone</button>
+          </fieldset>
+          <p id="beneath-the-light-reading" data-lab-readout>In the core, a sequence of nuclear reactions turns four hydrogen nuclei into one helium nucleus. A small loss of mass supplies energy. The circles show the starting and ending nuclei.</p>
+          <p class="lab-model">Layer sizes are approximate. The insets enlarge each process. <a href="https://science.nasa.gov/sun/facts/">NASA solar structure</a></p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="where-daylight-escapes" data-chapter="Where daylight escapes" aria-labelledby="title-where-daylight-escapes">
@@ -87,11 +217,52 @@
         <figcaption>The visible surface at the moment of the flare. The disc darkens toward its edge, where the light we receive comes from higher, cooler layers. The sunspots of Active Region 4366 lie above centre.</figcaption>
         <p class="credit">SDO / HMI · 4 February 2026, 12:13:09 UTC · visible-light continuum near 617 nm<br>NASA/SDO and the HMI science team · rendered with Helioviewer.org · <a class="product" href="https://helioviewer.org/?date=2026-02-04T12:13:09.000Z&amp;imageScale=0.591524&amp;centerX=0&amp;centerY=0&amp;imageLayers=%5BSDO,HMI,continuum,1,100%5D">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Following the energy</figcaption>
-        <dl><div><dt>Below the photosphere</dt><dd>Light is repeatedly absorbed and scattered.</dd></div>
-          <div><dt>At the photosphere</dt><dd>Much of the visible light we receive escapes here.</dd></div>
-          <div><dt>At Earth</dt><dd>That light warms land and ocean.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Why the Sun darkens toward its edge</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-describedby="where-daylight-escapes-reading" aria-label="Equal sample lengths at three viewing angles reach different vertical depths in a layered photosphere.">
+            <text x="26" y="33" text-anchor="start">Above the photosphere</text>
+            <rect x="24" y="96" width="241" height="22" fill="#463733" stroke="none" stroke-width="1"/>
+            <rect x="24" y="118" width="241" height="22" fill="#644633" stroke="none" stroke-width="1"/>
+            <rect x="24" y="140" width="241" height="22" fill="#845635" stroke="none" stroke-width="1"/>
+            <rect x="24" y="162" width="241" height="16" fill="#a47140" stroke="none" stroke-width="1"/>
+            <path d="M24 96h241 M24 118h241 M24 140h241 M24 162h241" fill="none" stroke="#b38152" stroke-width="0.8"/>
+            <text x="286" y="102" text-anchor="start">Cooler</text>
+            <text x="286" y="174" text-anchor="start">Warmer</text>
+            <path d="M277 103l0 62 M280.0 159.0L277 165 274.0 159.0" fill="none" stroke="#be6a3e" stroke-width="1.9"/>
+            <g data-lab-frame data-reading="Seen face-on, the sample ray runs nearly straight out. For the same path length through the gas, its starting point is deepest, where the visible photosphere is warmer and brighter.">
+            <path d="M115 161L115 96" fill="none" stroke="#ffdea0" stroke-width="3"/>
+            <path d="M115 96l0 -47 M112.0 55.0L115 49 118.0 55.0" fill="none" stroke="#ffdea0" stroke-width="1.9"/>
+            <circle cx="115" cy="161" r="4.8" fill="#8ce0d2" stroke="#132628" stroke-width="1"/>
+            <path d="M120 161h115" fill="none" stroke="#87928f" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M237 96h7 M241 96V161 M237 161h7" fill="none" stroke="#8ce0d2" stroke-width="1.6"/>
+            </g>
+            <g data-lab-frame hidden data-reading="At a slant, the same path length crosses less vertical depth. The light typically escapes from a higher, cooler layer.">
+            <path d="M82 142L128 96" fill="none" stroke="#ffdea0" stroke-width="3"/>
+            <path d="M128 96l46 -46 M167.6 52.1L174 50 171.9 56.4" fill="none" stroke="#ffdea0" stroke-width="1.9"/>
+            <circle cx="82" cy="142" r="4.8" fill="#8ce0d2" stroke="#132628" stroke-width="1"/>
+            <path d="M87 142h148" fill="none" stroke="#87928f" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M237 96h7 M241 96V142 M237 142h7" fill="none" stroke="#8ce0d2" stroke-width="1.6"/>
+            </g>
+            <g data-lab-frame hidden data-reading="A grazing ray crosses its sample of gas almost horizontally. Its starting point is shallowest. This is why the edge of the visible solar disc looks darker than the centre.">
+            <path d="M54 114L116 96" fill="none" stroke="#ffdea0" stroke-width="3"/>
+            <path d="M116 96l115 -33 M224.4 61.8L231 63 226.1 67.5" fill="none" stroke="#ffdea0" stroke-width="1.9"/>
+            <circle cx="54" cy="114" r="4.8" fill="#8ce0d2" stroke="#132628" stroke-width="1"/>
+            <path d="M59 114h176" fill="none" stroke="#87928f" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M237 96h7 M241 96V114 M237 114h7" fill="none" stroke="#8ce0d2" stroke-width="1.6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Move the line of sight</legend>
+            <button type="button" data-lab-choice>Disc centre</button>
+            <button type="button" data-lab-choice>Off-centre</button>
+            <button type="button" data-lab-choice>Near the limb</button>
+          </fieldset>
+          <p id="where-daylight-escapes-reading" data-lab-readout>Seen face-on, the sample ray runs nearly straight out. For the same path length through the gas, its starting point is deepest, where the visible photosphere is warmer and brighter.</p>
+          <p class="lab-model">Equal paths through uniform gas illustrate the viewing geometry. Layers are enlarged. Visible light escaping the photosphere reaches Earth in about eight minutes and warms land and ocean. <a href="https://nexsci.caltech.edu/workshop/2016/transits_group3.pdf">Caltech limb-darkening notes</a> · <a href="https://science.nasa.gov/sun/facts/">NASA Sun facts</a></p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="the-loops-at-the-limb" data-chapter="The loops at the limb" aria-labelledby="title-the-loops-at-the-limb">
@@ -108,6 +279,64 @@
         <figcaption>Six days after its flare, Active Region 4366 has turned to the Sun’s western edge. Seen side-on, its loops arch out and bend back to the surface along the magnetic field.</figcaption>
         <p class="credit">SDO / AIA · 10 February 2026, 12:00:09 UTC · extreme ultraviolet, 171 Å<br>NASA/SDO and the AIA science team · rendered with Helioviewer.org · <a class="product" href="https://helioviewer.org/?date=2026-02-10T12:00:09.000Z&amp;imageScale=0.6&amp;centerX=461&amp;centerY=-269&amp;imageLayers=%5BSDO,AIA,171,1,100%5D">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Turn a coronal loop from the limb to disc centre</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-describedby="the-loops-at-the-limb-reading" aria-label="A disc locator and a local enlarged view show the changing apparent height of a fixed semicircular loop.">
+            <defs>
+            <radialGradient id="sun-loop-disc"><stop offset="0%" stop-color="#a7703f"/><stop offset="75%" stop-color="#845234"/><stop offset="100%" stop-color="#42302b"/></radialGradient>
+            </defs>
+            <circle cx="66" cy="105" r="39" fill="url(#sun-loop-disc)" stroke="#eab570" stroke-width="1"/>
+            <path d="M27 105h78" fill="none" stroke="#b38966" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M66 66c-13 20-13 58 0 78m0-78c13 20 13 58 0 78" fill="none" stroke="#a77b58" stroke-width="0.8"/>
+            <text x="66" y="173" text-anchor="middle">Disc position</text>
+            <path d="M129 40v119" fill="none" stroke="#43514f" stroke-width="1"/>
+            <g data-lab-frame data-reading="At the limb, the observer sees this loop side-on. Both anchored ends lie on the same surface, and the apex stands a full model radius above them.">
+            <circle cx="105.0" cy="105" r="4.8" fill="#8ce0d2" stroke="#293831" stroke-width="1"/>
+            <text x="261" y="35" text-anchor="middle">Full height</text>
+            <path d="M160 144Q261 139 363 144L363 151Q254 145 160 151Z" fill="#644733" stroke="none" stroke-width="1"/>
+            <path d="M171 140 A90.0 84.7 0 0 1 351 140" fill="none" stroke="#b97c48" stroke-width="1.6"/>
+            <path d="M179 140 A82.0 77 0 0 1 343 140" fill="none" stroke="#eab570" stroke-width="2.8"/>
+            <path d="M187 140 A74.0 67.8 0 0 1 335 140" fill="none" stroke="#ba844a" stroke-width="1.6"/>
+            <circle cx="179" cy="140" r="4.4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <circle cx="343" cy="140" r="4.4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <text x="261" y="176" text-anchor="middle">Anchored ends</text>
+            </g>
+            <g data-lab-frame hidden data-reading="After a 45° rotation toward disc centre, the projected height is about 71% of the side-on height. The feet keep their separation because they lie along the rotation axis.">
+            <circle cx="93.6" cy="105" r="4.8" fill="#8ce0d2" stroke="#293831" stroke-width="1"/>
+            <text x="261" y="35" text-anchor="middle">About 71% of height</text>
+            <path d="M160 144Q261 139 363 144L363 151Q254 145 160 151Z" fill="#644733" stroke="none" stroke-width="1"/>
+            <path d="M171 140 A90.0 59.4 0 0 1 351 140" fill="none" stroke="#b97c48" stroke-width="1.6"/>
+            <path d="M179 140 A82.0 54 0 0 1 343 140" fill="none" stroke="#eab570" stroke-width="2.8"/>
+            <path d="M187 140 A74.0 47.5 0 0 1 335 140" fill="none" stroke="#ba844a" stroke-width="1.6"/>
+            <circle cx="179" cy="140" r="4.4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <circle cx="343" cy="140" r="4.4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <text x="261" y="176" text-anchor="middle">Anchored ends</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Seen from above, the apex of this upright loop projects onto the line joining its feet. A low-looking arch can still be tall in three dimensions.">
+            <circle cx="66.0" cy="105" r="4.8" fill="#8ce0d2" stroke="#293831" stroke-width="1"/>
+            <text x="261" y="35" text-anchor="middle">Height hidden</text>
+            <path d="M160 144Q261 139 363 144L363 151Q254 145 160 151Z" fill="#644733" stroke="none" stroke-width="1"/>
+            <path d="M171 140H351" fill="none" stroke="#b97c48" stroke-width="1.6"/>
+            <path d="M179 140H343" fill="none" stroke="#eab570" stroke-width="2.8"/>
+            <path d="M187 140H335" fill="none" stroke="#ba844a" stroke-width="1.6"/>
+            <circle cx="179" cy="140" r="4.4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <circle cx="343" cy="140" r="4.4" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <text x="261" y="176" text-anchor="middle">Anchored ends</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Rotate an idealised loop</legend>
+            <button type="button" data-lab-choice>At the limb</button>
+            <button type="button" data-lab-choice>Halfway round</button>
+            <button type="button" data-lab-choice>At disc centre</button>
+          </fieldset>
+          <p id="the-loops-at-the-limb-reading" data-lab-readout>At the limb, the observer sees this loop side-on. Both anchored ends lie on the same surface, and the apex stands a full model radius above them.</p>
+          <p class="lab-model">A semicircle with north-south feet rotates on the solar equator. Its apparent height scales with the sine of the viewing angle. Actual loops can tilt and evolve. <a href="https://svs.gsfc.nasa.gov/14972/">SDO active-region sequence</a></p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="two-ways-to-release-energy" data-chapter="Two ways to release energy" aria-labelledby="title-two-ways-to-release-energy">
       <div class="copy">
@@ -123,10 +352,65 @@
         <figcaption>A filament about 300,000 km long lifts off the Sun’s edge. NASA dates its eruption into space to 20:36 UTC. The cloud was not aimed at Earth, but it glanced Earth’s magnetic field and brought aurora on 3 September.</figcaption>
         <p class="credit">SDO / AIA · 31 August 2012, 20:00:07 UTC · extreme ultraviolet, 304 Å<br>NASA/SDO and the AIA science team · rendered with Helioviewer.org · <a class="product" href="https://helioviewer.org/?date=2012-08-31T20:00:07.000Z&amp;imageScale=0.6&amp;centerX=-460&amp;centerY=430&amp;imageLayers=%5BSDO,AIA,304,1,100%5D">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>What travels away from an eruption?</figcaption>
-        <dl><div><dt>Flare</dt><dd>A burst of electromagnetic radiation.</dd></div>
-          <div><dt>Coronal mass ejection</dt><dd>A cloud of plasma carrying magnetic field into space.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>When would the signal reach Earth?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-describedby="two-ways-to-release-energy-reading" aria-label="A Sun-Earth schematic shows a light wave or magnetic ejecta above a logarithmic travel-time ruler.">
+            <defs>
+            <radialGradient id="sun-eruption"><stop offset="0%" stop-color="#ffdc86"/><stop offset="64%" stop-color="#db9557"/><stop offset="100%" stop-color="#9d5435"/></radialGradient>
+            </defs>
+            <circle cx="43" cy="73" r="19" fill="url(#sun-eruption)" stroke="#eab570" stroke-width="1"/>
+            <circle cx="355" cy="73" r="9" fill="#4c7383" stroke="#87bedd" stroke-width="1"/>
+            <path d="M349 70l5-4 4 2-2 3 3 3-4 4-2-5-4-1Z" fill="#9bad88" stroke="none" stroke-width="1"/>
+            <text x="43" y="110" text-anchor="middle">Sun</text>
+            <text x="355" y="110" text-anchor="middle">Earth</text>
+            <text x="200" y="28" text-anchor="middle">One astronomical unit</text>
+            <path d="M31 154H370" fill="none" stroke="#87928f" stroke-width="1.2"/>
+            <path d="M31.0 150v10" fill="none" stroke="#87928f" stroke-width="1"/>
+            <text x="31.0" y="180" text-anchor="middle">1 min</text>
+            <path d="M115.7 150v10" fill="none" stroke="#87928f" stroke-width="1"/>
+            <text x="115.7" y="180" text-anchor="middle">10 min</text>
+            <path d="M181.6 150v10" fill="none" stroke="#87928f" stroke-width="1"/>
+            <text x="181.6" y="180" text-anchor="middle">1 h</text>
+            <path d="M298.4 150v10" fill="none" stroke="#87928f" stroke-width="1"/>
+            <text x="298.4" y="180" text-anchor="middle">1 d</text>
+            <path d="M370.0 150v10" fill="none" stroke="#87928f" stroke-width="1"/>
+            <text x="370.0" y="180" text-anchor="middle">7 d</text>
+            <g data-lab-frame data-reading="A flare produces electromagnetic radiation. Light covers one astronomical unit in about 8 minutes 19 seconds. A telescope near Earth sees the flare when that light arrives.">
+            <path d="M31 154H108.9" fill="none" stroke="#eab570" stroke-width="3"/>
+            <circle cx="108.9" cy="154" r="4.7" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <path d="M108.9 145v-8" fill="none" stroke="#eab570" stroke-width="1.3"/>
+            <path d="M70 73l265 0 M329.0 70.0L335 73 329.0 76.0" fill="none" stroke="#eab570" stroke-width="1.2"/>
+            <path d="M97 73q6-15 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" fill="none" stroke="#ffdea0" stroke-width="2.0"/>
+            </g>
+            <g data-lab-frame hidden data-reading="A coronal mass ejection carries plasma and magnetic field. An Earth-directed cloud travelling steadily at 1,000 km/s would cross one astronomical unit in about 42 hours.">
+            <path d="M31 154H318.6" fill="none" stroke="#eab570" stroke-width="3"/>
+            <circle cx="318.6" cy="154" r="4.7" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <path d="M318.6 145v-8" fill="none" stroke="#eab570" stroke-width="1.3"/>
+            <path d="M69 73Q145 68 173 52Q234 27 215 75Q224 110 172 93Q148 78 69 73Z" fill="#553a30" stroke="#bf7953" stroke-width="1.3"/>
+            <path d="M165 57Q208 32 207 69Q210 106 174 89Q144 72 171 64Q193 55 191 72T174 81" fill="none" stroke="#eab570" stroke-width="1.7"/>
+            <path d="M226 73l64 0 M284.0 70.0L290 73 284.0 76.0" fill="none" stroke="#eab570" stroke-width="1.9"/>
+            </g>
+            <g data-lab-frame hidden data-reading="At 500 km/s, the same idealised journey takes about 83 hours, twice the time at 1,000 km/s. An ejection travelling in another direction could miss Earth.">
+            <path d="M31 154H344.1" fill="none" stroke="#eab570" stroke-width="3"/>
+            <circle cx="344.1" cy="154" r="4.7" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <path d="M344.1 145v-8" fill="none" stroke="#eab570" stroke-width="1.3"/>
+            <path d="M69 73Q145 68 173 52Q234 27 215 75Q224 110 172 93Q148 78 69 73Z" fill="#553a30" stroke="#bf7953" stroke-width="1.3"/>
+            <path d="M165 57Q208 32 207 69Q210 106 174 89Q144 72 171 64Q193 55 191 72T174 81" fill="none" stroke="#eab570" stroke-width="1.7"/>
+            <path d="M226 73l32 0 M252.0 70.0L258 73 252.0 76.0" fill="none" stroke="#eab570" stroke-width="1.9"/>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Choose what leaves the Sun</legend>
+            <button type="button" data-lab-choice>Flare light</button>
+            <button type="button" data-lab-choice>CME at 1,000 km/s</button>
+            <button type="button" data-lab-choice>CME at 500 km/s</button>
+          </fieldset>
+          <p id="two-ways-to-release-energy-reading" data-lab-readout>A flare produces electromagnetic radiation. Light covers one astronomical unit in about 8 minutes 19 seconds. A telescope near Earth sees the flare when that light arrives.</p>
+          <p class="lab-model">The logarithmic ruler shows distance divided by speed for 149.6 million km. A real ejection can change speed as it crosses the solar wind. <a href="https://www.spaceweather.gov/phenomena/coronal-mass-ejections">NOAA coronal mass ejections</a> · <a href="https://science.nasa.gov/sun/facts/">NASA Sun facts</a></p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="inside-the-solar-wind" data-chapter="Inside the solar wind" aria-labelledby="title-inside-the-solar-wind">
@@ -143,11 +427,70 @@
         <figcaption>Parker Solar Probe on 19 April 2018, four months before launch, with its antennas deployed for a test at the Astrotech facility near Kennedy Space Center.</figcaption>
         <p class="credit">Photograph KSC-20180419-PH_KLS01_0047 · 19 April 2018<br>NASA/Kim Shiflett · <a class="product" href="https://images.nasa.gov/details/KSC-20180419-PH_KLS01_0047">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Two positions from which to study the corona</figcaption>
-        <dl><div><dt>Image at a distance</dt><dd>Locate the bright structure in the corona.</dd></div>
-          <div><dt>Instrument in the flow</dt><dd>Measure particles and fields as the spacecraft passes.</dd></div>
-          <div><dt>Compare</dt><dd>Ask which heating and acceleration models fit both records.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>What can Parker measure from here?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-describedby="inside-the-solar-wind-reading" aria-label="A side view of Parker Solar Probe shows an off-Sun camera view, incoming solar wind particles, or field sensors.">
+            <defs>
+            <radialGradient id="sun-wind-sun"><stop offset="0%" stop-color="#e8b46c"/><stop offset="80%" stop-color="#a6643c"/><stop offset="100%" stop-color="#77442f"/></radialGradient>
+            </defs>
+            <path d="M17 49A66 66 0 0 1 17 151Z" fill="url(#sun-wind-sun)" stroke="#be6a3e" stroke-width="1.4"/>
+            <path d="M37 83Q140 57 230 39 M42 100Q165 94 236 91 M38 118Q144 142 232 157" fill="none" stroke="#43514f" stroke-width="1" stroke-dasharray="5 5"/>
+            <path d="M258 81l12-22 7 5-8 28 1 15 8 26-6 6-14-21Z" fill="#aaa898" stroke="#87928f" stroke-width="1.1"/>
+            <path d="M270 81l31 3 14 11-4 17-37 5-7-10Z" fill="#434a4a" stroke="#87928f" stroke-width="1.3"/>
+            <path d="M276 84l11 9-3 17m8-23 11 10-3 12" fill="none" stroke="#43514f" stroke-width="1.2"/>
+            <path d="M278 86l17-41 M279 110l19 41 M312 100h41" fill="none" stroke="#87928f" stroke-width="1.3"/>
+            <text x="35" y="179" text-anchor="start">Sunward</text>
+            <text x="291" y="179" text-anchor="middle">Parker Solar Probe</text>
+            <g data-lab-frame data-reading="WISPR looks past the heat shield into the surrounding corona. Its images locate structure over a wide field before that material reaches the spacecraft.">
+            <path d="M282 86L115 20H235Z" fill="#173431" stroke="#8ce0d2" stroke-width="1.4"/>
+            <path d="M282 86L174 23" fill="none" stroke="#8ce0d2" stroke-width="1" stroke-dasharray="4 4"/>
+            <path d="M146 21q4 12 7 20 M158 21q4 11 7 24 M173 21q3 14 8 30 M187 20q1 13 6 24" fill="none" stroke="#eab570" stroke-width="1.7"/>
+            <circle cx="282" cy="86" r="3.6" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <text x="115" y="70" text-anchor="middle">Viewing cone</text>
+            </g>
+            <g data-lab-frame hidden data-reading="SWEAP samples electrons, protons and helium ions at the probe. Their counts and velocities constrain the density, temperature and speed of the wind passing Parker.">
+            <path d="M259 90l-12 2v15l12 2Z" fill="#264b4b" stroke="#8ce0d2" stroke-width="2"/>
+            <circle cx="97" cy="75" r="3.1" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M105 75l17 1 M116.2 72.7L122 76 115.8 78.6" fill="none" stroke="#8ce0d2" stroke-width="1.2"/>
+            <circle cx="125" cy="88" r="3.1" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M133 88l17 1 M144.2 85.7L150 89 143.8 91.6" fill="none" stroke="#8ce0d2" stroke-width="1.2"/>
+            <circle cx="104" cy="106" r="3.1" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M112 106l17 1 M123.2 103.7L129 107 122.8 109.6" fill="none" stroke="#8ce0d2" stroke-width="1.2"/>
+            <circle cx="154" cy="69" r="3.1" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M162 69l17 1 M173.2 66.7L179 70 172.8 72.6" fill="none" stroke="#8ce0d2" stroke-width="1.2"/>
+            <circle cx="170" cy="92" r="3.1" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M178 92l17 1 M189.2 89.7L195 93 188.8 95.6" fill="none" stroke="#8ce0d2" stroke-width="1.2"/>
+            <circle cx="161" cy="117" r="3.1" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M169 117l17 1 M180.2 114.7L186 118 179.8 120.6" fill="none" stroke="#8ce0d2" stroke-width="1.2"/>
+            <circle cx="194" cy="106" r="3.1" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M202 106l17 1 M213.2 103.7L219 107 212.8 109.6" fill="none" stroke="#8ce0d2" stroke-width="1.2"/>
+            <circle cx="218" cy="89" r="3.1" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M226 89l17 1 M237.2 86.7L243 90 236.8 92.6" fill="none" stroke="#8ce0d2" stroke-width="1.2"/>
+            <text x="165" y="44" text-anchor="middle">Solar-wind particles</text>
+            <path d="M225 94l19 2 M225 103l19-2" fill="none" stroke="#8ce0d2" stroke-width="1.4"/>
+            </g>
+            <g data-lab-frame hidden data-reading="Antennas sample the local electric field. Magnetometers sample the local magnetic field. Scientists can compare these measurements with particle data and WISPR images to test models of wind acceleration.">
+            <path d="M279 86l17-42 M279 111l20 41 M313 100h42" fill="none" stroke="#8ce0d2" stroke-width="2.4"/>
+            <circle cx="342" cy="100" r="3" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <circle cx="354" cy="100" r="3" fill="#8ce0d2" stroke="none" stroke-width="1"/>
+            <path d="M80 70Q142 47 202 70T307 66 M80 88Q142 65 202 88T253 90 M80 109Q142 86 202 109T253 112 M80 129Q142 106 202 129T308 125" fill="none" stroke="#87bedd" stroke-width="1.2"/>
+            <path d="M179 61l15 4 M189.0 60.6L194 65 187.4 66.4" fill="none" stroke="#87bedd" stroke-width="1.4"/>
+            <path d="M179 100l15 4 M189.0 99.6L194 104 187.4 105.4" fill="none" stroke="#87bedd" stroke-width="1.4"/>
+            <text x="135" y="39" text-anchor="middle">Magnetic field</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Switch the instrument</legend>
+            <button type="button" data-lab-choice>WISPR camera</button>
+            <button type="button" data-lab-choice>SWEAP particles</button>
+            <button type="button" data-lab-choice>FIELDS sensors</button>
+          </fieldset>
+          <p id="inside-the-solar-wind-reading" data-lab-readout>WISPR looks past the heat shield into the surrounding corona. Its images locate structure over a wide field before that material reaches the spacecraft.</p>
+          <p class="lab-model">The heat shield faces the Sun. Instrument locations and the camera field of view are schematic. <a href="https://science.nasa.gov/mission/parker-solar-probe/parker-solar-probe-instruments/">NASA instrument guide</a></p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="at-the-receiving-end" data-chapter="At the receiving end" aria-labelledby="title-at-the-receiving-end">
@@ -164,6 +507,62 @@
         <figcaption>An orbital sunset over the Pacific, photographed from the International Space Station about 420 km up. The bands are sunlight scattered and filtered by the air along the horizon.</figcaption>
         <p class="credit">ISS Expedition 74 · 3 January 2026 · astronaut photograph iss074e0046371<br>NASA/Chris Williams · <a class="product" href="https://images.nasa.gov/details/iss074e0046371">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Why is the horizon glowing?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-describedby="at-the-receiving-end-reading" aria-label="Solar rays scatter in air in daylight and at sunset. In the aurora setting, a charged particle excites atmospheric gas.">
+            <defs>
+            <linearGradient id="sun-earth-air" x2="0%" y2="100%"><stop stop-color="#112531"/><stop offset="100%" stop-color="#436976"/></linearGradient>
+            </defs>
+            <path d="M18 198Q198 35 382 198Z" fill="url(#sun-earth-air)" stroke="none" stroke-width="1"/>
+            <path d="M18 198Q198 35 382 198" fill="none" stroke="#87bedd" stroke-width="1.3"/>
+            <path d="M35 198Q202 62 365 198Z" fill="#17282b" stroke="#6d8c8a" stroke-width="1.1"/>
+            <path d="M61 191Q203 88 340 191" fill="none" stroke="#293d3d" stroke-width="1"/>
+            <circle cx="247" cy="135" r="3.8" fill="#ffdea0" stroke="#263c40" stroke-width="1"/>
+            <text x="244" y="166" text-anchor="middle">Observer</text>
+            <g data-lab-frame data-reading="Air molecules scatter short visible wavelengths more strongly. Blue light can reach an observer from a different direction than the direct sunlight.">
+            <path d="M150 29l46 91 M196.0 113.3L196 120 190.6 116.0" fill="none" stroke="#ffdea0" stroke-width="2"/>
+            <path d="M196 120l7 13" fill="none" stroke="#ffdea0" stroke-width="1.3"/>
+            <path d="M196 120l48 15 M239.2 130.3L244 135 237.4 136.1" fill="none" stroke="#87bedd" stroke-width="2.3"/>
+            <path d="M196 120l-22 0 M180.0 123.0L174 120 180.0 117.0" fill="none" stroke="#87bedd" stroke-width="1.9"/>
+            <path d="M196 120l17 -15 M206.5 106.7L213 105 210.5 111.2" fill="none" stroke="#87bedd" stroke-width="1.9"/>
+            <circle cx="196" cy="120" r="3.8" fill="#87bedd" stroke="none" stroke-width="1"/>
+            <text x="106" y="32" text-anchor="middle">Sunlight</text>
+            <text x="275" y="78" text-anchor="middle">Scattered blue light</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Low sunlight travels a longer path through the atmosphere. More blue light scatters out of the direct beam, leaving the light near the Sun richer in reds and oranges.">
+            <path d="M18 94L154 118.3" fill="none" stroke="#ffdea0" stroke-width="2.3"/>
+            <path d="M154 118.3l46 8.2" fill="none" stroke="#eab570" stroke-width="2.3"/>
+            <path d="M200 126.5l43 7.7 M237.6 130.2L243 134.2 236.6 136.1" fill="none" stroke="#ed985f" stroke-width="2.3"/>
+            <path d="M175 122l-8 -19 M166.6 109.7L167 103 172.1 107.4" fill="none" stroke="#87bedd" stroke-width="1.8"/>
+            <path d="M200 126.5l0 -23 M197.0 109.5L200 103.5 203.0 109.5" fill="none" stroke="#87bedd" stroke-width="1.8"/>
+            <circle cx="175" cy="122" r="2.8" fill="#87bedd" stroke="none" stroke-width="1"/>
+            <circle cx="200" cy="126.5" r="2.8" fill="#87bedd" stroke="none" stroke-width="1"/>
+            <text x="77" y="85" text-anchor="middle">Low Sun</text>
+            <text x="258" y="72" text-anchor="middle">Long path through air</text>
+            </g>
+            <g data-lab-frame hidden data-reading="An electron guided by Earth’s magnetic field can collide with gas high in the atmosphere. Excited oxygen and nitrogen emit light. A sunset photograph’s colours alone do not establish this process.">
+            <path d="M157 20Q180 61 210 119 M176 20Q198 61 218 113 M195 21Q214 60 229 118" fill="none" stroke="#64878b" stroke-width="1.2"/>
+            <path d="M169 43q10-9 10 3t8 7t8 7t6 7t6 8t6 7" fill="none" stroke="#8ce0d2" stroke-width="1.5"/>
+            <path d="M205 87l10 24 M215.5 104.3L215 111 209.9 106.6" fill="none" stroke="#8ce0d2" stroke-width="1.9"/>
+            <path d="M209 118q-8-9-10-3q-3 5-10-3 M220 117q-4 6 4 8t6 8 M222 112q5-8 9-4t10-6" fill="none" stroke="#9fe4ac" stroke-width="2"/>
+            <circle cx="216" cy="117" r="4.6" fill="#b1f0b6" stroke="none" stroke-width="1"/>
+            <text x="98" y="50" text-anchor="middle">Electron</text>
+            <text x="300" y="98" text-anchor="middle">Gas emits light</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Choose the observing conditions</legend>
+            <button type="button" data-lab-choice>High Sun</button>
+            <button type="button" data-lab-choice>Sunset</button>
+            <button type="button" data-lab-choice>Polar aurora</button>
+          </fieldset>
+          <p id="at-the-receiving-end-reading" data-lab-readout>Air molecules scatter short visible wavelengths more strongly. Blue light can reach an observer from a different direction than the direct sunlight.</p>
+          <p class="lab-model">Atmospheric layers are enlarged. Arrows trace sample paths. <a href="https://spaceplace.nasa.gov/blue-sky/en/">NASA on scattering</a> · <a href="https://science.nasa.gov/earth/earth-observatory/auroras-dancing-in-the-night/">NASA on auroral emission</a></p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="what-keeps-the-corona-hot" data-chapter="What keeps the corona hot?" aria-labelledby="title-what-keeps-the-corona-hot">
       <div class="copy">
@@ -178,6 +577,54 @@
         </a>
         <figcaption>Another set of loops, in June 2018. Plasma glowing in this light is near 600,000 kelvin, far hotter than the visible surface at about 5,800 K. What carries the energy up to heat it is still being tested.</figcaption>
         <p class="credit">SDO / AIA · 5 June 2018, 12:00:09 UTC · extreme ultraviolet, 171 Å<br>NASA/SDO and the AIA science team · rendered with Helioviewer.org · <a class="product" href="https://helioviewer.org/?date=2018-06-05T12:00:09.000Z&amp;imageScale=0.6&amp;centerX=460&amp;centerY=-245&amp;imageLayers=%5BSDO,AIA,171,1,100%5D">Image record</a></p>
+      </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>What could reveal how a loop is heated?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-describedby="what-keeps-the-corona-hot-reading" aria-label="An arch of coronal plasma is paired with an image, a sideways-position trace, or a localized brightening trace.">
+            <path d="M22 145q78-9 157 0v7q-78-9-157 0Z" fill="#49362d" stroke="#79523d" stroke-width="1"/>
+            <path d="M37 142C46 40 138 27 161 142 M44 141C57 57 136 49 153 142 M48 141C75 78 125 72 147 142" fill="none" stroke="#be6a3e" stroke-width="1.2"/>
+            <path d="M40 142C50 47 136 38 157 142" fill="none" stroke="#eab570" stroke-width="2.4"/>
+            <circle cx="40" cy="142" r="3.8" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <circle cx="157" cy="142" r="3.8" fill="#ffdea0" stroke="none" stroke-width="1"/>
+            <path d="M190 31v133" fill="none" stroke="#43514f" stroke-width="1"/>
+            <text x="100" y="178" text-anchor="middle">Coronal loop</text>
+            <g data-lab-frame data-reading="A single extreme-ultraviolet image locates plasma bright in that band. It cannot tell us how much energy waves carry or how often small heating events occur.">
+            <text x="291" y="39" text-anchor="middle">One exposure</text>
+            <rect x="220" y="60" width="141" height="79" fill="#151d20" stroke="#87928f" stroke-width="1"/>
+            <path d="M232 131Q266 49 299 128 M235 132Q267 58 297 129 M255 132Q302 35 339 129" fill="none" stroke="#eab570" stroke-width="1.5"/>
+            <path d="M224 131q67-9 132 0" fill="none" stroke="#be6a3e" stroke-width="1.2"/>
+            <text x="290" y="163" text-anchor="middle">Intensity on the sky</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Solar Orbiter saw a small loop sway with a 14-second period. Its motion helps estimate the energy carried by waves. Determining how much of that energy heats the plasma requires more evidence.">
+            <path d="M36 142C34 53 131 25 155 142 M43 142C65 48 146 47 160 142" fill="none" stroke="#8ce0d2" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <path d="M83 57l23 0 M100.0 54.0L106 57 100.0 60.0" fill="none" stroke="#8ce0d2" stroke-width="1.4"/>
+            <text x="292" y="40" text-anchor="middle">Sideways position</text>
+            <path d="M209 58v76h159 M209 97h158" fill="none" stroke="#87928f" stroke-width="1.2"/>
+            <path d="M211 96q13-49 26 0t26 0t26 0t26 0t26 0t24 0" fill="none" stroke="#8ce0d2" stroke-width="2"/>
+            <path d="M224 142v5h52v-5" fill="none" stroke="#87928f" stroke-width="1"/>
+            <text x="250" y="166" text-anchor="middle">14 s</text>
+            <text x="350" y="166" text-anchor="middle">Time</text>
+            </g>
+            <g data-lab-frame hidden data-reading="IRIS observed brightness and velocity changes over 20 to 60 seconds at the feet of hot loops. The spectra and timing fit models of small, impulsive heating events.">
+            <path d="M44 106l-4 14-9-4 5 11-10 5 13 1-1 11 8-10 10 3-4-9 8-5-12-1Z" fill="#d59149" stroke="#ffdea0" stroke-width="1"/>
+            <text x="292" y="40" text-anchor="middle">Footpoint brightness</text>
+            <path d="M209 58v76h159" fill="none" stroke="#87928f" stroke-width="1.2"/>
+            <path d="M212 126h31l8-44 8 29 10 12 15 2 7-23 6 17 14 5 50 1" fill="none" stroke="#eab570" stroke-width="2"/>
+            <text x="289" y="161" text-anchor="middle">Time</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Choose an observation</legend>
+            <button type="button" data-lab-choice>One exposure</button>
+            <button type="button" data-lab-choice>Track motion</button>
+            <button type="button" data-lab-choice>Track flashes</button>
+          </fieldset>
+          <p id="what-keeps-the-corona-hot-reading" data-lab-readout>A single extreme-ultraviolet image locates plasma bright in that band. It cannot tell us how much energy waves carry or how often small heating events occur.</p>
+          <p class="lab-model">The plots illustrate signatures reported in separate observations. Wave transport and intermittent heating can coexist. <a href="https://arxiv.org/abs/2205.05319">Petrova et al. on waves</a> · <a href="https://arxiv.org/abs/1410.6130">Testa et al. on small heating events</a></p>
+        </div>
       </figure>
     </section>
     <nav class="chapter-nav" aria-label="Chapter navigation" hidden>

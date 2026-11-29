@@ -3,7 +3,8 @@
 // Model: the observed shadow zones, drawn schematically rather than ray-traced. Direct P and
 // S waves reach the surface to about 104° from an earthquake; from 104° to 140° no direct P
 // waves arrive, because the liquid outer core bends them away; beyond 140° P waves arrive
-// through the core. S waves cannot cross a liquid, so none arrive beyond 104°.
+// through the core. Direct S cannot traverse the liquid outer core. Converted
+// phases such as SKS and diffracted phases are outside this schematic.
 // Angles are measured around the cross-section, clockwise from the top.
 
 const RAD = Math.PI / 180;
@@ -43,7 +44,7 @@ export function seismicSentence(quake) {
   return `With the earthquake at ${quake}°, ${parts.join('; ')}.`;
 }
 
-// Drawing, in the figure's 400 x 172 viewBox: Earth in cross-section with a liquid core.
+// Positions in the local coordinates of the Earth cross-section.
 const CX = 200, CY = 90, R = 74, S_R = 80, STATION_R = 84;
 const n = (v) => Math.round(v * 10) / 10;
 const at = (angle, r) => ({ x: n(CX + r * Math.sin(angle * RAD)), y: n(CY - r * Math.cos(angle * RAD)) });
@@ -57,16 +58,31 @@ function arc(a1, a2, r) {
 
 /** SVG geometry for an earthquake at an angle around the cross-section. */
 export function seismicShapes(quake) {
-  const direct = [20, 40, 60, 80, 100].flatMap(d => [quake + d, quake - d]);
-  const core = [150, 165, 180, 195, 210];
-  const chord = (to) => { const p = at(quake, R), q = at(to, R); return `M${p.x} ${p.y}L${q.x} ${q.y}`; };
+  const start = at(quake, R);
+  const xy = (angle, r) => { const p = at(angle, r); return `${p.x} ${p.y}`; };
+  const origin = `M${start.x} ${start.y}`;
+  const mantle = delta => {
+    // A quadratic bows toward depth. The longest example remains in the mantle.
+    const mid = quake + delta / 2;
+    const controlR = R * Math.cos(delta * RAD / 2) - Math.abs(delta) * 0.09;
+    return `${origin}Q${xy(mid, controlR)} ${xy(quake + delta, R)}`;
+  };
+  const throughCore = delta => {
+    const end = quake + delta;
+    const offset = (180 - Math.abs(delta)) * Math.sign(delta) * 0.75;
+    // Boundary points deliberately change the path direction at the liquid core.
+    return `${origin}Q${xy(quake + offset * 0.3, 55)} ${xy(quake + offset, 40)}L${xy(end - offset, 40)}Q${xy(end - offset * 0.3, 55)} ${xy(end, R)}`;
+  };
   return {
     quake: at(quake, R),
-    direct: direct.map(chord).join(''),
-    core: core.map(d => chord(quake + d)).join(''),
+    direct: [-100, -75, -45, 45, 75, 100].map(mantle).join(' '),
+    core: [-150, 180, 150].map(throughCore).join(' '),
     pShadow: [arc(quake + S_LIMIT, quake + P_SHADOW_END, R), arc(quake - P_SHADOW_END, quake - S_LIMIT, R)],
     sShadow: arc(quake + S_LIMIT, quake + 360 - S_LIMIT, S_R),
-    stations: STATIONS.map(s => ({ name: s.name, ...at(s.angle, STATION_R), kind: arrivals(angularDistance(quake, s.angle)) })),
+    stations: STATIONS.map(s => {
+      const distance = angularDistance(quake, s.angle);
+      return { name: s.name, ...at(s.angle, STATION_R), distance, kind: arrivals(distance) };
+    }),
   };
 }
 
@@ -78,10 +94,15 @@ function draw(figure, quake) {
   figure.querySelector('.q-core').setAttribute('d', s.core);
   figure.querySelectorAll('.q-pshadow').forEach((el, i) => el.setAttribute('d', s.pShadow[i]));
   figure.querySelector('.q-sshadow').setAttribute('d', s.sShadow);
-  s.stations.forEach(st => figure.querySelector(`.q-station[data-station="${st.name}"]`).setAttribute('data-kind', st.kind));
+  for (const st of s.stations) {
+    figure.querySelector(`.q-station[data-station="${st.name}"]`).setAttribute('data-kind', st.kind);
+    const row = figure.querySelector(`[data-receiver="${st.name}"]`);
+    row.querySelector('.q-distance').textContent = `${st.distance}°`;
+    row.querySelector('.q-result').textContent = {both: 'P + S', none: 'Shadow', p: 'P via core'}[st.kind];
+  }
   const sentence = seismicSentence(quake);
   figure.querySelector('.trap-readout').textContent = sentence;
-  figure.querySelector('svg').setAttribute('aria-label', `Earth in cross-section with the liquid core, the earthquake and the shadow zones. ${sentence}`);
+  figure.querySelector('svg').setAttribute('aria-label', `Cross-section of the mantle, liquid outer core and solid inner core. ${sentence}`);
   figure.querySelector('[data-value="quake"]').textContent = `${quake}°`;
 }
 

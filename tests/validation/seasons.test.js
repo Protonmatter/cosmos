@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { declination, noonElevation, daylightHours, dateLabel, seasonsSentence } from '../../stories/seasons.js';
+import { declination, noonElevation, daylightHours, dateLabel, seasonsSentence, seasonsShapes, daylightCurve } from '../../stories/seasons.js';
 
 const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} is not ${b}`);
 
@@ -42,6 +42,17 @@ test('day numbers read as calendar dates @REQ STORY-011', () => {
   assert.equal(dateLabel(172), '21 June');
   assert.equal(dateLabel(355), '21 December');
   assert.equal(dateLabel(365), '31 December');
+});
+
+test('the meridian flips at the subsolar latitude and handles the exact polar equinox @REQ STORY-011', () => {
+  assert.ok(seasonsShapes(-45, 172).sun.x < 200);
+  assert.ok(seasonsShapes(45, 172).sun.x > 200);
+  assert.ok(seasonsShapes(10, 172).sun.x < 200);
+  assert.ok(seasonsShapes(10, 355).sun.x > 200);
+  assert.equal(seasonsShapes(90, 80).hours, null);
+  assert.equal(seasonsShapes(-90, 80).year.y, null);
+  assert.match(seasonsSentence(90, 80), /circles the horizon/);
+  assert.doesNotMatch(daylightCurve(90), /NaN|null/);
 });
 
 test('the readout names polar day and polar night @REQ STORY-011', () => {

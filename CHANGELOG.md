@@ -4,6 +4,10 @@ The site is continuously deployed from `main` and carries no version number, so
 entries are dated rather than released. Notable changes only — routine copy fixes
 and image swaps are left to the commit history.
 
+## 2026-11-29
+
+- Every Sun, Mercury and Venus chapter now ends with an interactive diagram. Earth's existing evidence diagrams also let readers explore a mechanism, compare observations or change a model input. Each has a readable first view without scripting ([RFC 0012](docs/rfcs/0012-chapter-diagrams.md)).
+
 ## 2026-11-28
 
 ### Added
