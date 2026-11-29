@@ -10,7 +10,7 @@ The eleven new products are distributed as local WebP derivatives. They preserve
 | shackleton | Lunar Reconnaissance Orbiter Camera · visible light | NASA/GSFC/Arizona State University | 952 × 952 | 720 × 720, 952 × 952 | [Product record](https://science.nasa.gov/resource/shackleton-craters-illuminated-rim-shadowed-interior/) |
 | venus-clouds | Mariner 10 · February 1974 · reprocessed views | NASA/JPL-Caltech | 2245 × 1096 | 720 × 352, 1440 × 703, 2245 × 1096 | [Product record](https://science.nasa.gov/photojournal/venus-from-mariner-10/) |
 | maat-mons | Magellan · PIA00106 · radar and altimetry, simulated perspective | NASA/JPL | 4000 × 3000 | 720 × 540, 1440 × 1080, 2560 × 1920 | [Product record](https://science.nasa.gov/resource/venus-3d-perspective-view-of-maat-mons/) |
-| earth-limb | ISS Expedition 23 · 25 May 2010 · astronaut photograph ISS023-E-57948 | NASA/JSC, Earth Science and Remote Sensing Unit | 1000 × 664 published rendition | 720 × 478, 1000 × 664 | [Product record](https://science.nasa.gov/earth/earth-observatory/sunset-from-the-international-space-station-44267/) |
+| earth-limb | ISS Expedition 23 · 25 May 2010 · astronaut photograph ISS023-E-57948 | NASA/JSC, Earth Science and Remote Sensing Unit | 1000 × 664 published rendition | 720 × 478, 1000 × 664 | Retired from the Earth story: chapter 2 now shows the same photograph at full resolution (`earth-limb-sunset`). [Product record](https://science.nasa.gov/earth/earth-observatory/sunset-from-the-international-space-station-44267/) |
 | kodiak | Perseverance / Mastcam-Z · 18 April 2021 · enhanced colour | NASA/JPL-Caltech/ASU/MSSS | 2700 × 3599 | 720 × 960, 1440 × 1919, 2560 × 3412 | [Product record](https://science.nasa.gov/resource/perseverance-captures-image-of-kodiak/) |
 | daphnis | Cassini / narrow-angle camera · 16 January 2017 · visible light, PIA21329 | NASA/JPL-Caltech/Space Science Institute | 1020 × 1020 | 720 × 720, 1020 × 1020 | [Product record](https://science.nasa.gov/resource/waving-goodbye/) |
 | uranus-infrared | Webb / NIRCam · 4 September 2023 · four-filter infrared composite | NASA, ESA, CSA, STScI. Processing: Alyssa Pagan and Macarena García Marín (STScI). | 3771 × 3915 | 720 × 747, 1440 × 1495, 2560 × 2658 | [Product record](https://science.nasa.gov/asset/webb/uranus-wide-nircam-compass-image/) |
@@ -73,6 +73,21 @@ Every chapter of the Venus story has its own photograph (`STORY-009`). Chapters 
 | artemis-earth-venus | Artemis II crew photograph art002e000192 · 2 April 2026, after translunar injection · Earth lit by moonlight, Venus atop the zodiacal light | NASA | 5568 × 3712 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/art002e000192) |
 | alpha-regio | Magellan · radar and altimetry, simulated perspective of Alpha Regio with vertical exaggeration · PIA00481 | NASA/JPL | 5000 × 4000 | 720 × 576, 1440 × 1152, 2560 × 2048 | [Product record](https://images.nasa.gov/details/PIA00481) |
 | moon-venus-2026 | Photograph NHQ202605180001 · 18 May 2026 · Moon and Venus in conjunction, from the Mary W. Jackson NASA Headquarters Building, Washington | NASA/Bill Ingalls | 7589 × 5059 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/NHQ202605180001) |
+
+## Earth story photographs
+
+Every chapter of the Earth story has its own photograph (`STORY-009`). The Blue Marble 2012 composite that chapters 1 and 8 shared is also the Earth portrait (dHash distance 16), so both chapters change: chapter 1 shows a single DSCOVR EPIC view of the same Pacific side of the planet, which the copy's "satellite composite" sentence now contrasts with the portrait above it, and chapter 8 shows Apollo 17's whole-Earth photograph. Chapter 7's Venus globe moves from the 180° hemisphere, which is the Venus portrait, to the 0° hemisphere.
+
+| Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
+| --- | --- | --- | --- | --- | --- |
+| earth-epic-2026 | DSCOVR / EPIC · 5 May 2026, 19:04:30 UTC · natural-colour image from three narrowband exposures, centred near 17° N, 121° W | NASA EPIC Team | 2048 × 2048 | 720 × 720, 1440 × 1440, 2048 × 2048 | [Product record](https://epic.gsfc.nasa.gov/?date=2026-05-05) |
+| earth-limb-sunset | ISS Expedition 23 · 25 May 2010 · astronaut photograph ISS023-E-57948 · cropped to 4256 × 2830 to remove the frame label | NASA/JSC | 4256 × 2913 | 720 × 479, 1440 × 957, 2560 × 1702 | [Product record](https://images.nasa.gov/details/iss023e057948) |
+| brazil-thunderstorms | ISS Expedition 20 · 6 October 2009 · astronaut photograph ISS020-E-047807 · cropped to 4288 × 2846 to remove the frame label | NASA/JSC | 4288 × 2929 | 720 × 478, 1440 × 956, 2560 × 1699 | [Product record](https://images.nasa.gov/details/iss020e047807) |
+| hurricane-milton | ISS Expedition 72 · 8 October 2024 · astronaut photograph iss072e029445 · Hurricane Milton at Category 5 | NASA | 8256 × 5504 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/iss072e029445) |
+| paraiba-delta | Space Shuttle Endeavour, STS-72 · 11 to 20 January 1996 · 70 mm frame STS072-738-019 | NASA/JSC | 4619 × 4619 | 720 × 720, 1440 × 1440, 2560 × 2560 | [Product record](https://images.nasa.gov/details/sts072-738-019) |
+| ucayali-river | ISS Expedition 74 · 15 April 2026 · astronaut photograph iss074e0492148 | NASA/Jessica Meir | 8256 × 5504 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/iss074e0492148) |
+| venus-globe-0e | Magellan · first-cycle radar mosaics on a computer-simulated globe centred on 0° E · PIA00257 | NASA/JPL | 4096 × 4096 | 720 × 720, 1440 × 1440, 2560 × 2560 | [Product record](https://images.nasa.gov/details/PIA00257) |
+| apollo17-earth | Apollo 17 crew · 7 December 1972 · photograph AS17-148-22727 during trans-lunar coast | NASA | 4579 × 4579 | 720 × 720, 1440 × 1440, 2560 × 2560 | [Product record](https://images.nasa.gov/details/as17-148-22727) |
 
 ## Reuse and review
 
