@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="print/earth.css" media="print">
   <script defer src="reader.js"></script>
   <script type="module" src="seasons.js"></script>
+  <script type="module" src="tides.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -179,12 +180,17 @@
         <figcaption>Tidal flats and channels on Long Island, Bahamas, from the space station in November 2010. Water floods and drains flats like these as the tide rises and falls.</figcaption>
         <p class="credit">ISS Expedition 26 · 27 November 2010 · ISS026-E-005121 · cropped to remove the frame label<br>NASA/JSC · <a class="product" href="https://images.nasa.gov/details/iss026e005121">Image record</a></p>
       </figure>
-      <figure class="evidence">
+      <figure class="evidence live" data-tides>
         <figcaption>Two tides that add or partly cancel</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Sun, Earth and Moon aligned and at right angles. A text explanation follows."><circle cx="24" cy="86" r="14" fill="#e1ad66"/><ellipse cx="150" cy="86" rx="40" ry="26" fill="#3f6f8f"/><circle cx="215" cy="86" r="7" fill="#c9c2b6"/><ellipse cx="320" cy="86" rx="31" ry="31" fill="#3f6f8f"/><circle cx="320" cy="34" r="7" fill="#c9c2b6"/><text x="104" y="150">Aligned: spring</text><text x="270" y="150">Right angle: neap</text></svg><dl><div><dt>Spring tide</dt><dd>Range 1.46 × the Moon’s tide alone, at new and full Moon.</dd></div>
+        <div class="controls" hidden>
+          <div class="trap-control"><label for="tides-days">Days after new Moon</label><input id="tides-days" name="days" type="range" min="0" max="29" step="1" value="0" aria-valuetext="day 0, new Moon"><span class="trap-value" data-value="days" aria-hidden="true">day 0</span></div>
+        </div>
+        <svg viewBox="0 0 400 172" role="img" aria-label="Sun, Earth's tidal bulges and the Moon. Day 0 after new Moon (new Moon): the tidal range is 1.46 times the Moon’s tide alone, a spring tide."><circle cx="18" cy="86" r="12" fill="#e1ad66"/><text x="8" y="118">Sun</text><circle cx="150" cy="86" r="64" fill="none" stroke="var(--line)"/><path class="t-ocean" d="M198.6 86L198.2 81.8L197 77.7L195.1 73.9L192.5 70.5L189.3 67.7L185.8 65.4L181.9 63.6L178 62.5L174 62L170.2 61.9L166.6 62.2L163.4 62.9L160.4 63.7L157.8 64.6L155.5 65.4L153.5 66L151.7 66.5L150 66.6L148.3 66.5L146.5 66L144.5 65.4L142.2 64.6L139.6 63.7L136.7 62.9L133.4 62.2L129.8 61.9L126 62L122 62.5L118.1 63.6L114.2 65.4L110.7 67.7L107.5 70.5L104.9 73.9L103 77.7L101.8 81.8L101.4 86L101.8 90.2L103 94.3L104.9 98.1L107.5 101.5L110.7 104.3L114.2 106.7L118.1 108.4L122 109.5L126 110L129.8 110.1L133.4 109.8L136.6 109.1L139.6 108.3L142.2 107.4L144.5 106.6L146.5 106L148.3 105.5L150 105.4L151.7 105.5L153.5 106L155.5 106.6L157.8 107.4L160.4 108.3L163.4 109.1L166.6 109.8L170.2 110.1L174 110L178 109.5L181.9 108.4L185.8 106.7L189.3 104.3L192.5 101.5L195.1 98.1L197 94.3L198.2 90.2Z" fill="#3f6f8f"/><circle cx="150" cy="86" r="26" fill="#5d6b4c"/><circle class="t-moon" cx="86" cy="86" r="7" fill="#c9c2b6"/><rect x="262" y="78" width="120" height="16" fill="#1c2430"/><rect class="t-bar" x="262" y="78" width="116.8" height="16" fill="#e1ad66"/><path d="M342 72V100" stroke="#f0ece5"/><text x="342" y="66" text-anchor="middle">Moon only</text><text x="262" y="118">tidal range</text><text class="t-value" x="262" y="140">1.46 ×</text></svg>
+        <p class="trap-readout" aria-live="polite">Day 0 after new Moon (new Moon): the tidal range is 1.46 times the Moon’s tide alone, a spring tide.</p>
+        <p class="trap-model">Model: equilibrium tide seen from above the North Pole, bulges exaggerated; the solar tide is 0.46 of the lunar one, and the range is √(1 + 0.46² + 2 × 0.46 × cos 2θ) times the Moon’s alone, θ the Moon’s angle from the Sun. Real coastlines amplify and delay tides.</p>
+        <dl><div><dt>Spring tide</dt><dd>Range 1.46 × the Moon’s tide alone, at new and full Moon.</dd></div>
           <div><dt>Neap tide</dt><dd>Range 0.54 × the Moon’s tide alone, at first and last quarter.</dd></div>
           <div><dt>Why</dt><dd>The solar tide is about half the lunar one; aligned they add, at right angles they subtract.</dd></div></dl>
-        <p class="model">Model: equilibrium tide, solar tide 0.46 of lunar. Real coastlines amplify and delay tides. Interactive version to follow.</p>
       </figure>
     </section>
     <section class="scene" id="a-surface-in-pieces" data-chapter="A surface in pieces" aria-labelledby="title-a-surface-in-pieces">

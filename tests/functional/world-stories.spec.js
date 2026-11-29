@@ -437,3 +437,35 @@ test('without its script the seasons figure shows 21 June at 45° N and no contr
   await expect(figure.locator('.trap-readout')).toHaveText('On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight.');
   await expect(figure.getByRole('slider')).toHaveCount(0);
 });
+
+// RFC 0011 stage 2: chapter 7 of the Earth story lets the reader move the Moon round its month.
+test('the tides figure follows the Moon through its month @REQ STORY-011', async ({ page }) => {
+  await page.goto('/stories/earth.html#the-pull-of-the-moon');
+  const figure = page.locator('#the-pull-of-the-moon figure[data-tides]');
+  const days = figure.getByRole('slider', { name: 'Days after new Moon' });
+  const readout = figure.locator('.trap-readout');
+  await expect(days).toBeVisible();
+  await expect(readout).toHaveText('Day 0 after new Moon (new Moon): the tidal range is 1.46 times the Moon’s tide alone, a spring tide.');
+  const oceanAtNew = await figure.locator('.t-ocean').getAttribute('d');
+
+  await days.fill('7');
+  await expect(readout).toHaveText(/^Day 7 after new Moon \(first quarter\): .* a neap tide\.$/);
+  expect(await figure.locator('.t-ocean').getAttribute('d')).not.toBe(oceanAtNew);
+  await expect(days).toHaveAttribute('aria-valuetext', 'day 7, first quarter');
+
+  await days.fill('15');
+  await expect(readout).toHaveText(/full Moon.*a spring tide/);
+  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+  await days.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(days).toHaveValue('16');
+});
+
+test('without its script the tides figure shows new Moon and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+  await page.route('**/stories/tides.js', route => route.abort());
+  await page.goto('/stories/earth.html#the-pull-of-the-moon');
+  const figure = page.locator('#the-pull-of-the-moon figure[data-tides]');
+  await expect(figure.locator('svg')).toBeVisible();
+  await expect(figure.locator('.trap-readout')).toHaveText(/^Day 0 after new Moon \(new Moon\)/);
+  await expect(figure.getByRole('slider')).toHaveCount(0);
+});
