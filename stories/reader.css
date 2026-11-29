@@ -33,7 +33,7 @@ h1, h2, h3, p, figure, dl, dd, ol { margin: 0; }
 /* Chapters: the landing's hairline index, one segment per chapter. Plain anchors. */
 .outline { margin: 10px var(--pad) 0; }
 .outline summary { display: none; }
-.outline ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 10px; counter-reset: ch; }
+.outline ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(min(var(--chapters, 8), 10), minmax(0, 1fr)); gap: 0 10px; counter-reset: ch; }
 .outline li { counter-increment: ch; min-width: 0; }
 .outline a { position: relative; display: block; min-height: 44px; padding: 14px 0 6px; font-size: 13px; line-height: 1.3; color: var(--ink-3); transition: color .25s; }
 .outline a::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); }
@@ -132,6 +132,7 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--i
 .cold-trap > dl { grid-area: dl; }
 .trap-readout { margin: 0 0 8px; color: var(--ink); }
 .trap-model { margin: 0 0 18px; font-size: 13px; color: var(--ink-3); }
+.evidence .model { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
 .trap-model a { color: inherit; }
 
 /* Moving on: the landing's round arrows either side of where you are, and the gold pill. */

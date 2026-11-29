@@ -1,15 +1,16 @@
 import { test, expect } from '../support/fixtures.js';
 import { readFileSync, readdirSync } from 'node:fs';
 
+const chapterCount = world => (world === 'earth' ? 20 : 8);
 const worlds = ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 
 for (const world of worlds) {
-  test(`${world} opens an eight-chapter story from its own portrait @REQ STORY-001 @REQ STORY-005`, async ({ page }) => {
+  test(`${world} opens its story from its own portrait @REQ STORY-001 @REQ STORY-005`, async ({ page }) => {
     await page.goto('/');
     await page.locator(`.stage[data-world="${world}"]`).click();
     await expect(page).toHaveURL(new RegExp('/stories/' + world + '\\.html$'));
-    await expect(page.locator('.scene')).toHaveCount(8);
-    await expect(page.locator('.outline li')).toHaveCount(8);
+    await expect(page.locator('.scene')).toHaveCount(chapterCount(world));
+    await expect(page.locator('.outline li')).toHaveCount(chapterCount(world));
     await expect(page.locator('.scene:visible .question')).toContainText('?');
     const records = await page.locator('.scene').evaluateAll(scenes => scenes.map(scene => ({
       id: scene.id, words: scene.querySelector('.prose').textContent.split(/\s+/).length,
@@ -17,7 +18,7 @@ for (const world of worlds) {
       image: scene.querySelector('.plate img')?.getAttribute('src'),
       alt: scene.querySelector('.plate img')?.alt, product: scene.querySelector('.product')?.href,
     })));
-    expect(new Set(records.map(r => r.id)).size).toBe(8);
+    expect(new Set(records.map(r => r.id)).size).toBe(chapterCount(world));
     for (const record of records) {
       expect(record.words).toBeGreaterThan(28);
       expect(record.source).toMatch(/^https:\/\//);
@@ -79,10 +80,10 @@ test('the image dialog keeps and restores focus @REQ STORY-004', async ({ page }
 test.describe('plain HTML reader', () => {
   test.use({ javaScriptEnabled: false });
   test('chapters are readable at narrow and landscape sizes @REQ STORY-003', async ({ page }) => {
-    for (const viewport of [{width:320,height:568},{width:844,height:390}]) {
+    for (const [world, viewport] of [['uranus', {width:320,height:568}], ['uranus', {width:844,height:390}], ['earth', {width:320,height:568}]]) {
       await page.setViewportSize(viewport);
-      await page.goto('/stories/uranus.html');
-      await expect(page.locator('.scene:visible')).toHaveCount(8);
+      await page.goto(`/stories/${world}.html`);
+      await expect(page.locator('.scene:visible')).toHaveCount(chapterCount(world));
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
       await expect(page.getByRole('button',{name:'Present'})).toBeHidden();
     }
@@ -362,4 +363,36 @@ test('without its script the cold-trap figure shows 85° north and no control @R
   await expect(figure.locator('svg')).toBeVisible();
   await expect(figure.locator('.trap-readout')).toHaveText(/At 85° north the noon Sun stands 5° above the horizon\./);
   await expect(figure.getByRole('slider')).toBeHidden();
+});
+
+// RFC 0011: Earth tells its story in twenty chapters, so the rail and the controls must carry them.
+test('the chapter rail fits twenty chapters @REQ STORY-001 @REQ STORY-003', async ({ page }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/stories/earth.html');
+    const links = page.locator('.outline a');
+    await expect(links).toHaveCount(20);
+    const boxes = await links.evaluateAll(list => list.map(a => { const r = a.getBoundingClientRect(); return { top: Math.round(r.top), height: r.height, width: r.width }; }));
+    for (const box of boxes) { expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeGreaterThan(0); }
+    if (viewport.width === 1440) expect(new Set(boxes.map(b => b.top)).size).toBeLessThanOrEqual(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+  }
+});
+
+test('Present walks all twenty Earth chapters and stops at the last @REQ STORY-002', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/stories/earth.html');
+  await page.getByRole('button', { name: 'Present' }).click();
+  for (let i = 2; i <= 20; i++) {
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('.progress')).toHaveText(new RegExp(`^${i} / 20`));
+  }
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.progress')).toHaveText(/^20 \/ 20/);
+  await expect(page).toHaveURL(/#a-pale-blue-dot$/);
+});
+
+test('a retired Earth chapter address opens the story at its first chapter @REQ STORY-002', async ({ page }) => {
+  await page.goto('/stories/earth.html#a-world-in-transit');
+  await expect(page.locator('#the-blue-in-the-picture')).toBeVisible();
 });

@@ -89,6 +89,25 @@ Every chapter of the Earth story has its own photograph (`STORY-009`). The Blue 
 | venus-globe-0e | Magellan · first-cycle radar mosaics on a computer-simulated globe centred on 0° E · PIA00257 | NASA/JPL | 4096 × 4096 | 720 × 720, 1440 × 1440, 2560 × 2560 | [Product record](https://images.nasa.gov/details/PIA00257) |
 | apollo17-earth | Apollo 17 crew · 7 December 1972 · photograph AS17-148-22727 during trans-lunar coast | NASA | 4579 × 4579 | 720 × 720, 1440 × 1440, 2560 × 2560 | [Product record](https://images.nasa.gov/details/as17-148-22727) |
 
+## Earth in twenty chapters
+
+RFC 0011 grows the Earth story to twenty chapters. The twelve photographs below are for the new chapters; `apollo17-earth` moves to *Ice that keeps records* and *A world in transit* is retired in favour of *A pale blue dot*. Deep-time chapters show present-day places or analogues, and their captions say so.
+
+| Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
+| --- | --- | --- | --- | --- | --- |
+| earth-epic-december | DSCOVR / EPIC · 21 December 2025, 04:35 UTC · natural-colour image at the December solstice, centred near 29° S, 107° E | NASA EPIC Team | 2048 × 2048 | 720 × 720, 1440 × 1440, 2048 × 2048 | [Product record](https://epic.gsfc.nasa.gov/?date=2025-12-21) |
+| aurora-ontario | ISS Expedition 72 · 4 January 2025 · astronaut photograph iss072e451023 · aurora above Ontario near James Bay | NASA | 8256 × 5504 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/iss072e451023) |
+| bahamas-tidal-flats | ISS Expedition 26 · 27 November 2010 · astronaut photograph ISS026-E-005121 · cropped to 4288 × 2846 to remove the frame label | NASA/JSC | 4288 × 2929 | 720 × 478, 1440 × 956, 2560 × 1699 | [Product record](https://images.nasa.gov/details/iss026e005121) |
+| himalaya-plateau | ISS Expedition 72 · 19 December 2024 · astronaut photograph iss072e397138 | NASA | 8256 × 5504 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/iss072e397138) |
+| carrizo-san-andreas | Terra / ASTER · Carrizo Plain and the San Andreas Fault · PIA14555 | NASA/GSFC/METI/ERSDAC/JAROS and U.S./Japan ASTER Science Team | 3750 × 2235 | 720 × 429, 1440 × 858, 2560 × 1526 | [Product record](https://images.nasa.gov/details/PIA14555) |
+| jack-hills | Terra / ASTER · Jack Hills, Western Australia · PIA12064 | NASA/GSFC/METI/ERSDAC/JAROS and U.S./Japan ASTER Science Team | 2282 × 1772 | 720 × 559, 1440 × 1118, 2282 × 1772 | [Product record](https://images.nasa.gov/details/PIA12064) |
+| tumbiana-stromatolite | Laboratory photograph of a 2.7-billion-year-old stromatolite from the Tumbiana Formation, with a US penny for scale · PIA24240 | NASA/JPL-Caltech | 6000 × 4000 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/PIA24240) |
+| upsala-glacier | ISS Expedition 21 · 25 October 2009 · astronaut photograph ISS021-E-015243 · cropped to 3072 × 2038 to remove the frame label | NASA/JSC | 3072 × 2098 | 720 × 478, 1440 × 955, 2560 × 1698 | [Product record](https://images.nasa.gov/details/iss021e015243) |
+| maldives-atolls | ISS Expedition 22 · 12 January 2010 · astronaut photograph ISS022-E-024557 · cropped to 6048 × 4030 to remove the frame label | NASA/JSC | 6048 × 4147 | 720 × 480, 1440 × 960, 2560 × 1706 | [Product record](https://images.nasa.gov/details/iss022e024557) |
+| mediterranean-night | ISS Expedition 72 · 23 September 2024 · astronaut photograph iss072e000922 | NASA | 8256 × 5504 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/iss072e000922) |
+| pacific-sunglint | Space Shuttle Columbia, STS-80 · 19 November to 7 December 1996 · 70 mm frame STS080-759-075 | NASA/JSC | 5292 × 5292 | 720 × 720, 1440 × 1440, 2560 × 2560 | [Product record](https://images.nasa.gov/details/sts080-759-075) |
+| pale-blue-dot | Voyager 1 · 14 February 1990, reprocessed 2020 · Pale Blue Dot Revisited, PIA23645; the original 1990 release, PIA00452, is 453 × 614 | NASA/JPL-Caltech | 5230 × 5175 | 720 × 712, 1440 × 1425, 2560 × 2533 | [Product record](https://images.nasa.gov/details/PIA23645) |
+
 ## Reuse and review
 
 NASA-hosted products may carry partner or third-party rights. Follow each linked record for credits and product-specific terms before preparing an institutional exhibition or redistributing an archive master. The JWST records identify NASA, ESA, CSA, STScI and individual processors. Legacy rows with a repository record still need the exact archive product confirmed. [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/)
