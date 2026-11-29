@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="reader.css">
   <link rel="stylesheet" href="print/earth.css" media="print">
   <script defer src="reader.js"></script>
+  <script type="module" src="seasons.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -93,12 +94,18 @@
         <figcaption>Earth on 21 December 2025, the December solstice, from DSCOVR’s EPIC camera. The southern hemisphere leans toward the Sun, so Antarctica sits in full daylight.</figcaption>
         <p class="credit">DSCOVR / EPIC · 21 December 2025, 04:35 UTC · natural colour<br>NASA EPIC Team · <a class="product" href="https://epic.gsfc.nasa.gov/?date=2025-12-21">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>The same latitude, half a year apart</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Earth at two points of its orbit with the axis tilted the same way. A text explanation follows."><circle cx="200" cy="86" r="16" fill="#e1ad66"/><circle cx="70" cy="86" r="26" fill="#3f6f8f"/><circle cx="330" cy="86" r="26" fill="#3f6f8f"/><path d="M82 58l-24 56M342 58l-24 56" class="ray"/><text x="84" y="56">N</text><text x="344" y="56">N</text><text x="30" y="150">June: north leans in</text><text x="262" y="150">December: north leans away</text></svg><dl><div><dt>21 June at 45° N</dt><dd>Noon Sun 68° high, 15 h 26 min of daylight.</dd></div>
+      <figure class="evidence live" data-seasons>
+        <figcaption>The same latitude, through the year</figcaption>
+        <div class="controls" hidden>
+          <div class="trap-control"><label for="seasons-day">Day of the year</label><input id="seasons-day" name="day" type="range" min="1" max="365" step="1" value="172" aria-valuetext="21 June"><span class="trap-value" data-value="day" aria-hidden="true">21 June</span></div>
+          <div class="trap-control"><label for="seasons-latitude">Latitude</label><input id="seasons-latitude" name="latitude" type="range" min="-90" max="90" step="1" value="45" aria-valuetext="45 degrees north"><span class="trap-value" data-value="latitude" aria-hidden="true">45° N</span></div>
+        </div>
+        <svg viewBox="0 0 400 172" role="img" aria-label="Noon Sun and daylight. On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight."><path d="M18 140H226" stroke="#958e82"/><path d="M218 140A96 96 0 0 0 122 44" stroke="var(--line)" fill="none"/><circle cx="122" cy="140" r="3" fill="#f0ece5"/><path class="ray s-ray" d="M157.3 50.7L122 140"/><circle class="s-sun" cx="157.3" cy="50.7" r="8" fill="#e1ad66"/><text class="s-angle" x="18" y="24">noon Sun 68°</text><text x="226" y="132" text-anchor="end">south</text><rect x="252" y="78" width="136" height="20" fill="#1c2430"/><rect class="s-day" x="276.3" y="78" width="87.4" height="20" fill="#e1ad66"/><text x="252" y="70">midnight</text><text x="320" y="116" text-anchor="middle">noon</text><text x="388" y="70" text-anchor="end">midnight</text><text x="252" y="140">daylight in 24 hours</text></svg>
+        <p class="trap-readout" aria-live="polite">On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight.</p>
+        <p class="trap-model">Model: axis tilted 23.44°, circular orbit, Sun as a point. Declination = 23.44° × sin(360° × (day − 80) ÷ 365); noon height = 90° − |latitude − declination|; day length from the sunset hour angle. Southern latitudes see the Sun to the north at noon; the drawing keeps it on one side.</p>
+        <dl><div><dt>21 June at 45° N</dt><dd>Noon Sun 68° high, 15 h 26 min of daylight.</dd></div>
           <div><dt>21 December at 45° N</dt><dd>Noon Sun 22° high, 8 h 35 min of daylight.</dd></div>
           <div><dt>Why</dt><dd>A higher Sun spreads the same beam over less ground, and for longer.</dd></div></dl>
-        <p class="model">Model: tilt 23.44°, circular orbit, Sun as a point. Interactive version to follow.</p>
       </figure>
     </section>
     <section class="scene" id="an-invisible-shield" data-chapter="An invisible shield" aria-labelledby="title-an-invisible-shield">

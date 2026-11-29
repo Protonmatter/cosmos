@@ -396,3 +396,44 @@ test('a retired Earth chapter address opens the story at its first chapter @REQ 
   await page.goto('/stories/earth.html#a-world-in-transit');
   await expect(page.locator('#the-blue-in-the-picture')).toBeVisible();
 });
+
+// RFC 0011 stage 2: chapter 3 of the Earth story lets the reader move through the year and the globe.
+test('the seasons figure follows the day and the latitude @REQ STORY-011', async ({ page }) => {
+  await page.goto('/stories/earth.html#why-seasons-happen');
+  const figure = page.locator('#why-seasons-happen figure[data-seasons]');
+  const day = figure.getByRole('slider', { name: 'Day of the year' });
+  const latitude = figure.getByRole('slider', { name: 'Latitude' });
+  const readout = figure.locator('.trap-readout');
+  await expect(day).toBeVisible();
+  await expect(latitude).toBeVisible();
+  await expect(readout).toHaveText('On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight.');
+  const sunAtJune = await figure.locator('.s-sun').getAttribute('cy');
+
+  await day.fill('355');
+  await expect(readout).toHaveText('On 21 December at 45° N the noon Sun stands 22° high, with 8 h 35 min of daylight.');
+  expect(await figure.locator('.s-sun').getAttribute('cy')).not.toBe(sunAtJune);
+  await expect(day).toHaveAttribute('aria-valuetext', '21 December');
+
+  await latitude.fill('80');
+  await expect(readout).toHaveText('On 21 December at 80° N it is polar night: the Sun does not rise.');
+  await expect(figure.locator('.s-day')).toHaveAttribute('width', '0');
+
+  await latitude.fill('-80');
+  await expect(readout).toHaveText(/polar day: the Sun does not set/);
+  await expect(latitude).toHaveAttribute('aria-valuetext', '80 degrees south');
+  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+
+  await latitude.fill('0');
+  await latitude.focus();
+  await page.keyboard.press('ArrowUp');
+  await expect(latitude).toHaveValue('1');
+});
+
+test('without its script the seasons figure shows 21 June at 45° N and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+  await page.route('**/stories/seasons.js', route => route.abort());
+  await page.goto('/stories/earth.html#why-seasons-happen');
+  const figure = page.locator('#why-seasons-happen figure[data-seasons]');
+  await expect(figure.locator('svg')).toBeVisible();
+  await expect(figure.locator('.trap-readout')).toHaveText('On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight.');
+  await expect(figure.getByRole('slider')).toHaveCount(0);
+});
