@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:wght@400;600&display=swap">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="ice-albedo.css">
   <link rel="stylesheet" href="print/earth.css" media="print">
   <script defer src="reader.js"></script>
   <script type="module" src="seasons.js"></script>
@@ -18,6 +19,7 @@
   <script type="module" src="climate.js"></script>
   <script type="module" src="deep-time.js"></script>
   <script type="module" src="oxygen.js"></script>
+  <script type="module" src="ice-albedo.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -396,8 +398,8 @@
       <div class="copy">
         <p class="eyebrow">Earth · Chapter 14 of 20</p>
         <h2 tabindex="-1" id="title-snowball-earth">Snowball Earth</h2>
-        <p class="prose">Between about 720 and 635 million years ago, ice spread at least twice from the poles toward the equator. White ice reflects sunlight that dark ocean would absorb, so once ice crossed a threshold, cooling fed itself. The way out came from below. Volcanoes kept releasing carbon dioxide while the ice shut down the weathering that normally removes it, until, over millions of years, the greenhouse effect grew strong enough to melt the ice.</p>
-        <p class="source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351/">Hoffman et al. 2017, Science Advances</a> · <a href="https://www.britannica.com/science/Cryogenian-Period">Britannica · Cryogenian Period</a></p>
+        <p class="prose">Glacial deposits near the ancient equator record two great ice ages between about 720 and 635 million years ago. As bright ice replaced dark water, more sunlight went back to space. The cooling helped ice spread farther. Volcanoes continued releasing carbon dioxide as ice slowed weathering on land. Over millions of years, its buildup could have warmed the planet enough for the ice to retreat.</p>
+        <p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/29134193/">Hoffman et al. 2017, Science Advances</a> · <a href="https://www.britannica.com/science/Cryogenian-Period">Britannica · Cryogenian Period</a></p>
       </div>
       <figure>
         <a class="plate" aria-label="Inspect full image: A broad grey-white glacier flowing between dark mountains into a milky lake." href="../stories/observations/upsala-glacier-2560.webp" data-width="2560">
@@ -406,13 +408,93 @@
         <figcaption>Upsala Glacier in the Southern Patagonian Ice Field, Argentina, from the space station in October 2009. A present-day glacier, shown as an analogue: during the Cryogenian, ice reached toward the equator.</figcaption>
         <p class="credit">ISS Expedition 21 · 25 October 2009 · ISS021-E-015243 · cropped to remove the frame label<br>NASA/JSC · <a class="product" href="https://images.nasa.gov/details/iss021e015243">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Ice that cools the planet that grows it</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Temperature falling as the ice edge moves toward the equator. A text explanation follows."><path d="M20 150H380" stroke="#958e82"/><circle cx="20.0" cy="47.2" r="6" fill="#e1ad66"/><circle cx="140.0" cy="56.5" r="6" fill="#e1ad66"/><circle cx="260.0" cy="84.3" r="6" fill="#e1ad66"/><circle cx="380.0" cy="129.9" r="6" fill="#e1ad66"/><text x="14" y="166">ice edge at the poles</text><text x="290" y="166">at the equator</text></svg><dl><div><dt>No ice (90°)</dt><dd>Reflectivity 0.30: about 15 °C.</dd></div>
-          <div><dt>Ice to 60°</dt><dd>Reflectivity 0.34: about 11 °C.</dd></div>
-          <div><dt>Ice to 30°</dt><dd>Reflectivity 0.45: about −2 °C.</dd></div>
-          <div><dt>Ice to the equator</dt><dd>Reflectivity 0.60: about −23 °C.</dd></div></dl>
-        <p class="model">Model: the heat balance of chapter 18 with today’s greenhouse strength; ice reflects 0.6, ice-free surface 0.3. Not a simulation of the Cryogenian. Interactive version to follow.</p>
+      <figure class="evidence live" data-ice>
+        <figcaption>What happens as the ice spreads toward the equator?</figcaption>
+        <div class="ice-panels">
+          <div class="ice-globe-panel">
+            <h3>Surface covered by ice <span class="i-cover">13%</span></h3>
+            <svg class="ice-globe" viewBox="0 -6 230 215" role="img" aria-label="Polar ice seen from the equator" aria-describedby="ice-cap-desc">
+              <desc id="ice-cap-desc">Ice reaches 60° north and south, covering 13% of the globe.</desc>
+              <defs>
+                <clipPath id="ice-disk"><circle cx="115" cy="101" r="83"/></clipPath>
+                <radialGradient id="ice-ocean" cx=".34" cy=".29" r=".85">
+                  <stop stop-color="#316a83"/><stop offset=".68" stop-color="#1d485c"/><stop offset="1" stop-color="#102a38"/>
+                </radialGradient>
+                <linearGradient id="ice-pack" x2=".8" y2=".6">
+                  <stop stop-color="#f0f8f7"/><stop offset="1" stop-color="#bad8e2"/>
+                </linearGradient>
+              </defs>
+              <g clip-path="url(#ice-disk)">
+                <circle cx="115" cy="101" r="83" fill="url(#ice-ocean)"/>
+                <g fill="url(#ice-pack)">
+                  <rect class="i-north" x="32" y="18" width="166" height="11.11989"/>
+                  <rect class="i-south" x="32" y="172.88011" width="166" height="11.11989"/>
+                </g>
+                <g class="ice-graticule">
+                  <ellipse cx="115" cy="101" rx="41.5" ry="83"/>
+                  <ellipse cx="115" cy="101" rx="71.88" ry="83"/>
+                  <path d="M115 18V184M32 29.12H198M32 59.5H198M32 142.5H198M32 172.88H198"/>
+                </g>
+                <path class="ice-equator" d="M32 101H198"/>
+              </g>
+              <circle class="ice-limb" cx="115" cy="101" r="83"/>
+              <g class="ice-ticks" text-anchor="middle">
+                <text x="115" y="13">N</text><text x="115" y="199">S</text>
+                <text x="215" y="106">0°</text>
+              </g>
+            </svg>
+          </div>
+          <div class="ice-chart-panel">
+            <h3>Global mean surface temperature <span class="i-temp">10.7 °C</span></h3>
+            <svg class="ice-chart" viewBox="0 0 356 201" role="img" aria-label="Temperature by ice-edge latitude" aria-describedby="ice-chart-desc ice-readout">
+              <desc id="ice-chart-desc">The curve falls from 14.9 °C with no ice to −22.7 °C with ice at the equator. The diamond marks where the global mean reaches 0 °C. The circle marks the selected edge.</desc>
+              <g class="ice-grid"><path d="M40 16H330M40 43.4H330M40 98.2H330M40 125.6H330M40 153H330"/></g>
+              <path class="ice-axis" d="M40 16V153H330M40 153v4m96.7-4v4m96.6-4v4m96.7-4v4"/>
+              <path class="ice-zero" d="M40 70.8H330"/>
+              <g class="ice-ticks" text-anchor="end">
+                <text x="33" y="21">20</text><text x="33" y="48.4">10</text><text x="33" y="75.8">0</text>
+                <text x="33" y="103.2">−10</text><text x="33" y="130.6">−20</text><text x="33" y="158">−30</text>
+              </g>
+              <g class="ice-ticks" text-anchor="middle">
+                <text x="40" y="174">90°</text><text x="136.7" y="174">60°</text>
+                <text x="233.3" y="174">30°</text><text x="330" y="174">0°</text>
+                <text x="185" y="196">Ice-edge latitude (north and south)</text>
+              </g>
+              <line class="i-guide" x1="136.7" x2="136.7" y1="41.5" y2="153"/>
+              <path class="i-curve" d="M40 29.9L46.4 30L52.9 30.1L59.3 30.4L65.8 30.8L72.2 31.2L78.7 31.8L85.1 32.5L91.6 33.2L98 34.1L104.4 35.1L110.9 36.2L117.3 37.4L123.8 38.6L130.2 40L136.7 41.5L143.1 43.1L149.6 44.8L156 46.6L162.4 48.5L168.9 50.5L175.3 52.6L181.8 54.8L188.2 57.1L194.7 59.5L201.1 62.1L207.6 64.7L214 67.4L220.4 70.2L226.9 73.1L233.3 76.1L239.8 79.2L246.2 82.4L252.7 85.8L259.1 89.2L265.6 92.7L272 96.3L278.4 100L284.9 103.8L291.3 107.7L297.8 111.7L304.2 115.7L310.7 119.9L317.1 124.2L323.6 128.5L330 133"/>
+              <path class="ice-callout" d="M221.8 70.8l16-19h7"/>
+              <text class="ice-cross-label" x="248" y="55">0 °C at 33.6°</text>
+              <path class="i-crossing" transform="translate(221.8 70.8)" d="M0 -4.5l4.5 4.5L0 4.5l-4.5-4.5Z"/>
+              <circle class="i-dot" cx="136.7" cy="41.5" r="4.8"/>
+            </svg>
+            <div class="controls" hidden>
+              <div class="trap-control">
+                <label for="ice-edge">How far the ice has spread</label>
+                <span class="trap-value" data-value="edge" aria-hidden="true">60° N/S</span>
+                <input id="ice-edge" name="edge" type="range" min="0" max="90" step="1" value="30" aria-valuetext="ice reaches 60 degrees north and south">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ice-notes">
+          <p class="trap-readout" id="ice-readout" aria-live="polite">Ice reaches 60° north and south, covering 13% of the globe. The model reflects 34% of incoming sunlight and absorbs 66%. Its global mean surface temperature is 10.7 °C.</p>
+          <p class="ice-interpretation">At 30° north and south the caps cover half the globe. At 33.6°, the global mean reaches 0 °C. A runaway freeze depends on whether cooling makes the ice spread farther on its own. Here, you choose where the ice stops.</p>
+        </div>
+        <details class="ice-method">
+          <summary>Model assumptions and reference values</summary>
+          <p>Both caps start at the same latitude. Their combined share of the globe is 1 − sin(latitude). This calculation treats every square metre as receiving the same sunlight and assigns effective reflectivities of 0.60 to icy regions and 0.30 to ice-free regions. Actual sunlight varies with latitude, and clouds also reflect it. The colours on the globe identify the two regions.</p>
+          <p>Temperature comes from the single-layer balance in <a href="#balancing-the-heat">chapter 18</a>, with incoming sunlight fixed at 1,361 W/m² before global averaging and atmospheric infrared absorptivity fixed at 0.78. Each point is an equilibrium for the imposed ice extent. For a model with latitude-dependent sunlight and heat transport, see <a href="https://earthweb.ess.washington.edu/roe/Publications/RoeBaker_snowball.pdf">Roe and Baker (2010)</a>.</p>
+          <table>
+            <caption>Four ice extents in the model</caption>
+            <thead><tr><th scope="col">Ice edge</th><th scope="col">Ice cover</th><th scope="col">Reflected</th><th scope="col">Mean °C</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">90° (no ice)</th><td>0%</td><td>30%</td><td>14.9</td></tr>
+              <tr><th scope="row">60°</th><td>13%</td><td>34%</td><td>10.7</td></tr>
+              <tr><th scope="row">30°</th><td>50%</td><td>45%</td><td>−1.9</td></tr>
+              <tr><th scope="row">0° (equator)</th><td>100%</td><td>60%</td><td>−22.7</td></tr>
+            </tbody>
+          </table>
+        </details>
       </figure>
     </section>
     <section class="scene" id="a-hothouse-planet" data-chapter="A hothouse planet" aria-labelledby="title-a-hothouse-planet">

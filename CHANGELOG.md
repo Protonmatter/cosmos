@@ -24,6 +24,7 @@ and image swaps are left to the commit history.
 - *Balancing the heat* is interactive: set how much sunlight Earth reflects and how strongly the air holds heat, and read the surface temperature from a single-layer energy balance (`STORY-011`).
 - *A young, violent world* is interactive: slide through Earth’s 4.6 billion years squeezed into one day, with a clock hand, the time of day and the nearest marked moment (`STORY-011`).
 - *The air fills with oxygen* is interactive: move through 4 billion years and read the cited oxygen range for that time, with the windows when banded iron formations were laid down (`STORY-011`).
+- *Snowball Earth* is interactive: spread the ice from the poles toward the equator and watch the brighter planet cool, past freezing once ice reaches about 34° (`STORY-011`).
 - The world stories are drawn in the landing page's design: true black, its gold and type, the world's own portrait at the opening, photographs that fade to black instead of sitting in a frame, and the landing's hairline chapter rail ([RFC 0010](docs/rfcs/0010-world-stories.md#in-the-landing-pages-design)). On phones the landing page's world index is ten segments again.
 - The world rail and named index open stories directly. The Solar System Atlas links back to each narrative. Revised physical parameters, JunoCam processing descriptions and image credits across the collection.
 
