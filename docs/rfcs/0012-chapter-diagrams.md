@@ -1,0 +1,38 @@
+---
+rfc: 0012
+title: Interactive evidence at the foot of world-story chapters
+status: Draft
+author: Codex
+created: 2026-11-29
+updated: 2026-11-29
+supersedes: -
+superseded-by: -
+specs: docs/specs/stories.spec.md
+---
+
+# Interactive evidence at the foot of world-story chapters
+
+## Summary
+
+Every chapter about the Sun, Mercury and Venus ends with a diagram that lets a reader investigate the chapter's central question. Each existing Earth evidence diagram also becomes interactive. Chapter photographs, image credits and the image inspector retain their place in the story.
+
+## Motivation
+
+A reader looking at radar-bright ground on Mercury needs to distinguish what the antenna observed from what researchers infer about the deposit. In Earth's climate chapter, the question is how changing a physical quantity changes an outcome. These investigations call for different controls and different drawings.
+
+## Design
+
+Use labelled choices for comparing observations or stepping through a mechanism. Use a native range input for a continuously variable quantity with a defensible model. Cite the evidence close to the drawing. Identify idealizations and use physical units wherever a scale carries numerical meaning.
+
+The page contains the initial geometry and its accompanying explanation in HTML. The shared chapter module reveals the comparison controls once it can pair each choice with a drawing and an explanation. A quantitative figure can bind its own native input. In both cases, the reader can inspect the initial state when scripting is disabled or the module fails to load. The figure follows the photograph and its caption in reading and presentation modes.
+
+## Normative requirements
+
+| ID | Level | Requirement |
+| --- | --- | --- |
+| `STORY-012` | MUST | Each Sun, Mercury and Venus chapter ends with an interactive diagram relevant to its subject. Each existing Earth evidence figure is interactive. Keyboard input changes the visual state and its explanation. |
+| `STORY-013` | MUST | The initial drawing and its explanation are readable without JavaScript, with inactive controls hidden. Figures and their labels fit a phone viewport. |
+
+## Tradeoffs and rollout
+
+Inline SVG increases the size of the story HTML. It preserves a common scale across a comparison, works offline, prints in place and keeps scientific marks inspectable. Reusing the same comparison control avoids separate navigation conventions across the stories. The Earth and Mercury numerical models keep their dedicated modules and validation cases. Review the new requirements with the implementation in the feature PR.

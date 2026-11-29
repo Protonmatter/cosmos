@@ -3,8 +3,8 @@
 // Model: a bowl-shaped crater whose depth is one fifth of its rim-to-rim width, on a flat
 // plain, with the Sun treated as a point. Mercury's axis is tilted 0.034 degrees, taken as
 // zero, so the Sun at local noon stands (90 - latitude) degrees high and is lower at every
-// other hour. The bowl is round, so the Sun's direction does not change its profile: whatever
-// is in shadow at noon is in shadow all day.
+// other hour. This section follows the Sun's azimuth at noon. The shadow rotates as the
+// azimuth changes. At the central point, every direction has the same rim elevation.
 
 const RAD = Math.PI / 180;
 export const DEPTH_RATIO = 0.2;
@@ -25,7 +25,7 @@ export function shadowEdge(elevation, depthRatio = DEPTH_RATIO) {
   return Math.min(1, Math.max(-1, edge));
 }
 
-/** Share of the bowl's width that the Sun never reaches, from 0 to 1. */
+/** Fraction of the sunward diameter in shadow at the given solar elevation. */
 export function shadedFraction(elevation, depthRatio = DEPTH_RATIO) {
   return (shadowEdge(elevation, depthRatio) + 1) / 2;
 }
@@ -35,13 +35,13 @@ export function deepestPointDark(elevation, depthRatio = DEPTH_RATIO) {
   return shadowEdge(elevation, depthRatio) > 0;
 }
 
-// Drawing, in the figure's 400 x 172 viewBox. Sun from the left (the equator side).
+// Profile coordinates, before the SVG group's vertical translation. Noon Sun on the left.
 const PLAIN = 70, CX = 214, R = 110, DEPTH = 2 * R * DEPTH_RATIO, RIM = CX - R;
 const bowlY = (x) => PLAIN + DEPTH * (1 - ((x - CX) / R) ** 2);
 const n = (v) => Math.round(v * 10) / 10;
 
-/** Box of the "Never lit" label in viewBox units: 13 px Lora, measured in Chromium, plus a margin. */
-export const LABEL = { width: 60, ascent: 12, descent: 4 };
+/** Bounding box for the "Noon shadow" label in the drawing's 13 px system type. */
+export const LABEL = { width: 90, ascent: 12, descent: 4 };
 
 // Put the label where its whole box sits between the grazing ray and the floor, with the most
 // room to spare; when no spot along the shadow is tall enough, leave it out.
@@ -57,7 +57,7 @@ function placeLabel(tanE, edgeX) {
     const room = bottom - top - height;
     if (room >= 0 && (!best || room > best.room)) best = { room, x, y: top + LABEL.ascent + room / 2 };
   }
-  return best ? { x: n(best.x), y: n(best.y), text: 'Never lit' } : null;
+  return best ? { x: n(best.x), y: n(best.y), text: 'Noon shadow' } : null;
 }
 
 function bowl(from, to, steps = 24) {
@@ -107,7 +107,7 @@ export function coldTrapSentence(latitude) {
   const sun = elevation <= 0 ? 'the Sun stays on the horizon' : `the noon Sun stands ${degrees(elevation)} above the horizon`;
   if (share >= 100) return `${where} ${sun}. The whole bowl stays dark all day.`;
   if (share <= 0) return `${where} ${sun}. By noon it reaches every part of this bowl.`;
-  return `${where} ${sun}. ${share}% of this bowl’s width never sees it. ${deepestDark ? 'That includes the deepest point.' : 'The deepest point gets sunlight at noon.'}`;
+  return `${where} ${sun}. ${share}% of this bowl's width is in shadow at noon. ${deepestDark ? 'That includes the deepest point.' : 'The deepest point gets sunlight at noon.'}`;
 }
 
 function draw(figure, latitude) {

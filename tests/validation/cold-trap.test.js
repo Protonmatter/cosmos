@@ -43,7 +43,7 @@ test('a shallower bowl needs a lower Sun to keep its floor dark @REQ STORY-010',
   assert.equal(deepestPointDark(10, 0.05), false);
 });
 
-test('the "Never lit" label only appears where it fits between the grazing ray and the floor @REQ STORY-010', async () => {
+test('the noon shadow label fits between the grazing ray and the floor @REQ STORY-010', async () => {
   const { coldTrapShapes, LABEL } = await import('../../stories/cold-trap.js');
   const PLAIN = 70, CX = 214, R = 110, DEPTH = 44, RIM = CX - R;
   const floor = (x) => PLAIN + DEPTH * (1 - ((x - CX) / R) ** 2);
@@ -62,4 +62,12 @@ test('the "Never lit" label only appears where it fits between the grazing ray a
   assert.ok(shown > 0, 'the label never appears');
   assert.equal(coldTrapShapes(65).label, null);
   assert.ok(coldTrapShapes(85).label);
+});
+
+test('the shadow fraction describes the noon slice as the solar azimuth changes @REQ STORY-010', async () => {
+  const { coldTrapSentence, coldTrapShapes } = await import('../../stories/cold-trap.js');
+  assert.match(coldTrapSentence(85), /89% of this bowl's width is in shadow at noon/);
+  assert.equal(coldTrapShapes(85).label.text, 'Noon shadow');
+  assert.equal(deepestPointDark(noonElevation(85)), true);
+  assert.equal(deepestPointDark(noonElevation(60)), false);
 });

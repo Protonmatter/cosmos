@@ -10,11 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:wght@400;600&display=swap">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="chapter-lab.css">
+  <link rel="stylesheet" href="mercury-labs.css">
+  <script defer src="chapter-lab.js"></script>
   <link rel="stylesheet" href="print/mercury.css" media="print">
   <script defer src="reader.js"></script>
   <script type="module" src="cold-trap.js"></script>
 </head>
-<body>
+<body class="mercury-labs">
   <a class="skip" href="#a-world-of-extremes">Skip to the story</a>
   <header class="top">
     <a class="home" href="../index.html#world-mercury">Cosmos <small>Worlds</small></a>
@@ -52,6 +55,103 @@
         <figcaption>Mercury seen from directly above its south pole, in a mosaic of MESSENGER images with 0° longitude at the top. Near either pole the Sun never climbs high, so a crater rim can hide the floor below it.</figcaption>
         <p class="credit">MESSENGER / MDIS · global mosaic, orthographic projection · PIA15164<br>NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington · <a class="product" href="https://science.nasa.gov/photojournal/mercury-globe-south-pole/">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Where sunlight reaches Mercury</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="A half-lit globe links three surface sites to enlarged profiles of their terrain.">
+            <defs>
+              <radialGradient id="m1-globe" cx=".24" cy=".42" r=".86">
+                <stop offset="0" stop-color="#cfb68c"/>
+                <stop offset="0.48" stop-color="#9b886f"/>
+                <stop offset="0.75" stop-color="#685c50"/>
+                <stop offset="1" stop-color="#39363a"/>
+              </radialGradient>
+              <linearGradient id="m1-soil" x1="0" x2="0.16" y1="0" y2="1">
+                <stop offset="0" stop-color="#706355"/>
+                <stop offset="0.52" stop-color="#49413b"/>
+                <stop offset="1" stop-color="#282728"/>
+              </linearGradient>
+              <pattern id="m1-soil-dust" width="21" height="14" patternUnits="userSpaceOnUse">
+                <path d="M1 5l3 -1m5 6l2 -1m5 -7h2" stroke="#d9c3a1" stroke-opacity=".22" stroke-linecap="round"/>
+                <circle cx="18" cy="10" r=".8" fill="#151719"/>
+              </pattern>
+            </defs>
+            <path class="sunray" d="M9 78h26m-26 21h23m-23 21h24"/>
+            <g transform="translate(102 101) scale(1.32)">
+              <circle cx="0" cy="0" r="50" fill="url(#m1-globe)"/>
+              <ellipse cx="-21" cy="-26" rx="7" ry="3.5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-28 -26a7 3.5 0 0 0 14 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-5" cy="-38" rx="3" ry="1.5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-8 -38a3 1.5 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-40" cy="-7" rx="5" ry="7" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-45 -7a5 7 0 0 0 10 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="8" cy="-15" rx="10" ry="8" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-2 -15a10 8 0 0 0 20 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="29" cy="-30" rx="3" ry="3" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M26 -30a3 3 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-16" cy="13" rx="4" ry="4" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-20 13a4 4 0 0 0 8 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="22" cy="20" rx="8" ry="9" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M14 20a8 9 0 0 0 16 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-28" cy="29" rx="5" ry="3" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-33 29a5 3 0 0 0 10 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="3" cy="39" rx="3" ry="2" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M0 39a3 2 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="41" cy="-5" rx="2" ry="5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M39 -5a2 5 0 0 0 4 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-5" cy="-4" rx="2" ry="2" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-7 -4a2 2 0 0 0 4 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <path d="M0 -50A50 50 0 0 1 0 50C-20 30 -20 -30 0 -50Z" fill="#090f1c" fill-opacity=".87"/>
+              <circle cx="0" cy="0" r="50" fill="none" stroke="#a49885"/>
+            </g>
+            <path class="guide" d="M102 25v9m0 134v9"/>
+            <g data-lab-frame data-reading="Exposed ground on Mercury can reach about 430 °C. With the Sun above the local horizon, its rays reach the surface directly.">
+              <path class="leader" d="M62 105L178 73H213"/>
+              <circle cx="62" cy="105" r="6" fill="none" stroke="#fff2cb" stroke-width="1.6"/>
+              <circle cx="62" cy="105" r="2.2" fill="#ffd98a"/>
+              <path d="M218 75h159v81H218z" fill="#30261c"/>
+              <path class="sunray" d="M235 77l13 27m21 -27 13 27m22 -27 13 27"/>
+              <path d="M218 126l13 -5 12 2 14 -7 12 4 9 -2 16 6 13 -1 10 3 17 -7 11 3 13 -4 19 2V156H218Z" fill="url(#m1-soil)"/>
+              <path d="M218 126l13 -5 12 2 14 -7 12 4 9 -2 16 6 13 -1 10 3 17 -7 11 3 13 -4 19 2V156H218Z" fill="url(#m1-soil-dust)"/>
+              <path class="rimline" d="M218 126l13 -5 12 2 14 -7 12 4 9 -2 16 6 13 -1 10 3 17 -7 11 3 13 -4 19 2"/>
+              <text x="218" y="59" text-anchor="start" class="measure">Up to 430 °C</text>
+            </g>
+            <g data-lab-frame hidden data-reading="On the night side, surface temperatures can fall to about −180 °C. A plain there receives light again as Mercury turns.">
+              <path class="leader" d="M137 104L178 73H213"/>
+              <circle cx="137" cy="104" r="6" fill="none" stroke="#fff2cb" stroke-width="1.6"/>
+              <circle cx="137" cy="104" r="2.2" fill="#ffd98a"/>
+              <path d="M218 75h159v81H218z" fill="#111d28"/>
+              <path class="leader" d="M238 91h2m29 -9h1m72 10h2m-30 -8h1"/>
+              <path d="M218 126l13 -5 12 2 14 -7 12 4 9 -2 16 6 13 -1 10 3 17 -7 11 3 13 -4 19 2V156H218Z" fill="url(#m1-soil)"/>
+              <path d="M218 126l13 -5 12 2 14 -7 12 4 9 -2 16 6 13 -1 10 3 17 -7 11 3 13 -4 19 2V156H218Z" fill="url(#m1-soil-dust)"/>
+              <path class="rimline" d="M218 126l13 -5 12 2 14 -7 12 4 9 -2 16 6 13 -1 10 3 17 -7 11 3 13 -4 19 2"/>
+              <text x="218" y="59" text-anchor="start" class="measure">Down to −180 °C</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Near a pole, a rim can hide the Sun even while the nearby plain is lit. Ice can survive in the coldest sheltered ground.">
+              <path class="leader" d="M103 38L178 73H213"/>
+              <circle cx="103" cy="38" r="6" fill="none" stroke="#fff2cb" stroke-width="1.6"/>
+              <circle cx="103" cy="38" r="2.2" fill="#ffd98a"/>
+              <path d="M218 75h159v81H218z" fill="#19222a"/>
+              <path d="M218 112l13 -3 11 -4 10 -6q14 30 33 36q20 6 41 -7q14 -9 24 -22l9 5 18 1V156H218Z" fill="url(#m1-soil)"/>
+              <path d="M218 112l13 -3 11 -4 10 -6q14 30 33 36q20 6 41 -7q14 -9 24 -22l9 5 18 1V156H218Z" fill="url(#m1-soil-dust)"/>
+              <path d="M252 99l82 18q-14 19 -39 20q-26 0 -43 -38Z" fill="#152b38"/>
+              <path class="sunray" d="M218 82l119 28m-119 -19 111 26"/>
+              <path class="rimline" d="M218 112l13 -3 11 -4 10 -6q14 30 33 36q20 6 41 -7q14 -9 24 -22l9 5 18 1"/>
+              <text x="218" y="59" text-anchor="start" class="measure">Sheltered floor</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Inspect a site</legend>
+              <button type="button" data-lab-choice>Sunlit plain</button>
+              <button type="button" data-lab-choice>Night side</button>
+              <button type="button" data-lab-choice>Polar hollow</button>
+          </fieldset>
+          <p data-lab-readout>Exposed ground on Mercury can reach about 430 °C. With the Sun above the local horizon, its rays reach the surface directly.</p>
+          <p class="lab-model">The two temperatures are approximate surface extremes. The terrain profiles illustrate local illumination. <a href="https://science.nasa.gov/mercury/facts/">NASA Mercury facts</a>.</p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="two-clocks-govern-daylight" data-chapter="Two clocks govern daylight" aria-labelledby="title-two-clocks-govern-daylight">
       <div class="copy">
@@ -67,11 +167,84 @@
         <figcaption>Mariner 10 looked back after passing over Mercury’s night side and saw part of a hemisphere in daylight, north at the top. On the ground, the line between day and night moves so slowly that one sunrise-to-sunrise day lasts about 176 Earth days.</figcaption>
         <p class="credit">Mariner 10 · photomosaic, outbound view · PIA03104<br>NASA/JPL · <a class="product" href="https://science.nasa.gov/photojournal/photomosaic-of-mercury-outbound-view/">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Three periods with different meanings</figcaption>
-        <dl><div><dt>Spin</dt><dd>About 59 Earth days.</dd></div>
-          <div><dt>Orbit</dt><dd>About 88 Earth days.</dd></div>
-          <div><dt>Solar day</dt><dd>About 176 Earth days from sunrise to sunrise.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>One meridian over two orbits</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="A marked point on Mercury changes direction relative to the Sun around a top-down orbit.">
+            <defs>
+              <radialGradient id="m2-sun" cx=".4" cy=".4" r=".7">
+                <stop offset="0" stop-color="#fff5cc"/>
+                <stop offset="0.7" stop-color="#e7b559"/>
+                <stop offset="1" stop-color="#bc783b"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="110" cy="100" rx="81" ry="79.3" class="rimline"/>
+            <path class="leader" d="M110 16l-5 5 6 3"/>
+            <circle cx="93.35" cy="100" r="12" fill="url(#m2-sun)"/>
+            <circle cx="93.35" cy="100" r="16" fill="none" stroke="#75603a"/>
+            <text x="93" y="136" text-anchor="middle">Sun</text>
+            <path class="guide" d="M212 29v142"/>
+            <g data-lab-frame data-reading="Begin near Mercury’s closest approach to the Sun. The white mark is a fixed point on the equator, facing the Sun at local noon.">
+              <circle cx="29" cy="100" r="13" fill="#28333b"/>
+              <path d="M29 87a13 13 0 0 1 0 26Z" fill="#ac9678"/>
+              <circle cx="29" cy="100" r="13" fill="none" stroke="#c2b299"/>
+              <path class="leader" d="M29 100l10.00 0.00"/>
+              <circle cx="39.0" cy="100.0" r="2.8" fill="#fff4d3"/>
+              <text x="228" y="52" text-anchor="start" class="measure">Day 0</text>
+              <text x="228" y="85" text-anchor="start">0 orbits</text>
+              <text x="228" y="108" text-anchor="start">0 spins</text>
+              <path class="guide" d="M228 123h128"/>
+              <text x="228" y="149" text-anchor="start" class="sunlit">Local noon</text>
+            </g>
+            <g data-lab-frame hidden data-reading="After half an orbit, the planet has spun three quarters of a turn. The marked point is on the boundary between day and night.">
+              <circle cx="191" cy="100" r="13" fill="#28333b"/>
+              <path d="M191 87a13 13 0 0 0 0 26Z" fill="#ac9678"/>
+              <circle cx="191" cy="100" r="13" fill="none" stroke="#c2b299"/>
+              <path class="leader" d="M191 100l0.00 10.00"/>
+              <circle cx="191.0" cy="110.0" r="2.8" fill="#fff4d3"/>
+              <text x="228" y="52" text-anchor="start" class="measure">Day 44</text>
+              <text x="228" y="85" text-anchor="start">½ orbit</text>
+              <text x="228" y="108" text-anchor="start">¾ spin</text>
+              <path class="guide" d="M228 123h128"/>
+              <text x="228" y="149" text-anchor="start" class="sunlit">At the terminator</text>
+            </g>
+            <g data-lab-frame hidden data-reading="After one orbit and one and a half spins, Mercury is back at its starting position. The marked point now faces away from the Sun.">
+              <circle cx="29" cy="100" r="13" fill="#28333b"/>
+              <path d="M29 87a13 13 0 0 1 0 26Z" fill="#ac9678"/>
+              <circle cx="29" cy="100" r="13" fill="none" stroke="#c2b299"/>
+              <path class="leader" d="M29 100l-10.00 0.00"/>
+              <circle cx="19.0" cy="100.0" r="2.8" fill="#fff4d3"/>
+              <text x="228" y="52" text-anchor="start" class="measure">Day 88</text>
+              <text x="228" y="85" text-anchor="start">1 orbit</text>
+              <text x="228" y="108" text-anchor="start">1½ spins</text>
+              <path class="guide" d="M228 123h128"/>
+              <text x="228" y="149" text-anchor="start" class="sunlit">Local midnight</text>
+            </g>
+            <g data-lab-frame hidden data-reading="After two orbits and three spins, the marked point faces the Sun again. One solar day has passed.">
+              <circle cx="29" cy="100" r="13" fill="#28333b"/>
+              <path d="M29 87a13 13 0 0 1 0 26Z" fill="#ac9678"/>
+              <circle cx="29" cy="100" r="13" fill="none" stroke="#c2b299"/>
+              <path class="leader" d="M29 100l10.00 0.00"/>
+              <circle cx="39.0" cy="100.0" r="2.8" fill="#fff4d3"/>
+              <text x="228" y="52" text-anchor="start" class="measure">Day 176</text>
+              <text x="228" y="85" text-anchor="start">2 orbits</text>
+              <text x="228" y="108" text-anchor="start">3 spins</text>
+              <path class="guide" d="M228 123h128"/>
+              <text x="228" y="149" text-anchor="start" class="sunlit">Noon returns</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Advance by Earth days</legend>
+              <button type="button" data-lab-choice>0</button>
+              <button type="button" data-lab-choice>44</button>
+              <button type="button" data-lab-choice>88</button>
+              <button type="button" data-lab-choice>176</button>
+          </fieldset>
+          <p data-lab-readout>Begin near Mercury’s closest approach to the Sun. The white mark is a fixed point on the equator, facing the Sun at local noon.</p>
+          <p class="lab-model">Earth days are rounded. Mercury spins once in about 59 days and orbits in about 88. The globe and Sun are enlarged on the orbital path. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html?level=1">NASA orbital periods</a>.</p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="the-low-polar-sun" data-chapter="The low polar Sun" aria-labelledby="title-the-low-polar-sun">
@@ -88,19 +261,43 @@
         <figcaption>Ground near Mercury’s terminator, with the Sun just above the horizon. Rims and ridges cast long shadows across lower terrain. Near a pole the Sun stays this low all the time.</figcaption>
         <p class="credit">MESSENGER / MDIS · 13 August 2011 · high-resolution targeted observation · PIA14802<br>NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington · <a class="product" href="https://science.nasa.gov/photojournal/shadowland/">Image record</a></p>
       </figure>
-      <figure class="evidence cold-trap" data-cold-trap>
+      <figure class="evidence chapter-lab" data-chapter-lab data-cold-trap>
         <figcaption>Geometry of a cold trap</figcaption>
-        <div class="trap-control" hidden>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Cold-trap geometry. At 85° north the noon Sun stands 5° above the horizon. 89% of this bowl's width is in shadow at noon. That includes the deepest point." aria-describedby="mercury-noon-shadow">
+            <defs>
+              <linearGradient id="m3-rock" x1="0" x2="0.16" y1="0" y2="1">
+                <stop offset="0" stop-color="#706355"/>
+                <stop offset="0.52" stop-color="#49413b"/>
+                <stop offset="1" stop-color="#282728"/>
+              </linearGradient>
+              <pattern id="m3-rock-dust" width="21" height="14" patternUnits="userSpaceOnUse">
+                <path d="M1 5l3 -1m5 6l2 -1m5 -7h2" stroke="#d9c3a1" stroke-opacity=".22" stroke-linecap="round"/>
+                <circle cx="18" cy="10" r=".8" fill="#151719"/>
+              </pattern>
+            </defs>
+            <g transform="translate(0 18)">
+              <path class="trap-ground" d="M0 70H104L104 70 113.2 77 122.3 83.4 131.5 89.3 140.7 94.4 149.8 99 159 103 168.2 106.4 177.3 109.1 186.5 111.3 195.7 112.8 204.8 113.7 214 114 223.2 113.7 232.3 112.8 241.5 111.3 250.7 109.1 259.8 106.4 269 103 278.2 99 287.3 94.4 296.5 89.3 305.7 83.4 314.8 77 324 70H400V160H0Z" fill="url(#m3-rock)"/>
+              <path d="M0 70H104L104 70 113.2 77 122.3 83.4 131.5 89.3 140.7 94.4 149.8 99 159 103 168.2 106.4 177.3 109.1 186.5 111.3 195.7 112.8 204.8 113.7 214 114 223.2 113.7 232.3 112.8 241.5 111.3 250.7 109.1 259.8 106.4 269 103 278.2 99 287.3 94.4 296.5 89.3 305.7 83.4 314.8 77 324 70H400V160H0Z" fill="url(#m3-rock-dust)"/>
+              <path class="trap-shadow" d="M104 70L299.9 87.1L299.9 87.1 291.8 92 283.6 96.4 275.4 100.3 267.3 103.7 259.1 106.6 251 109 242.8 111 234.6 112.5 226.5 113.4 218.3 113.9 210.1 113.9 202 113.5 193.8 112.5 185.6 111.1 177.5 109.1 169.3 106.7 161.1 103.8 153 100.5 144.8 96.6 136.7 92.2 128.5 87.4 120.3 82.1 112.2 76.3 104 70Z" fill="#192d39"/>
+              <path class="trap-dark" d="M104 70 L112.2 76.3 L120.3 82.1 L128.5 87.4 L136.7 92.2 L144.8 96.6 L153 100.5 L161.1 103.8 L169.3 106.7 L177.5 109.1 L185.6 111.1 L193.8 112.5 L202 113.5 L210.1 113.9 L218.3 113.9 L226.5 113.4 L234.6 112.5 L242.8 111 L251 109 L259.1 106.6 L267.3 103.7 L275.4 100.3 L283.6 96.4 L291.8 92 L299.9 87.1"/>
+              <path class="ray trap-rays" d="M-118.5 50.5L299.9 87.1M-104.9 41.4L313.5 78M-84.9 33.4L333.5 70"/>
+              <circle class="trap-sun" cx="16.3" cy="62.3" r="7"/>
+              <text class="trap-label" x="214" y="99.1" text-anchor="middle">Noon shadow</text>
+              <path class="leader" d="M104 140v6m0 -3h220m0 -3v6"/>
+              <text x="214" y="162" text-anchor="middle">Rim-to-rim width</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <div class="trap-control" hidden>
           <label for="trap-latitude">Crater latitude</label>
           <input id="trap-latitude" type="range" min="45" max="90" step="1" value="85" aria-valuetext="85 degrees north">
           <span class="trap-value" aria-hidden="true">85° N</span>
         </div>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Cold-trap geometry. At 85° north the noon Sun stands 5° above the horizon. 89% of this bowl’s width never sees it. That includes the deepest point."><path class="trap-ground" d="M0 70H104L104 70 113.2 77 122.3 83.4 131.5 89.3 140.7 94.4 149.8 99 159 103 168.2 106.4 177.3 109.1 186.5 111.3 195.7 112.8 204.8 113.7 214 114 223.2 113.7 232.3 112.8 241.5 111.3 250.7 109.1 259.8 106.4 269 103 278.2 99 287.3 94.4 296.5 89.3 305.7 83.4 314.8 77 324 70H400V160H0Z" fill="#696459"/><path class="trap-shadow" d="M104 70L299.9 87.1L299.9 87.1 291.8 92 283.6 96.4 275.4 100.3 267.3 103.7 259.1 106.6 251 109 242.8 111 234.6 112.5 226.5 113.4 218.3 113.9 210.1 113.9 202 113.5 193.8 112.5 185.6 111.1 177.5 109.1 169.3 106.7 161.1 103.8 153 100.5 144.8 96.6 136.7 92.2 128.5 87.4 120.3 82.1 112.2 76.3 104 70Z" fill="#24232c"/><path class="trap-dark" d="M104 70 L112.2 76.3 L120.3 82.1 L128.5 87.4 L136.7 92.2 L144.8 96.6 L153 100.5 L161.1 103.8 L169.3 106.7 L177.5 109.1 L185.6 111.1 L193.8 112.5 L202 113.5 L210.1 113.9 L218.3 113.9 L226.5 113.4 L234.6 112.5 L242.8 111 L251 109 L259.1 106.6 L267.3 103.7 L275.4 100.3 L283.6 96.4 L291.8 92 L299.9 87.1"/><path class="ray trap-rays" d="M-118.5 50.5L299.9 87.1M-104.9 41.4L313.5 78M-84.9 33.4L333.5 70"/><circle class="trap-sun" cx="16.3" cy="62.3" r="7"/><text class="trap-label" x="214" y="100.5" text-anchor="middle">Never lit</text></svg>
-        <p class="trap-readout" aria-live="polite">At 85° north the noon Sun stands 5° above the horizon. 89% of this bowl’s width never sees it. That includes the deepest point.</p>
-        <p class="trap-model">Model: a round bowl one fifth as deep as it is wide, on flat ground, with the Sun as a point. Mercury’s 0.034° tilt (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html">NASA fact sheet</a>) is taken as zero, so the Sun is highest at noon and whatever is dark then stays dark all day.</p>
-        <dl><div><dt>Low Sun</dt><dd>Light grazes the horizon.</dd></div>
-          <div><dt>High rim</dt><dd>Raised terrain intercepts shallow rays.</dd></div>
-          <div><dt>Crater floor</dt><dd>A sheltered patch can remain in permanent shadow.</dd></div></dl>
+          <p class="trap-readout" id="mercury-noon-shadow" aria-live="polite">At 85° north the noon Sun stands 5° above the horizon. 89% of this bowl's width is in shadow at noon. That includes the deepest point.</p>
+          <p class="lab-model">This circular bowl is one fifth as deep as it is wide. Its cross section faces the noon Sun. The model treats the Sun as a point and rounds Mercury’s 0.034° tilt to zero. The shadow changes direction during the day. The center stays dark if even the highest Sun misses it. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html?level=1">NASA axial tilt</a>.</p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="a-signal-from-the-dark" data-chapter="A signal from the dark" aria-labelledby="title-a-signal-from-the-dark">
@@ -117,6 +314,104 @@
         <figcaption>Yellow marks strong radar echoes recorded from Arecibo, laid over a MESSENGER view of the north polar region. It shows measured reflectivity, not the colour of the ice.</figcaption>
         <p class="credit">MESSENGER / MDIS with Arecibo radar (Harmon et al., 2011) · PIA19411<br>NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington · <a class="product" href="https://science.nasa.gov/photojournal/water-ice-on-mercury/">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>How a polar patch appears on radar</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="An Earth-based dish sends a radio pulse. Two illustrative return traces compare a typical surface and a radar-bright patch.">
+            <defs>
+              <linearGradient id="m4-rock" x1="0" x2="0.16" y1="0" y2="1">
+                <stop offset="0" stop-color="#706355"/>
+                <stop offset="0.52" stop-color="#49413b"/>
+                <stop offset="1" stop-color="#282728"/>
+              </linearGradient>
+              <pattern id="m4-rock-dust" width="21" height="14" patternUnits="userSpaceOnUse">
+                <path d="M1 5l3 -1m5 6l2 -1m5 -7h2" stroke="#d9c3a1" stroke-opacity=".22" stroke-linecap="round"/>
+                <circle cx="18" cy="10" r=".8" fill="#151719"/>
+              </pattern>
+              <radialGradient id="m4-globe" cx=".24" cy=".42" r=".86">
+                <stop offset="0" stop-color="#cfb68c"/>
+                <stop offset="0.48" stop-color="#9b886f"/>
+                <stop offset="0.75" stop-color="#685c50"/>
+                <stop offset="1" stop-color="#39363a"/>
+              </radialGradient>
+            </defs>
+            <path d="M10 131l16 -7 18 5 17 -4 18 9 14 -1v17H10Z" fill="url(#m4-rock)"/>
+            <path d="M10 131l16 -7 18 5 17 -4 18 9 14 -1v17H10Z" fill="url(#m4-rock-dust)"/>
+            <path class="rimline" d="M26 83Q26 120 69 115Q43 111 26 83Z" fill="#544f48"/>
+            <path class="leader" d="M27 85l32 7 10 22m-10 -22 5 -9m-25 28 -5 20m12 -17 7 16m-17 -5h14"/>
+            <circle cx="61" cy="88" r="2.7" fill="#e6c78f"/>
+            <text x="11" y="167" text-anchor="start">Arecibo</text>
+            <g transform="translate(297 80) scale(0.74)">
+              <circle cx="0" cy="0" r="50" fill="url(#m4-globe)"/>
+              <ellipse cx="-21" cy="-26" rx="7" ry="3.5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-28 -26a7 3.5 0 0 0 14 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-5" cy="-38" rx="3" ry="1.5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-8 -38a3 1.5 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-40" cy="-7" rx="5" ry="7" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-45 -7a5 7 0 0 0 10 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="8" cy="-15" rx="10" ry="8" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-2 -15a10 8 0 0 0 20 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="29" cy="-30" rx="3" ry="3" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M26 -30a3 3 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-16" cy="13" rx="4" ry="4" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-20 13a4 4 0 0 0 8 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="22" cy="20" rx="8" ry="9" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M14 20a8 9 0 0 0 16 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-28" cy="29" rx="5" ry="3" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-33 29a5 3 0 0 0 10 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="3" cy="39" rx="3" ry="2" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M0 39a3 2 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="41" cy="-5" rx="2" ry="5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M39 -5a2 5 0 0 0 4 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <ellipse cx="-5" cy="-4" rx="2" ry="2" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+              <path d="M-7 -4a2 2 0 0 0 4 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+              <path d="M0 -50A50 50 0 0 1 0 50C-20 30 -20 -30 0 -50Z" fill="#090f1c" fill-opacity=".87"/>
+              <circle cx="0" cy="0" r="50" fill="none" stroke="#a49885"/>
+            </g>
+            <text x="298" y="25" text-anchor="middle">Mercury</text>
+            <g data-lab-frame data-reading="Arecibo supplied the illumination. A transmitted radio pulse could reach terrain on Mercury even where a crater rim blocked direct sunlight.">
+              <path class="sunray" d="M84 85q5 6 6 15m11 -21q8 10 8 22m13 -29q11 12 12 30"/>
+              <path class="guide" d="M79 91l138 -33"/>
+              <text x="119" y="125" text-anchor="start" class="sunlit">Radio pulse</text>
+              <path class="leader" d="M236 163h138m-138 -36v36"/>
+              <path class="echo" d="M238 160h131"/>
+              <text x="235" y="185" text-anchor="start">Waiting for echo</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Some of the transmitted energy scattered back from ordinary terrain. The small peak represents a relatively weak received echo.">
+              <circle cx="264" cy="78" r="5" fill="none" stroke="#c5eaf3"/>
+              <path class="guide" d="M65 92L264 78"/>
+              <path class="echo" d="M252 79.0q0 2.5 1.4 4.0"/>
+              <path class="echo" d="M239 80.0q0 5.2 3.0 8.2"/>
+              <text x="113" y="127" text-anchor="start" class="sensor">Faint echo</text>
+              <path class="leader" d="M236 163h138m-138 -36v36"/>
+              <path class="echo" d="M238 160h39l4 -2 3 -8 3 12 4 -7 4 5h73"/>
+              <text x="235" y="185" text-anchor="start">Ordinary return</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Some polar patches sent unusually strong echoes back toward Earth. A bright patch on the radar map marks high radar reflectivity, a clue to ice.">
+              <circle cx="296" cy="53" r="5" fill="none" stroke="#c5eaf3"/>
+              <path class="guide" d="M65 92L296 53"/>
+              <path class="echo" d="M284 54.0q0 2.5 1.4 4.0"/>
+              <path class="echo" d="M271 55.0q0 5.2 3.0 8.2"/>
+              <path class="echo" d="M258 56.0q0 8.0 4.6 12.5"/>
+              <path class="echo" d="M245 57.1q0 10.7 6.1 16.8"/>
+              <text x="113" y="127" text-anchor="start" class="sensor">Strong echo</text>
+              <path class="leader" d="M236 163h138m-138 -36v36"/>
+              <path class="echo" d="M238 160h39l3 -5 4 -24 4 30 4 -18 4 17h72"/>
+              <text x="235" y="185" text-anchor="start">Polar return</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Trace the radio signal</legend>
+              <button type="button" data-lab-choice>Transmit</button>
+              <button type="button" data-lab-choice>Ordinary return</button>
+              <button type="button" data-lab-choice>Bright return</button>
+          </fieldset>
+          <p data-lab-readout>Arecibo supplied the illumination. A transmitted radio pulse could reach terrain on Mercury even where a crater rim blocked direct sunlight.</p>
+          <p class="lab-model">Return amplitudes and distances are illustrative. The published polar map records radar reflectivity. <a href="https://science.nasa.gov/photojournal/radar-image-of-mercurys-north-pole/">Arecibo radar map</a>.</p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="counting-missing-neutrons" data-chapter="Counting missing neutrons" aria-labelledby="title-counting-missing-neutrons">
       <div class="copy">
@@ -132,11 +427,98 @@
         <figcaption>MESSENGER leaves Cape Canaveral aboard a Delta II at 2:15:56 a.m. EDT on 3 August 2004. The neutron spectrometer that later counted the missing neutrons rode on top; MESSENGER entered orbit around Mercury in March 2011.</figcaption>
         <p class="credit">Kennedy Space Center · 3 August 2004 · KSC-04pd1628<br>NASA · <a class="product" href="https://images.nasa.gov/details/KSC-04pd1628">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Two measurements of one deposit</figcaption>
-        <dl><div><dt>Radar</dt><dd>Measures how strongly the ground reflects radio waves.</dd></div>
-          <div><dt>Neutron spectrometer</dt><dd>Detects a deficit consistent with hydrogen.</dd></div>
-          <div><dt>Combined inference</dt><dd>Water ice fits the observations in cold polar terrain.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>What slows the escaping neutrons?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Cross sections compare neutron paths through dry soil, covered ice and exposed ice beneath an orbiting detector.">
+            <defs>
+              <linearGradient id="m5-soil" x1="0" x2="0.16" y1="0" y2="1">
+                <stop offset="0" stop-color="#706355"/>
+                <stop offset="0.52" stop-color="#49413b"/>
+                <stop offset="1" stop-color="#282728"/>
+              </linearGradient>
+              <pattern id="m5-soil-dust" width="21" height="14" patternUnits="userSpaceOnUse">
+                <path d="M1 5l3 -1m5 6l2 -1m5 -7h2" stroke="#d9c3a1" stroke-opacity=".22" stroke-linecap="round"/>
+                <circle cx="18" cy="10" r=".8" fill="#151719"/>
+              </pattern>
+              <pattern id="m5-frost" width="13" height="14" patternUnits="userSpaceOnUse">
+                <path d="M2 3l4 2 3 -3m-7 10 4 -2 2 1" fill="none" stroke="#abd2dd" stroke-opacity=".42"/>
+              </pattern>
+            </defs>
+            <g transform="translate(137 39) scale(1)">
+              <g transform="rotate(-9)">
+                <rect x="-13" y="-8" width="25" height="16" rx="2" fill="#938776" stroke="#ddc59e"/>
+                <path d="M-46 -4h31v8h-31zm62 0h31v8H16Z" fill="#394e5a" stroke="#8facb9"/>
+                <path d="M-38 -4v8m8 -8v8m8 -8v8m45 -8v8m9 -8v8m9 -8v8" stroke="#9ca9ac"/>
+                <path d="M-6 8l4 6h5l3 -6" fill="#b5c4c8"/>
+              </g>
+            </g>
+            <path class="guide" d="M250 31v144"/>
+            <g data-lab-frame data-reading="Cosmic rays striking the ground produce neutrons. In hydrogen-poor soil, more neutrons escape at higher energies that MESSENGER could count.">
+              <path d="M25 108q58 -6 114 0t93 -2v69H25z" fill="url(#m5-soil)"/>
+              <path class="rimline" d="M25 109q58 -6 114 0t93 -2"/>
+              <path class="sunray" d="M40 67l31 64m-2 -10 2 10 -7 -5"/>
+              <text x="12" y="52" text-anchor="start" class="sunlit">Cosmic ray</text>
+              <path class="echo" d="M71 131L91 124L125 57" stroke-dasharray="4 3"/>
+              <path class="echo" d="M71 131L100 142L136 57" stroke-dasharray="4 3"/>
+              <path class="echo" d="M71 131L107 134L144 57" stroke-dasharray="4 3"/>
+              <text x="256" y="72" text-anchor="start">Fast neutron</text>
+              <text x="256" y="98" text-anchor="start">return</text>
+              <path class="guide" d="M256 139h109"/>
+              <rect x="259" y="137" width="10" height="11" fill="#9ac8d4" transform="translate(0 -10)"/>
+              <rect x="278" y="126" width="10" height="22" fill="#9ac8d4" transform="translate(0 -10)"/>
+              <rect x="297" y="115" width="10" height="33" fill="#9ac8d4" transform="translate(0 -10)"/>
+              <text x="256" y="169" text-anchor="start" class="sensor">Higher</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Hydrogen in buried ice slows some neutrons. A hydrogen-poor cover allows a smaller deficit in fast neutrons than ice exposed everywhere. This better fits the regional measurements.">
+              <path d="M25 108q58 -6 114 0t93 -2v69H25z" fill="url(#m5-soil)"/>
+              <path d="M25 130q44 -3 101 0t106 -1v46H25Z" fill="#38535e"/>
+              <path d="M25 130q44 -3 101 0t106 -1v46H25Z" fill="url(#m5-frost)"/>
+              <path class="leader" d="M25 130q44 -3 101 0t106 -1"/>
+              <path class="rimline" d="M25 109q58 -6 114 0t93 -2"/>
+              <path class="sunray" d="M40 67l31 64m-2 -10 2 10 -7 -5"/>
+              <text x="12" y="52" text-anchor="start" class="sunlit">Cosmic ray</text>
+              <path class="echo" d="M71 131L91 124L125 57" stroke-dasharray="4 3"/>
+              <path class="echo" d="M71 131L100 142L136 57" stroke-dasharray="4 3"/>
+              <path class="echo" d="M71 131l21 9 12 -5 6 4 -1 4"/>
+              <circle cx="91" cy="140" r="3.7" fill="#eac396"/>
+              <text x="256" y="72" text-anchor="start">Fast neutron</text>
+              <text x="256" y="98" text-anchor="start">return</text>
+              <path class="guide" d="M256 139h109"/>
+              <rect x="259" y="137" width="10" height="11" fill="#9ac8d4" transform="translate(0 -10)"/>
+              <rect x="278" y="126" width="10" height="22" fill="#9ac8d4" transform="translate(0 -10)"/>
+              <text x="256" y="169" text-anchor="start" class="sensor">Reduced</text>
+            </g>
+            <g data-lab-frame hidden data-reading="With ice at the surface throughout the radar-bright terrain, models predict a larger drop in fast neutrons toward the pole than MESSENGER observed.">
+              <path d="M25 108q58 -6 114 0t93 -2v69H25z" fill="url(#m5-soil)"/>
+              <path d="M25 109q58 -6 114 0t93 -2V175H25Z" fill="#38535e"/>
+              <path d="M25 109q58 -6 114 0t93 -2V175H25Z" fill="url(#m5-frost)"/>
+              <path class="rimline" d="M25 109q58 -6 114 0t93 -2"/>
+              <path class="sunray" d="M40 67l31 64m-2 -10 2 10 -7 -5"/>
+              <text x="12" y="52" text-anchor="start" class="sunlit">Cosmic ray</text>
+              <path class="echo" d="M71 131L91 124L125 57" stroke-dasharray="4 3"/>
+              <path class="echo" d="M71 131l21 9 12 -5 6 4 -1 4"/>
+              <circle cx="91" cy="140" r="3.7" fill="#eac396"/>
+              <path class="echo" d="M71 131l14 -8 9 5 -1 4"/>
+              <circle cx="85" cy="123" r="3.7" fill="#eac396"/>
+              <text x="256" y="72" text-anchor="start">Fast neutron</text>
+              <text x="256" y="98" text-anchor="start">return</text>
+              <path class="guide" d="M256 139h109"/>
+              <rect x="259" y="137" width="10" height="11" fill="#9ac8d4" transform="translate(0 -10)"/>
+              <text x="256" y="169" text-anchor="start" class="sensor">Lowest</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Change the ground beneath MESSENGER</legend>
+              <button type="button" data-lab-choice>Dry soil</button>
+              <button type="button" data-lab-choice>Covered ice</button>
+              <button type="button" data-lab-choice>Exposed ice</button>
+          </fieldset>
+          <p data-lab-readout>Cosmic rays striking the ground produce neutrons. In hydrogen-poor soil, more neutrons escape at higher energies that MESSENGER could count.</p>
+          <p class="lab-model">Paths and relative returns are schematic. The instrument sampled broad areas. Radar and neutron data together favor an ice-rich deposit. <a href="https://science.nasa.gov/photojournal/neutron-spectrometer-measurements/">MESSENGER neutron measurements</a>.</p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="an-interior-still-at-work" data-chapter="An interior still at work" aria-labelledby="title-an-interior-still-at-work">
@@ -153,10 +535,96 @@
         <figcaption>Caloris, Mercury’s youngest large impact basin. Volcanic plains later filled its floor, a record of a time when the interior was hot enough to send up lava.</figcaption>
         <p class="credit">MESSENGER / MDIS · mosaic · PIA19213<br>NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington · <a class="product" href="https://science.nasa.gov/photojournal/the-mighty-caloris/">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Reading inward from the surface</figcaption>
-        <dl><div><dt>Surface record</dt><dd>Craters preserve impacts.</dd></div>
-          <div><dt>Interior evidence</dt><dd>Gravity, rotation and magnetism constrain models of the core.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Reading Mercury from the outside in</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="A cratered globe, a scaled core cutaway and a schematic magnetic field reveal different properties of Mercury.">
+            <defs>
+              <radialGradient id="m6-globe" cx=".24" cy=".42" r=".86">
+                <stop offset="0" stop-color="#cfb68c"/>
+                <stop offset="0.48" stop-color="#9b886f"/>
+                <stop offset="0.75" stop-color="#685c50"/>
+                <stop offset="1" stop-color="#39363a"/>
+              </radialGradient>
+              <radialGradient id="m6-core" cx=".34" cy=".33" r=".85">
+                <stop offset="0" stop-color="#d6ae75"/>
+                <stop offset="0.52" stop-color="#a36d49"/>
+                <stop offset="1" stop-color="#794e3e"/>
+              </radialGradient>
+            </defs>
+            <g data-lab-frame data-reading="Craters and basins mark past impacts. The cratered terrain is the part that cameras can image directly.">
+              <g transform="translate(121 100) scale(1.32)">
+                <circle cx="0" cy="0" r="50" fill="url(#m6-globe)"/>
+                <ellipse cx="-21" cy="-26" rx="7" ry="3.5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M-28 -26a7 3.5 0 0 0 14 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="-5" cy="-38" rx="3" ry="1.5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M-8 -38a3 1.5 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="-40" cy="-7" rx="5" ry="7" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M-45 -7a5 7 0 0 0 10 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="8" cy="-15" rx="10" ry="8" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M-2 -15a10 8 0 0 0 20 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="29" cy="-30" rx="3" ry="3" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M26 -30a3 3 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="-16" cy="13" rx="4" ry="4" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M-20 13a4 4 0 0 0 8 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="22" cy="20" rx="8" ry="9" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M14 20a8 9 0 0 0 16 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="-28" cy="29" rx="5" ry="3" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M-33 29a5 3 0 0 0 10 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="3" cy="39" rx="3" ry="2" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M0 39a3 2 0 0 0 6 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="41" cy="-5" rx="2" ry="5" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M39 -5a2 5 0 0 0 4 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <ellipse cx="-5" cy="-4" rx="2" ry="2" fill="#393734" stroke="#bba88a" stroke-width=".85"/>
+                <path d="M-7 -4a2 2 0 0 0 4 0" fill="none" stroke="#827564" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="50" fill="none" stroke="#a49885"/>
+              </g>
+              <path class="leader" d="M132 81l59 -25h40"/>
+              <text x="241" y="60" text-anchor="start">Impact basin</text>
+              <path class="guide" d="M93 91l-20 66h103"/>
+              <text x="186" y="163" text-anchor="start">Cratered surface</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Gravity and rotation measurements help constrain a metallic core about 2,074 km in radius. It spans roughly 85% of the distance from the center to the surface.">
+              <circle cx="121" cy="100" r="66" fill="#766756"/>
+              <circle cx="121" cy="100" r="56.1" fill="url(#m6-core)"/>
+              <circle cx="121" cy="100" r="56.1" fill="none" stroke="#ecc695"/>
+              <circle cx="121" cy="100" r="2.3" fill="#ffeac6"/>
+              <path class="sunray" d="M121 100h56.1m-55 -3v6m55 -6v6"/>
+              <path class="leader" d="M177 100l29 -22h25"/>
+              <text x="240" y="78" text-anchor="start" class="measure">2,074 km</text>
+              <text x="241" y="107" text-anchor="start">Core radius</text>
+              <path class="leader" d="M156 47l31 -18h44"/>
+              <text x="240" y="34" text-anchor="start">Rocky shell</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Mercury generates its own magnetic field. Together with gravity and spin measurements, the field supports a dynamo in a partly liquid metal core.">
+              <g transform="translate(121 98) scale(1)">
+                <path class="echo" d="M0 -57C-63 -100 -106 -29 -100 6S-52 96 0 58M0 -57C63 -100 106 -29 100 6S52 96 0 58"/>
+              </g>
+              <g transform="translate(121 98) scale(0.75)">
+                <path class="echo" d="M0 -57C-63 -100 -106 -29 -100 6S-52 96 0 58M0 -57C63 -100 106 -29 100 6S52 96 0 58"/>
+              </g>
+              <circle cx="121" cy="100" r="66" fill="#766756"/>
+              <circle cx="121" cy="100" r="56.1" fill="url(#m6-core)"/>
+              <circle cx="121" cy="100" r="56.1" fill="none" stroke="#ecc695"/>
+              <circle cx="121" cy="100" r="56" fill="none" stroke="#c49365" stroke-dasharray="2 4"/>
+              <path class="sunray" d="M103 80q28 -14 43 9m-6 -1 6 1 1 -6m-13 32q-21 13 -34 -6m0 6v-6l6 1"/>
+              <path class="leader" d="M206 143l14 10h14"/>
+              <text x="240" y="156" text-anchor="start">Magnetic field</text>
+              <text x="240" y="77" text-anchor="start" class="sunlit">Moving metal</text>
+              <path class="leader" d="M154 89l52 -16h24"/>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Examine the evidence</legend>
+              <button type="button" data-lab-choice>Surface</button>
+              <button type="button" data-lab-choice>Core</button>
+              <button type="button" data-lab-choice>Magnetic field</button>
+          </fieldset>
+          <p data-lab-readout>Craters and basins mark past impacts. The cratered terrain is the part that cameras can image directly.</p>
+          <p class="lab-model">The cutaway preserves the approximate ratio of core to planet radius. Field lines and interior flow are schematic. <a href="https://www.nasa.gov/solar-system/messenger-provides-new-look-at-mercurys-surprising-core-and-landscape-curiosities/">MESSENGER interior measurements</a>.</p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="a-comparison-next-door" data-chapter="A comparison next door" aria-labelledby="title-a-comparison-next-door">
@@ -173,6 +641,63 @@
         <figcaption>This is not Shackleton, but the same geometry: craters at the eastern edge of the Moon’s South Pole-Aitken basin, photographed by the Artemis II crew near the terminator, the line between day and night. With the Sun this low, crater walls shade their floors.</figcaption>
         <p class="credit">Artemis II crew · 6 April 2026 · art002e009283<br>NASA · <a class="product" href="https://images.nasa.gov/details/art002e009283">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Two crater rims at a common scale</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Plan views compare Prokofiev crater on Mercury with Shackleton crater on the Moon.">
+            <defs>
+              <radialGradient id="m7-rim" cx=".45" cy=".43" r=".58">
+                <stop offset="0" stop-color="#383738"/>
+                <stop offset="0.63" stop-color="#534f4b"/>
+                <stop offset="0.84" stop-color="#847766"/>
+                <stop offset="1" stop-color="#5b554f"/>
+              </radialGradient>
+              <g id="m7-bowl">
+                <circle cx="0" cy="0" r="50" fill="url(#m7-rim)"/>
+                <circle cx="0" cy="0" r="50" fill="none" stroke="#c3ac89" stroke-width="1.7"/>
+                <circle cx="0" cy="0" r="38.5" fill="none" stroke="#746a60" stroke-dasharray="2 4"/>
+                <path class="rimline" d="M38 1l11 -2m-12 10 11 4m-14 5 8 6m-13 2 7 9m-14 -5 4 10m-12 -6 2 12m-12 -7 -1 9m-9 -12 -4 9m-5 -15 -7 8m-1 -15 -8 6m1 -13 -10 2m7 -12 -11 -1m13 -9 -8 -4m12 -4 -7 -6m15 -4 -5 -9m12 5 -1 -11m11 10 2 -11m8 13 5 -9m4 16 7 -8m2 17 10 -7m-6 13 11 -3" opacity=".5"/>
+              </g>
+            </defs>
+            <text x="110" y="27" text-anchor="middle">Prokofiev</text>
+            <text x="298" y="27" text-anchor="middle">Shackleton</text>
+            <path class="guide" d="M207 34v137"/>
+            <g data-lab-frame data-reading="At the same map scale, Mercury’s 112 km Prokofiev crater is more than five times the width of the Moon’s 21 km Shackleton crater.">
+              <g transform="translate(110 98) scale(1.12)">
+                <use href="#m7-bowl"/>
+              </g>
+              <g transform="translate(298 98) scale(0.21)">
+                <use href="#m7-bowl"/>
+              </g>
+              <path class="leader" d="M54 159v6m0 -3h112m0 -3v6"/>
+              <path class="leader" d="M287.5 159v6m0 -3h21.0m0 -3v6"/>
+              <text x="110" y="184" text-anchor="middle" class="sunlit">112 km</text>
+              <text x="298" y="184" text-anchor="middle" class="sunlit">21 km</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Enlarge each crater to the same width. Near both poles, a low Sun can light the rim and leave part of the floor in permanent shadow.">
+              <g transform="translate(110 102) scale(1.04)">
+                <use href="#m7-bowl"/>
+                <path d="M-41 -9Q-4 8 40 -12A41 41 0 0 1 -41 -9Z" fill="#1f3644" stroke="#a0c4d4" stroke-width="1.3"/>
+              </g>
+              <g transform="translate(298 102) scale(1.04)">
+                <use href="#m7-bowl"/>
+                <path d="M-41 -9Q-4 8 40 -12A41 41 0 0 1 -41 -9Z" fill="#1f3644" stroke="#a0c4d4" stroke-width="1.3"/>
+              </g>
+              <text x="110" y="182" text-anchor="middle">Mercury</text>
+              <text x="298" y="182" text-anchor="middle">The Moon</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Choose a comparison</legend>
+              <button type="button" data-lab-choice>Rim diameter</button>
+              <button type="button" data-lab-choice>Shadowed floors</button>
+          </fieldset>
+          <p data-lab-readout>At the same map scale, Mercury’s 112 km Prokofiev crater is more than five times the width of the Moon’s 21 km Shackleton crater.</p>
+          <p class="lab-model">The diameter view uses one scale. The enlarged floors illustrate shadow geometry without reproducing measured outlines. <a href="https://ntrs.nasa.gov/citations/20220011107">Prokofiev observations</a> · <a href="https://www.lpi.usra.edu/lunar/lunar-south-pole-atlas/">Lunar South Pole Atlas</a>.</p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="an-answer-with-a-boundary" data-chapter="An answer with a boundary" aria-labelledby="title-an-answer-with-a-boundary">
       <div class="copy">
@@ -187,6 +712,70 @@
         </a>
         <figcaption>Mercury’s north pole from directly above, the region where radar and neutrons agree. The black patch at the centre is a gap in image coverage, not a shadow. 0° longitude is at the bottom.</figcaption>
         <p class="credit">MESSENGER / MDIS · global mosaic, orthographic projection · PIA15190<br>NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington · <a class="product" href="https://science.nasa.gov/photojournal/mercury-globe-north-pole/">Image record</a></p>
+      </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Where can the ice persist?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Cross sections compare warm ground, exposed polar ice and ice protected by a shallow cover.">
+            <defs>
+              <linearGradient id="m8-rock" x1="0" x2="0.16" y1="0" y2="1">
+                <stop offset="0" stop-color="#706355"/>
+                <stop offset="0.52" stop-color="#49413b"/>
+                <stop offset="1" stop-color="#282728"/>
+              </linearGradient>
+              <pattern id="m8-rock-dust" width="21" height="14" patternUnits="userSpaceOnUse">
+                <path d="M1 5l3 -1m5 6l2 -1m5 -7h2" stroke="#d9c3a1" stroke-opacity=".22" stroke-linecap="round"/>
+                <circle cx="18" cy="10" r=".8" fill="#151719"/>
+              </pattern>
+              <linearGradient id="m8-ice" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#a2cad0"/>
+                <stop offset="0.2" stop-color="#7299a4"/>
+                <stop offset="0.56" stop-color="#628a98"/>
+                <stop offset="1" stop-color="#486a7c"/>
+              </linearGradient>
+            </defs>
+            <g data-lab-frame data-reading="On hot, exposed terrain, surface water ice would turn to vapor. Strong sunlight rules out a long-lived surface deposit here.">
+              <path d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1v65H27Z" fill="url(#m8-rock)"/>
+              <path d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1v65H27Z" fill="url(#m8-rock-dust)"/>
+              <path class="rimline" d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1"/>
+              <path class="sunray" d="M31 40l22 47m5 -6 -5 6 -7 -3m18 -44 22 47m40 -47 22 47"/>
+              <text x="243" y="74" text-anchor="start" class="sunlit">Direct sunlight</text>
+              <path class="guide" d="M218 86h18"/>
+              <text x="243" y="121" text-anchor="start">Warm ground</text>
+            </g>
+            <g data-lab-frame hidden data-reading="In the coldest permanently shadowed terrain, thermal models allow water ice to persist at the surface. Bright deposits seen by MESSENGER fit this prediction.">
+              <path d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1v65H27Z" fill="url(#m8-rock)"/>
+              <path d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1v65H27Z" fill="url(#m8-rock-dust)"/>
+              <path class="rimline" d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1"/>
+              <path d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1v19l-21 -3 -24 2 -25 -2 -22 3 -27 -3 -19 2 -28 -3 -29 3Z" fill="url(#m8-ice)"/>
+              <path class="echo" d="M208 114l23 -28h8"/>
+              <text x="244" y="90" text-anchor="start" class="sensor">Exposed ice</text>
+              <path class="guide" d="M39 45h28m12 0h25m12 0h21"/>
+              <text x="28" y="73" text-anchor="start">Permanent shadow</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Where the surface is too warm for exposed ice, a shallow insulating cover can protect ice below. This helps explain dark material above some radar-bright deposits.">
+              <path d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1v65H27Z" fill="url(#m8-rock)"/>
+              <path d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1v65H27Z" fill="url(#m8-rock-dust)"/>
+              <path class="rimline" d="M27 106l23 -1 15 -4 19 5 32 -2 19 3 18 -2 20 3 32 -3 17 1"/>
+              <path d="M27 129q38 -3 72 0t63 0 60 -1v36H27Z" fill="url(#m8-ice)"/>
+              <path class="echo" d="M216 143h22"/>
+              <text x="245" y="149" text-anchor="start" class="sensor">Buried ice</text>
+              <path class="leader" d="M217 118l14 -17h7"/>
+              <text x="245" y="102" text-anchor="start">Dry cover</text>
+              <text x="28" y="73" text-anchor="start">Permanent shadow</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Inspect a surface</legend>
+              <button type="button" data-lab-choice>Warm ground</button>
+              <button type="button" data-lab-choice>Coldest floor</button>
+              <button type="button" data-lab-choice>Covered deposit</button>
+          </fieldset>
+          <p data-lab-readout>On hot, exposed terrain, surface water ice would turn to vapor. Strong sunlight rules out a long-lived surface deposit here.</p>
+          <p class="lab-model">These sections illustrate thermal environments. Radar, neutron and reflectance measurements constrain the deposits, while their individual ages and sources remain open. <a href="https://www.jhuapl.edu/news/news-releases/121129-messenger-finds-new-evidence-water-ice-mercurys-poles">MESSENGER polar evidence</a>.</p>
+        </div>
       </figure>
     </section>
     <nav class="chapter-nav" aria-label="Chapter navigation" hidden>

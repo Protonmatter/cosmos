@@ -1,0 +1,49 @@
+/* Geologic sections, signal traces, and survey overlays in the Venus plates. */
+.venus-plate {
+  --terrain: #392b20;
+  --ridges: #b18c63;
+  --strata: #826847;
+  --atmosphere: #241f1b;
+  --cloud: #756957;
+  --haze: #a59883;
+  --cool: #8dc9cc;
+  --water: #16353b;
+  --thermal: #ed9474;
+  --map: #191816;
+}
+.venus-plate :is(.v-grid,.v-strata,.v-haze,.v-callout,.v-thin-gold,.v-gold-line,.v-cool-line,
+  .v-cool-dash,.v-heat-line,.v-height-bracket,.v-wave,.v-map-key-first,.v-map-key-repeat) {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.venus-plate .v-air { fill: var(--atmosphere); }
+.venus-plate .v-cloud { fill: var(--cloud); stroke: var(--haze); }
+.venus-plate .v-haze { stroke: var(--haze); stroke-opacity: .68; }
+.venus-plate :is(.v-land,.v-vent) { fill: var(--terrain); stroke: var(--ridges); stroke-width: 1.5; }
+.venus-plate .v-strata { stroke: var(--strata); stroke-width: 1.2; }
+.venus-plate .v-grid { stroke: var(--ink-3); stroke-opacity: .5; }
+.venus-plate .v-callout { stroke: var(--ink-2); stroke-width: 1.2; }
+.venus-plate .v-unit { fill: var(--bg); stroke: var(--ink); stroke-width: 1.8; }
+.venus-plate :is(.v-sun,.v-shell,.v-light) { fill: var(--gold); }
+.venus-plate :is(.v-thin-gold,.v-gold-line) { stroke: var(--gold); }
+.venus-plate .v-thin-gold { stroke-width: 1.6; }
+.venus-plate :is(.v-gold-line,.v-cool-line,.v-heat-line) { stroke-width: 2.5; }
+.venus-plate :is(.v-cool-line,.v-cool-dash,.v-wave,.v-map-key-repeat) { stroke: var(--cool); }
+.venus-plate .v-cool-dash { stroke-width: 2; stroke-dasharray: 4 4; }
+.venus-plate .v-heat-line { stroke: var(--thermal); }
+.venus-plate .v-hot { fill: var(--thermal); }
+.venus-plate .v-height-bracket { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 2 2; }
+.venus-plate .v-water { fill: var(--water); }
+.venus-plate .v-wave { stroke-opacity: .7; }
+.venus-plate .v-heavy { fill: var(--cool); }
+.venus-plate .v-mapbg { fill: var(--map); stroke: var(--strata); }
+.venus-plate .v-map-first { color: var(--gold); }
+.venus-plate .v-map-repeat { color: var(--cool); stroke-dasharray: 3 3; }
+.venus-plate .v-map-key-first { stroke: var(--gold); stroke-width: 2; }
+.venus-plate .v-map-key-repeat { stroke-width: 2; stroke-dasharray: 3 3; }
+.venus-plate .v-map-patch { fill: var(--cool); fill-opacity: .26; stroke: var(--cool); }
+.chapter-lab .venus-plate text { font-size: 14.5px; }
+.chapter-lab .venus-plate text.v-stat { font-size: 22px; fill: var(--gold); }
+.venus-range label { display: block; font-size: .9rem; }
+.venus-range input { width: min(100%, 24rem); min-height: 44px; accent-color: var(--gold); }
