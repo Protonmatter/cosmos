@@ -20,13 +20,13 @@ From the home page, click an off-centre portrait. It should open that world's ow
 
 Each story links one low-priority, print-only stylesheet containing compact copies of its own photographs. Stylesheet sizes range from about 14 to 46 KiB before HTTP compression. This is an additional stylesheet transfer on browsers that fetch print styles during screen reading. The full plates retain their normal lazy loading. “Print story” waits for their decoding. A native print dialog can take its snapshot immediately and uses the compact photograph wherever a plate is still loading. Regenerate these styles with `python tools/story-print-previews.py` after updating a story's photographs.
 
-Each measurement used a fresh Chromium 151 context with a cold cache. The local file-backed HTTP response handler introduced no network throttling and blocked external fonts. Only the active chapter requested a raster in each case. The estimated decoded footprint is width × height × four bytes and excludes browser overhead. The regression suite repeats these entries against the repository HTTP server.
+Each measurement used a fresh Chromium 151 context with a cold cache. The local file-backed HTTP response handler introduced no network throttling and blocked external fonts. Only the active chapter requested a raster in each case. The estimated decoded footprint is width × height × four bytes and excludes browser overhead. The regression suite repeats these entries against the repository HTTP server, with a budget of about 135% of each measured size. The Sun entry was re-measured when its chapters received their own photographs: more bytes than the 1425-pixel image it replaced, and a smaller decoded footprint.
 
 | Entry | CSS viewport and pixel ratio | Selected image | Raster bytes | Estimated decoded size |
 | --- | --- | --- | ---: | ---: |
 | Mars opening | 1440 × 900, DPR 1 | Kodiak, 720 × 960 | 105,640 | 2.64 MiB |
 | Uranus opening | 390 × 844, DPR 2 | Voyager portrait, 960 × 540 | 7,510 | 1.98 MiB |
-| Sun, “The loops at the limb” | 390 × 844, DPR 3 | AIA loops, 1425 × 1425 | 95,022 | 7.75 MiB |
+| Sun, “The loops at the limb” | 390 × 844, DPR 3 | AIA loops at the limb, 10 February 2026, 1440 × 1152 | 145,764 | 6.33 MiB |
 
 The Mars native-pixel inspection can request the 2560 × 3412 derivative, 839,982 bytes on disk and roughly 33.3 MiB decoded. Opening the story at desktop DPR 1 requested only the 720-pixel derivative. Native and enlarged views display the same recorded image detail. Time-to-display and interaction latency will depend on delivery, network and device.
 

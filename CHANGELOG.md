@@ -12,6 +12,7 @@ and image swaps are left to the commit history.
 
 ### Changed
 
+- Every chapter of the Sun story has its own photograph, at least 2,000 pixels on its long side: SDO's views of the February 2026 flare region from flare to limb, a Dopplergram, the 2012 filament eruption, Parker Solar Probe before launch and an ISS sunset. Diagram chapters keep their diagrams beneath the photograph ([RFC 0010](docs/rfcs/0010-world-stories.md#a-photograph-for-every-chapter)). `tools/image-variants.py` converts embedded colour profiles to sRGB.
 - The world stories are drawn in the landing page's design: true black, its gold and type, the world's own portrait at the opening, photographs that fade to black instead of sitting in a frame, and the landing's hairline chapter rail ([RFC 0010](docs/rfcs/0010-world-stories.md#in-the-landing-pages-design)). On phones the landing page's world index is ten segments again.
 - The world rail and named index open stories directly. The Solar System Atlas links back to each narrative. Revised physical parameters, JunoCam processing descriptions and image credits across the collection.
 

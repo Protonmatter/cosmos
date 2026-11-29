@@ -24,13 +24,20 @@ Options:
                      background that is not black: mask everything outside the
                      disc to black, with a soft two-pixel edge
 
+A source with an embedded colour profile other than sRGB (Adobe RGB is common
+in camera files) is converted to sRGB first, since the WebP files carry no
+profile and browsers read them as sRGB. Without this, an Adobe RGB photograph
+looks duller on the site than it was published.
+
 Requires Python 3 and Pillow (`pip install pillow`).
 """
 import argparse
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+import io
+
+from PIL import Image, ImageCms, ImageDraw, ImageFilter
 
 Image.MAX_IMAGE_PIXELS = None  # spacecraft mosaics are legitimately enormous
 
@@ -50,6 +57,28 @@ def mask_disc(image):
     return Image.composite(image, black, mask)
 
 
+def to_srgb(image):
+    """Convert an image with an embedded non-sRGB profile to sRGB; return (image, note)."""
+    icc = image.info.get('icc_profile')
+    if not icc:
+        return image, 'no embedded profile (read as sRGB)'
+    source = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+    name = ImageCms.getProfileDescription(source).strip()
+    if 'srgb' in name.lower():
+        return image, f'profile {name}'
+    # The profile describes the pixels as stored (greyscale, RGB or CMYK), so transform from that mode
+    # and ask only for RGB out; converting to RGB first would no longer match the profile.
+    if image.mode == 'P':
+        image = image.convert('RGB')
+    elif image.mode in ('LA', 'I;16', 'I'):
+        image = image.convert('L')
+    elif image.mode == 'RGBA':
+        image = image.convert('RGB')
+    converted = ImageCms.profileToProfile(image, source, ImageCms.createProfile('sRGB'),
+                                          renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC, outputMode='RGB')
+    return converted, f'profile {name} converted to sRGB'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('source')
@@ -62,8 +91,9 @@ def main():
     args = parser.parse_args()
 
     image = Image.open(args.source)
+    image, colour = to_srgb(image)
     image = image.convert('RGB') if image.mode not in ('RGB', 'L') else image
-    print(f'source  {image.width} x {image.height}  {os.path.getsize(args.source) / 1e6:.2f} MB')
+    print(f'source  {image.width} x {image.height}  {os.path.getsize(args.source) / 1e6:.2f} MB  {colour}')
 
     top = min(image.width, args.max) if args.max else image.width
     if top < image.width:
