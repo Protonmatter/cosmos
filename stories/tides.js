@@ -46,7 +46,7 @@ const n = (v) => Math.round(v * 10) / 10;
 /** SVG geometry for a number of days after new Moon. */
 export function tidesShapes(days) {
   const theta = moonAngle(days) * RAD;
-  const moonDir = Math.PI - theta; // new Moon sits toward the Sun, on the left
+  const moonDir = Math.PI + theta; // new Moon sits toward the Sun, on the left; counterclockwise seen from above the North Pole
   const points = [];
   for (let i = 0; i < 72; i++) {
     const phi = i * 5 * RAD;

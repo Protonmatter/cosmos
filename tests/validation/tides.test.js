@@ -41,3 +41,12 @@ test('the readout reads from the day after new Moon @REQ STORY-011', () => {
   assert.match(tidesSentence(7), /^Day 7 after new Moon \(first quarter\): the tidal range is 0\.5\d times the Moon’s tide alone, a neap tide\.$/);
   assert.match(tidesSentence(15), /full Moon.*a spring tide/);
 });
+
+test('seen from above the North Pole the Moon goes counterclockwise: first quarter below Earth @REQ STORY-011', async () => {
+  const { tidesShapes } = await import('../../stories/tides.js');
+  const at = d => tidesShapes(d).moon;
+  assert.ok(at(0).x < 150, 'new Moon sits toward the Sun, on the left');
+  assert.ok(at(SYNODIC / 4).y > 86, 'first quarter is below Earth on screen');
+  assert.ok(at(SYNODIC / 2).x > 150, 'full Moon is opposite the Sun');
+  assert.ok(at(3 * SYNODIC / 4).y < 86, 'last quarter is above Earth on screen');
+});
