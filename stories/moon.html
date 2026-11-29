@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:wght@400;600&display=swap">
   <link rel="stylesheet" href="reader.css">
   <link rel="stylesheet" href="print/moon.css" media="print">
+  <link rel="stylesheet" href="moon-rims.css">
   <script defer src="reader.js"></script>
+  <script defer src="moon-rims.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-dark-patches-have-a-history">Skip to the story</a>
@@ -23,7 +25,7 @@
     <nav class="outline" aria-label="Chapters of The Moon">
       <ol><li><a href="#the-dark-patches-have-a-history"><span>The dark patches have a history</span></a></li>
         <li><a href="#a-basin-before-a-plain"><span>A basin before a plain</span></a></li>
-        <li><a href="#counting-scars"><span>Counting scars</span></a></li>
+        <li><a href="#counting-scars"><span>Which rim came first?</span></a></li>
         <li><a href="#a-rock-can-travel-backwards-in-time"><span>A rock can travel backwards in time</span></a></li>
         <li><a href="#why-the-same-face-returns"><span>Why the same face returns</span></a></li>
         <li><a href="#a-crater-that-keeps-its-night"><span>A crater that keeps its night</span></a></li>
@@ -73,19 +75,35 @@
           <div><dt>Later impacts</dt><dd>New craters cut into the cooled plain.</dd></div></dl>
       </figure>
     </section>
-    <section class="scene" id="counting-scars" data-chapter="Counting scars" aria-labelledby="title-counting-scars">
+    <section class="scene" id="counting-scars" data-chapter="Which rim came first?" aria-labelledby="title-counting-scars">
       <div class="copy">
         <p class="eyebrow">The Moon · Chapter 3 of 8</p>
-        <h2 tabindex="-1" id="title-counting-scars">Counting scars</h2>
-        <p class="prose">A crater that cuts across another feature is younger than that feature. A surface with many craters usually has a longer exposure history than a nearby smooth plain. Absolute ages require additional information. Rocks of known origin brought back to the laboratory help connect a relative sequence to a clock.</p>
-        <p class="source"><a href="https://science.nasa.gov/moon/facts/">NASA · Moon</a> · <a href="https://science.nasa.gov/moon/formation/">Lunar formation evidence</a></p>
+        <h2 tabindex="-1" id="title-counting-scars">Which rim came first?</h2>
+        <p class="prose">Start at the sunlit wall of Vavilov, just left of centre, and follow it around the shadowed floor. Then look above and below the crater for the rough ground of a much larger rim. Where the two meet, which rim is interrupted?</p>
+        <p class="source"><a href="https://www.nasa.gov/news-release/nasas-artemis-ii-crew-beams-official-moon-flyby-photos-to-earth/">NASA · Shadows Across Vavilov Crater</a></p>
       </div>
-      <figure>
-        <a class="plate" aria-label="Inspect full image: A sharp-rimmed crater with long shadows, sitting on the low, worn rim of a much larger basin covered in smaller craters." href="../stories/observations/vavilov-hertzsprung-2560.webp" data-width="2560">
-          <img loading="lazy" decoding="async" src="../stories/observations/vavilov-hertzsprung-720.webp" srcset="../stories/observations/vavilov-hertzsprung-720.webp 720w, ../stories/observations/vavilov-hertzsprung-1440.webp 1440w, ../stories/observations/vavilov-hertzsprung-2560.webp 2560w" sizes="(max-width: 760px) 94vw, (orientation: portrait) and (max-width: 1100px) 90vw, (min-width: 1440px) 680px, 49vw" width="2560" height="1707" alt="A sharp-rimmed crater with long shadows, sitting on the low, worn rim of a much larger basin covered in smaller craters.">
+      <figure data-rim-photo>
+        <a class="plate" aria-label="Inspect full image of Vavilov crater and Hertzsprung basin" href="../stories/observations/vavilov-hertzsprung-2560.webp" data-width="2560">
+          <span class="rim-frame">
+            <img loading="lazy" decoding="async" src="../stories/observations/vavilov-hertzsprung-720.webp" srcset="../stories/observations/vavilov-hertzsprung-720.webp 720w, ../stories/observations/vavilov-hertzsprung-1440.webp 1440w, ../stories/observations/vavilov-hertzsprung-2560.webp 2560w" sizes="(max-width: 760px) 94vw, (orientation: portrait) and (max-width: 1100px) 90vw, (min-width: 1440px) 680px, 49vw" width="2560" height="1707" alt="Vavilov’s bright, terraced rim encloses a shadowed floor just left of centre. Broken high ground passes above and below the crater. The smoother floor of Hertzsprung basin lies to the right.">
+            <svg class="rim-traces" id="rim-traces" viewBox="0 0 1080 720" preserveAspectRatio="none" aria-hidden="true" focusable="false" hidden>
+              <path class="rim-vavilov" d="M 508 290 C 517 290 527 298 535 303 Q 554 312 564 332 L 571 349 Q 578 370 573 388 L 568 402 Q 553 414 548 421 L 528 434 L 511 440 Q 498 445 486 437 L 469 430 Q 451 419 443 407 Q 429 386 427 369 L 428 348 Q 431 330 442 315 L 456 302 Q 474 294 484 291 L 497 294 Z"/>
+              <path class="rim-hertzsprung" d="M 530 184 Q 521 200 522 212 Q 521 225 517 236 L 516 251"/>
+              <path class="rim-hertzsprung" d="M 537 456 Q 541 469 548 482 Q 557 495 560 507 L 573 526"/>
+            </svg>
+          </span>
         </a>
-        <figcaption>Vavilov crater sits on the rim of the older and larger Hertzsprung basin on the far side, its shape picked out by the low Sun at the edge of lunar day. A crater that cuts a rim formed after it. The Artemis II crew took this with a handheld camera at 400 mm.</figcaption>
-        <p class="credit">Artemis II crew · 6 April 2026 · art002e009282<br>NASA · <a class="product" href="https://images.nasa.gov/details/art002e009282">Image record</a></p>
+        <div class="rim-controls" hidden>
+          <button type="button" aria-controls="rim-traces" aria-pressed="false">Trace the rims</button>
+          <span class="rim-key"><i class="rim-vavilov" aria-hidden="true"></i>Vavilov</span>
+          <span class="rim-key"><i class="rim-hertzsprung" aria-hidden="true"></i>Hertzsprung (estimated)</span>
+        </div>
+        <figcaption>Low sunlight picks out Vavilov’s terraced wall. Farther right, beyond the rough ground of the basin rim, lies the smoother interior of Hertzsprung.</figcaption>
+        <details class="rim-reading">
+          <summary>Read the rim evidence</summary>
+          <p>Vavilov’s rim forms a loop. Hertzsprung’s western outer ring is harder to follow. Its estimated course passes through rough ground above and below Vavilov, then breaks off at the crater. Vavilov cut into an existing rim, so Hertzsprung formed first. The dashed guide stops on either side of the overlap.</p>
+        </details>
+        <p class="credit">Artemis II crew · 6 April 2026 · handheld, 400 mm · art002e009282<br>NASA · <a class="product" href="https://images.nasa.gov/details/art002e009282">Image record</a><br>Rim guides by Cosmos · <a href="https://science.nasa.gov/feature/artemis-ii-preliminary-lunar-science-report/">Basin context in another exposure (Fig. 5.13)</a></p>
       </figure>
       <figure class="evidence">
         <figcaption>Three kinds of time evidence</figcaption>

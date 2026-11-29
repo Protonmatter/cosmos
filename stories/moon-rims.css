@@ -1,0 +1,65 @@
+.rim-frame {
+  display: block;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.rim-traces { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rim-traces path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px #17140f);
+}
+.rim-vavilov { color: #f2b75d; }
+.rim-hertzsprung { color: #9ce2ed; stroke-dasharray: 5 5; }
+.viewport .rim-frame:has(img.native) { max-width: none; }
+.rim-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 8px var(--pad) 4px;
+}
+.rim-controls button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 14px var(--body);
+  cursor: pointer;
+}
+.rim-controls button:hover, .rim-controls button[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+.rim-key { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 13px; }
+.rim-key i { width: 18px; border-top: 2.5px solid; }
+.rim-key .rim-hertzsprung { border-top-style: dashed; }
+.rim-reading {
+  width: min(calc(100% - var(--pad)), 34rem);
+  margin: 6px var(--pad) 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rim-reading summary { width: fit-content; margin-left: auto; padding-block: 8px; cursor: pointer; color: var(--ink); }
+dialog .rim-reading { width: auto; margin-right: 0; }
+dialog .rim-reading summary { margin-left: 0; }
+dialog .rim-controls { justify-content: flex-start; padding-inline: 0; }
+@media (max-width: 820px), (orientation: portrait) and (max-width: 1100px) {
+  [data-rim-photo] .rim-controls { justify-content: flex-start; padding-bottom: 8px; }
+  [data-rim-photo] .rim-reading { width: auto; margin-inline: var(--pad); }
+  [data-rim-photo] .rim-reading summary { margin-left: 0; }
+}
+@media (max-width: 36em) {
+  .rim-controls { display: grid; grid-template-columns: auto 1fr; }
+  .rim-controls button { grid-column: 1 / -1; justify-self: start; }
+}
+@media print {
+  .rim-controls, .rim-traces { display: none !important; }
+}
