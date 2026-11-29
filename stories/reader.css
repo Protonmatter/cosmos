@@ -165,7 +165,8 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--i
 .iron-seam { fill: none; stroke: #f2b68d; stroke-width: 1.5; }
 .oxygen-guide { stroke: var(--ink); stroke-dasharray: 2 3; }
 .oxygen-pointer { fill: var(--ink); }
-.oxygen-plot .trap-control { display: grid; grid-template-columns: 1fr auto; gap: 0; margin: 12px 5% 0 14%; }
+/* Plot endpoints x=56 and x=380 sit 70 and 394 units into the 400-unit viewBox. */
+.oxygen-plot .trap-control { display: grid; grid-template-columns: 1fr auto; gap: 0; margin: 12px 1.5% 0 17.5%; }
 .oxygen-plot .trap-value { font-size: 14px; }
 /* The thumb centre follows the same 56–380 extent as the SVG, including at either stop. */
 .oxygen-plot input { grid-column: 1 / -1; appearance: none; width: calc(100% + 16px); margin: 0 -8px; height: 44px; background: transparent; cursor: pointer; }

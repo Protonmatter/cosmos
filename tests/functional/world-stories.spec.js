@@ -629,6 +629,23 @@ test('the oxygen cursor meets the drawn iron-window edges on a phone @REQ STORY-
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
+test('the oxygen chart keeps its labels inside the SVG on phones @REQ STORY-011', async ({ page }) => {
+  await page.goto('/stories/earth.html#the-air-fills-with-oxygen');
+  const chart = page.getByRole('img', { name: 'Atmospheric oxygen and banded iron through time' });
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const labelsAtEdge = await chart.evaluate(svg => {
+      const bounds = svg.getBoundingClientRect();
+      return [...svg.querySelectorAll('text')].filter(label => {
+        const rect = label.getBoundingClientRect();
+        return rect.left < bounds.left + 2 || rect.right > bounds.right - 2;
+      }).map(label => label.textContent);
+    });
+    expect(labelsAtEdge, `SVG labels need at least 2 px of clearance at ${width} px`).toEqual([]);
+  }
+});
+
 test('without its script the oxygen figure shows the same two-billion-year selection @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
   await page.route('**/stories/oxygen.js', route => route.abort());
   await page.goto('/stories/earth.html#the-air-fills-with-oxygen');
