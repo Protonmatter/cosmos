@@ -10,8 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:wght@400;600&display=swap">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="chapter-lab.css">
+  <link rel="stylesheet" href="venus-labs.css">
   <link rel="stylesheet" href="print/venus.css" media="print">
   <script defer src="reader.js"></script>
+  <script defer src="chapter-lab.js"></script>
+  <script defer src="venus-relief.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-visible-barrier">Skip to the story</a>
@@ -51,6 +55,51 @@
         <figcaption>These Mariner 10 treatments emphasize the cloud cover differently. Neither shows the solid ground below.</figcaption>
         <p class="credit">Mariner 10 · February 1974 · reprocessed views<br>NASA/JPL-Caltech · <a class="product" href="https://science.nasa.gov/photojournal/venus-from-mariner-10/">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Which layer answers the instrument?</figcaption>
+        <div class="lab-plate">
+          <svg class="venus-plate" viewBox="0 0 400 200" role="img" aria-label="Cross-section of the clouds, lower atmosphere and rocky surface, with an instrument path highlighted." aria-describedby="venus-reading-1">
+            <path class="v-air" d="M12 92Q184 42 388 91V184H12Z"/>
+            <path class="v-cloud" d="M12 87Q181 36 388 87V100Q190 52 12 102Z"/>
+            <path class="v-haze" d="M12 95Q187 45 388 95M12 106Q193 56 388 105"/>
+            <path class="v-land" d="M12 160Q64 152 100 153L132 145 157 147 186 137 204 130 222 136 250 142 275 142 306 151 341 151 388 160V184H12Z"/>
+            <path class="v-strata" d="M12 170Q83 157 135 161T237 154T388 168M12 176Q78 174 139 166T255 161T388 177"/>
+            <text x="16" y="42">Space</text><text x="377" y="136" text-anchor="end">Lower air</text>
+            <g data-lab-frame data-reading="Mariner 10 recorded sunlight scattered back by clouds about 60 km above the ground. Its ultraviolet filter revealed streaks that look faint in visible light.">
+              <circle cx="83" cy="23" r="9" class="v-sun"/>
+              <path d="M83 8V4m0 38v-4m-15-15h-5m40 0h-5m-26-11-4-4m26 26 4 4" class="v-thin-gold"/>
+              <path d="M95 28L160 65 228 27m-9 0 9 0-4 8" class="v-gold-line"/>
+              <circle cx="160" cy="65" r="5" class="v-sun"/>
+              <path d="M167 66L213 86h46" class="v-callout"/><text x="213" y="104">Cloud tops</text>
+              <path d="M235 16h18v12h-18zM234 19l-7-3v12l7-3" class="v-unit"/>
+            </g>
+            <g data-lab-frame hidden data-reading="Magellan sent microwaves through the cloud deck. The rock surface scattered part of the signal back to the spacecraft, revealing patterns in the terrain.">
+              <path d="M90 19l17 8-8 5-11-6zM94 27l-7 11m-3-7 10 6M76 14l12 5m21 11 11 5" class="v-unit"/>
+              <path d="M100 32L195 135m-2-10 2 10-10-3" class="v-gold-line"/>
+              <path d="M201 130L110 31m9 3-9-3 2 10" class="v-cool-dash"/>
+              <circle cx="198" cy="133" r="5" class="v-sun"/>
+              <path d="M208 133l29-18h24" class="v-callout"/><text x="213" y="104">Surface echo</text>
+            </g>
+            <g data-lab-frame hidden data-reading="A descending probe samples the air along one path. At touchdown a lander can measure the local temperature and pressure directly.">
+              <path d="M174 20Q207 0 234 21Q202 15 174 20ZM175 20l27 24 31-23m-29-4-2 27" class="v-unit"/>
+              <circle cx="202" cy="48" r="5" class="v-sun"/>
+              <path d="M202 56v66m-4-8 4 8 4-8" class="v-cool-dash"/>
+              <path d="M193 124q9-14 18 0l4 5h-26zm2 5-5 6m19-6 5 5" class="v-unit"/>
+              <path d="M218 126l19-17h24" class="v-callout"/><text x="224" y="98">Touchdown</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Choose an instrument</legend>
+            <button type="button" data-lab-choice>Camera</button>
+            <button type="button" data-lab-choice>Radar</button>
+            <button type="button" data-lab-choice>Lander</button>
+          </fieldset>
+          <p id="venus-reading-1" data-lab-readout>Mariner 10 recorded sunlight scattered back by clouds about 60 km above the ground. Its ultraviolet filter revealed streaks that look faint in visible light.</p>
+          <p class="lab-model">Layer thickness and instrument paths are schematic. <a href="https://science.nasa.gov/photojournal/venus-from-mariner-10/">Mariner 10 cloud images</a> · <a href="https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Anasa%3Apds%3Acontext%3Ainstrument%3Amgn.rdrs">Magellan radar</a> · <a href="https://science.nasa.gov/venus/venus-facts/">NASA’s Venus facts</a>.</p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="a-globe-built-from-echoes" data-chapter="A globe built from echoes" aria-labelledby="title-a-globe-built-from-echoes">
       <div class="copy">
@@ -65,6 +114,42 @@
         </a>
         <figcaption>Venus’s northern hemisphere assembled from Magellan radar mosaics mapped onto a globe. Bright and dark areas record how strongly the ground scattered the radar back; the gold is the rendering’s colour, not the rock’s.</figcaption>
         <p class="credit">Magellan · radar mosaics on a computer-simulated globe, northern hemisphere · PIA00271<br>NASA/JPL · <a class="product" href="https://images.nasa.gov/details/PIA00271">Image record</a></p>
+      </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Read a side-looking radar echo</figcaption>
+        <div class="lab-plate">
+          <svg class="venus-plate" viewBox="0 0 400 200" role="img" aria-label="Oblique radar rays meet a model of the ground. A trace underneath shows the relative echo strength." aria-describedby="venus-reading-2">
+            <path d="M40 19l20 8-6 9-20-8ZM39 30l-7 9m-7-2 14 5M19 18l15 5m28 10 12 4" class="v-unit"/>
+            <path d="M58 39L159 106m-4-11 4 11-11-2" class="v-gold-line"/>
+            <text x="108" y="36">Transmitted pulse</text>
+            <path d="M18 139h364" class="v-grid"/>
+            <text x="19" y="172">Received echo</text>
+            <path d="M157 180h213m-204-25v27" class="v-callout"/>
+            <g data-lab-frame data-reading="At this oblique angle a smooth plain reflects most energy away from the antenna. The weak return makes the patch look dark in a radar image.">
+              <path d="M16 110L64 109 132 110 206 111 273 110 382 111V128H16Z" class="v-land"/>
+              <path d="M16 118q61-2 124 0t135 1t107 0" class="v-strata"/>
+              <path d="M160 108L268 40m-10 1 10-1-4 10" class="v-cool-line"/>
+              <path d="M156 109L76 55" class="v-cool-dash" opacity=".45"/>
+              <path d="M167 176h77l5-5 4 5h113" class="v-cool-line"/>
+              <text x="244" y="86">Mirror-like reflection</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Facets comparable in size to the radar wavelength scatter energy in several directions. Some heads back to the antenna, giving a stronger echo in this example.">
+              <path d="M16 110l11 3 8-9 12 7 10-6 14 11 16-13 12 9 9-4 11 4 11-10 12 6 9-5 9 8 12-10 12 7 8-3 14 9 11-12 16 7 12-4 14 9 18-12 10 8 8-4 13 5 16-11 15 10 10-6 14 7 11-6 13 6V128H16Z" class="v-land"/>
+              <path d="M162 108L68 42m5 9-5-9 10 1M164 106l22-49m-8 7 8-7 1 10m-18 39 85-34m-11-1 11 1-5 8" class="v-cool-line"/>
+              <path d="M167 176h70l4-4 3 4 6-25 5 25 3-5 4 5h104" class="v-cool-line"/>
+              <text x="237" y="59">Scattered rays</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Choose a surface texture</legend>
+            <button type="button" data-lab-choice>Smooth plain</button>
+            <button type="button" data-lab-choice>Rough plain</button>
+          </fieldset>
+          <p id="venus-reading-2" data-lab-readout>At this oblique angle a smooth plain reflects most energy away from the antenna. The weak return makes the patch look dark in a radar image.</p>
+          <p class="lab-model">Angle and material are held fixed. The traces illustrate relative strength. <a href="https://www.jpl.nasa.gov/images/pia00220-venus-comparison-of-initial-magellan-radar-test-and-data-acquired-in-491/">NASA/JPL radar interpretation</a>.</p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="standing-above-maat-mons" data-chapter="Standing above Maat Mons" aria-labelledby="title-standing-above-maat-mons">
@@ -81,6 +166,33 @@
         <figcaption>Read from the fractured foreground to the summit. The perspective, colour and vertical exaggeration are reconstruction choices.</figcaption>
         <p class="credit">Magellan · PIA00106 · radar and altimetry, simulated perspective<br>NASA/JPL · <a class="product" href="https://science.nasa.gov/resource/venus-3d-perspective-view-of-maat-mons/">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-venus-relief>
+        <figcaption>How steep is the mountain in the picture?</figcaption>
+        <div class="lab-plate">
+          <svg class="venus-plate" viewBox="0 0 400 200" role="img" aria-label="A schematic volcanic cross-section with adjustable vertical exaggeration." aria-describedby="venus-relief-reading">
+            <path d="M30 150H376M30 178H370M30 174v8m85-8v8m85-8v8m85-8v8m85-8v8" class="v-grid"/>
+            <text x="30" y="194" text-anchor="middle">0</text>
+            <text x="200" y="194" text-anchor="middle">100 km</text>
+            <text x="370" y="194" text-anchor="middle">200</text>
+            <g transform="translate(30 150) scale(1.7 -17)" data-relief-profile>
+              <path d="M0 0L8 .08 14 .03 23 .12 31 .2 44 .34 56 .62 69 1 77 1.43 85 2.03 92 2.39 99 2.85 105 3.43 111 3.73 117 4.55 122 4.93 125 4.75 129 5 135 4.27 141 4.02 146 3.44 156 2.65 167 1.58 179 .89 186 .65 195 .34 200 .3V0Z" class="v-land" vector-effect="non-scaling-stroke"/>
+              <path d="M19 0q52 .2 78 1.9t33 1.7q16-1.1 26-1.6t36-1.9" class="v-strata" vector-effect="non-scaling-stroke"/>
+            </g>
+            <path d="M249.3 65V150m-5 0h10m-10-85h10" class="v-height-bracket" data-relief-bracket/>
+            <text x="22" y="30">Relief above the plain</text>
+            <text x="376" y="30" text-anchor="end" data-relief-factor>10× vertical</text>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls venus-range" hidden>
+            <legend>Change the vertical scale</legend>
+            <label for="venus-height">Vertical exaggeration</label>
+            <input id="venus-height" type="range" min="1" max="10" step="0.5" value="10" aria-valuetext="10 times" aria-describedby="venus-relief-reading">
+          </fieldset>
+          <p id="venus-relief-reading" data-lab-readout aria-live="polite" aria-atomic="true">At 10× vertical scale, 5 km of relief fills the same space on the page as 50 km horizontally. NASA used this exaggeration for the perspective above.</p>
+          <p class="lab-model">The example is 200 km across with a 5 km rise. Its shape is schematic. Maat Mons rises almost 5 km above its surroundings. <a href="https://science.nasa.gov/resource/venus-3d-perspective-view-of-maat-mons/">NASA’s Maat Mons reconstruction</a>.</p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="the-ground-beneath-the-air" data-chapter="The ground beneath the air" aria-labelledby="title-the-ground-beneath-the-air">
       <div class="copy">
@@ -96,11 +208,45 @@
         <figcaption>The Navka region in Magellan radar, about 400 km across. The cross and the Cyrillic label mark the approximate landing site of Venera 8, which took measurements at the surface in 1972. The radar shows plains, ridges and flows around it; the heat and pressure the lander measured do not show at all.</figcaption>
         <p class="credit">Magellan · radar mosaic of 24 orbits · PIA00460<br>NASA/JPL · <a class="product" href="https://images.nasa.gov/details/PIA00460">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Energy through the atmosphere · schematic</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Energy through the atmosphere · schematic. A text explanation follows."><path d="M24 137Q185 122 374 137" class="leader"/><path d="M25 78Q145 64 373 78" stroke="#99835d" stroke-width="15" fill="none"/><path d="M70 22l33 47-26-13m26 13L90 42" class="ray"/><path d="M229 126q-20-14 0-23t0-23m0 0-10 8m10-8 5 12" class="ray"/><text x="13" y="161">Surface</text><text x="253" y="53">Cloud deck</text><text x="240" y="113">Infrared</text></svg><dl><div><dt>Incoming sunlight</dt><dd>Some is reflected by clouds.</dd></div>
-          <div><dt>Heated ground</dt><dd>The surface emits infrared radiation.</dd></div>
-          <div><dt>Dense atmosphere</dt><dd>Absorption and emission affect how heat escapes.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Follow energy from sunlight to space</figcaption>
+        <div class="lab-plate">
+          <svg class="venus-plate" viewBox="0 0 400 200" role="img" aria-label="Light and infrared paths through three layers of the Venus atmosphere." aria-describedby="venus-reading-4">
+            <path d="M10 66Q178 48 390 65V176H10Z" class="v-air"/>
+            <path d="M10 65Q199 44 390 65V82Q203 64 10 83Z" class="v-cloud"/>
+            <path d="M10 75Q212 53 390 76M10 88Q196 68 390 87" class="v-haze"/>
+            <path d="M10 162l34-5 31 1 45-9 30 4 36-7 32 6 22-2 28 4 28-3 29 6 30-2 35 6v20H10Z" class="v-land"/>
+            <path d="M10 172q59-12 96-10t81-4t87 3t116 10" class="v-strata"/>
+            <text x="282" y="36">Space</text><text x="281" y="105">Cloud layer</text>
+            <g data-lab-frame data-reading="The bright clouds send much of the incoming sunlight back to space. Some solar energy is absorbed in the atmosphere and some reaches the surface.">
+              <circle cx="53" cy="22" r="10" class="v-sun"/>
+              <path d="M68 27l61 32 78-41m-10 0 10 0-4 9" class="v-gold-line"/>
+              <path d="M128 62L213 145m-2-9 2 9-9-3" class="v-thin-gold" stroke-dasharray="3 4"/>
+              <text x="27" y="126">Transmitted sunlight</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Warm rock emits thermal infrared radiation. Carbon dioxide absorbs it at many wavelengths. The warmed air emits infrared both upward and downward.">
+              <path d="M107 152q-8-6 1-12t1-12t1-12t1-12m-6 4 6-4 2 8" class="v-heat-line"/>
+              <circle cx="111" cy="99" r="5" class="v-hot"/>
+              <path d="M116 95q-2-9 9-12t10-12t9-11m-9 3 9-3-2 9M118 103q0 9 11 12t10 11t10 11m-8-1 8 1-1-8" class="v-heat-line"/>
+              <text x="170" y="135">Air emits infrared</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Higher in the atmosphere there is less absorbing gas overhead. Infrared radiation can escape to space. This is how Venus sheds the solar energy it absorbs.">
+              <path d="M71 77q11-9 0-17t0-17t0-15m-6 6 6-6 4 8M139 65q10-8 1-17t0-16t0-11m-6 5 6-5 3 8M199 77q10-9 0-17t0-17t0-15m-6 5 6-5 4 8" class="v-heat-line"/>
+              <circle cx="71" cy="78" r="4" class="v-hot"/><circle cx="139" cy="66" r="4" class="v-hot"/><circle cx="199" cy="78" r="4" class="v-hot"/>
+              <text x="25" y="122">Outgoing thermal radiation</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Trace an energy path</legend>
+            <button type="button" data-lab-choice>Sunlight</button>
+            <button type="button" data-lab-choice>Surface heat</button>
+            <button type="button" data-lab-choice>Heat to space</button>
+          </fieldset>
+          <p id="venus-reading-4" data-lab-readout>The bright clouds send much of the incoming sunlight back to space. Some solar energy is absorbed in the atmosphere and some reaches the surface.</p>
+          <p class="lab-model">Arrows trace example paths. Their widths do not measure energy flux. <a href="https://science.nasa.gov/venus/venus-facts/">NASA’s Venus facts</a> · <a href="https://web.lmd.jussieu.fr/~sllmd/pub/REF/2016QJRMS.142..703R.pdf">Venus energy budget</a>.</p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="a-volcano-between-passes" data-chapter="A volcano between passes" aria-labelledby="title-a-volcano-between-passes">
@@ -117,11 +263,52 @@
         <figcaption>The same part of the Imdr region seen by Magellan from opposite sides: for its second mapping cycle the spacecraft was turned 180 degrees. Ridges and slopes read differently from each side, which is why a change between passes has to be tested against the change in viewpoint.</figcaption>
         <p class="credit">Magellan · first and second mapping cycles, opposite look directions · PIA00260<br>NASA/JPL · <a class="product" href="https://images.nasa.gov/details/PIA00260">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Magellan’s 1991 repeat observations</figcaption>
-        <dl><div><dt>First pass</dt><dd>A nearly circular vent.</dd></div>
-          <div><dt>Later pass</dt><dd>A larger vent with a different outline.</dd></div>
-          <div><dt>Cross-check</dt><dd>Simulate viewing geometry before attributing change to an eruption.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Eight months at one volcanic vent</figcaption>
+        <div class="lab-plate">
+          <svg class="venus-plate" viewBox="0 0 400 200" role="img" aria-label="Schematic plan views of the vent near Maat Mons and a control example showing how a fixed wall can change brightness." aria-describedby="venus-reading-5">
+            <defs><pattern id="vent-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+              <path d="M0 4V0h4" class="v-grid"/>
+            </pattern></defs>
+            <rect x="13" y="13" width="374" height="174" rx="2" fill="url(#vent-grid)"/>
+            <g data-lab-frame data-reading="In February 1991 the vent had a nearly circular rim enclosing about 2.2 km². This first outline gives the later observation a reference.">
+              <path d="M35 41q65-26 132-18M26 54q53-22 98-20M26 148q34 11 59 29m-41-47 41 17 25 23" class="v-strata"/>
+              <path d="M90 66c21-19 56-11 68 10s9 46-11 59-49 11-62-7-11-46 5-62Z" class="v-vent"/>
+              <path d="M96 74q27-23 52 3m-61 32q4 27 36 27" class="v-strata"/>
+              <path d="M159 80l30-28h24" class="v-callout"/>
+              <text x="221" y="56">Nearly round rim</text>
+              <text x="221" y="103" class="v-stat">2.2 km²</text>
+              <text x="221" y="133">February 1991</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Eight months later the rim had an irregular outline and enclosed roughly twice the area. The dashed line marks the February outline for comparison.">
+              <path d="M35 41q65-26 132-18M26 54q53-22 98-20M26 148q34 11 59 29m-41-47 41 17 25 23" class="v-strata"/>
+              <path d="M84 61c12-14 23-17 39-13 14 3 17-17 38-12 24 5 16 27 20 41 3 13 17 15 14 35-2 18-18 18-27 29-14 16-30 27-48 20-15-6-29-6-39-19-15-19-21-57 3-81Z" class="v-vent"/>
+              <path d="M90 66c21-19 56-11 68 10s9 46-11 59-49 11-62-7-11-46 5-62Z" class="v-cool-dash"/>
+              <path d="M191 96l21-22h19" class="v-callout"/>
+              <text x="239" y="78">Irregular rim</text>
+              <text x="221" y="123">October 1991</text>
+              <path d="M220 150h23" class="v-cool-dash"/><text x="249" y="155">February rim</text>
+            </g>
+            <g data-lab-frame hidden data-reading="On an unchanged depression, reversing the radar look direction swaps the bright wall. Researchers simulated different viewpoints and vent shapes. An eruption best explained the Magellan images.">
+              <text x="98" y="43" text-anchor="middle">Look from left</text>
+              <text x="299" y="43" text-anchor="middle">Look from right</text>
+              <path d="M49 57l46 25m-10 0h10l-5-9M349 57l-46 25m10 0h-10l5-9" class="v-cool-line"/>
+              <path d="M20 102h43l30 35h26l28-35h34v55H20Z M218 102h43l30 35h26l28-35h36v55H218Z" class="v-land"/>
+              <path d="M119 137l28-35M261 102l30 35" class="v-gold-line" style="stroke-width:5"/>
+              <text x="200" y="182" text-anchor="middle">Same cross-section, opposite bright walls</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Inspect the comparison</legend>
+            <button type="button" data-lab-choice>February</button>
+            <button type="button" data-lab-choice>October</button>
+            <button type="button" data-lab-choice>Test the viewpoint</button>
+          </fieldset>
+          <p id="venus-reading-5" data-lab-readout>In February 1991 the vent had a nearly circular rim enclosing about 2.2 km². This first outline gives the later observation a reference.</p>
+          <p class="lab-model">Outlines illustrate the reported shape change. The control holds the terrain fixed. <a href="https://www.nasa.gov/missions/veritas/nasas-magellan-data-reveals-volcanic-activity-on-venus/">Magellan vent comparison</a>.</p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="a-comparison-with-earth" data-chapter="A comparison with Earth" aria-labelledby="title-a-comparison-with-earth">
@@ -138,6 +325,45 @@
         <figcaption>Earth from Orion on 2 April 2026, lit by moonlight. Ocean and cloud, two of Earth’s water reservoirs, fill the disc. The bright point beyond its lower right edge, at the top of a faint cone of zodiacal light, is Venus.</figcaption>
         <p class="credit">Artemis II crew · 2 April 2026 · art002e000192<br>NASA · <a class="product" href="https://images.nasa.gov/details/art002e000192">Image record</a></p>
       </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Where does Earth keep its carbon?</figcaption>
+        <div class="lab-plate">
+          <svg class="venus-plate" viewBox="0 0 400 200" role="img" aria-label="Coastal cross-section showing pathways connecting rocks, ocean water and the atmosphere." aria-describedby="venus-reading-6">
+            <path d="M14 110l28-12 25-33 21 23 15-12 29 24 20 3 29 16 22 6 17 14 52 13 44 3 70 4v22H14Z" class="v-land"/>
+            <path d="M169 115l14 4 20 6 17 14 52 13 44 3 70 4v-44Z" class="v-water"/>
+            <path d="M174 115h212M223 123q16-2 29 0t33 0t37 0m-48 12q21-3 42 0t30 0" class="v-wave"/>
+            <path d="M14 130q52-31 90-12t85 23t90 23t107 7M14 143q60-26 107-4t91 21t174 17" class="v-strata"/>
+            <path d="M25 63q32-12 56-8m8-4 35 3m105-5q43-5 80 0m-72 13q25-4 48-1" class="v-haze"/>
+            <g data-lab-frame data-reading="At the sea surface, carbon dioxide moves both ways. Gas can dissolve into seawater or pass from the water back into the atmosphere.">
+              <text x="262" y="28">Atmosphere</text>
+              <path d="M286 65v41m-5-8 5 8 5-8M312 106V65m-5 8 5-8 5 8" class="v-cool-line"/>
+              <text x="315" y="143">Ocean</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Carbon dioxide dissolved in rain reacts with silicate rock. Streams carry the dissolved products, including bicarbonate, to the ocean.">
+              <path d="M34 47q-7-9 4-14 4-16 20-8 10-12 21-2 15-2 16 12 13 8 1 13Z" class="v-cloud"/>
+              <path d="M46 52l-5 10m18-12-5 12m18-13-5 10" class="v-cool-line"/>
+              <path d="M72 82l13 15 13-7 29 19 24-1 32 13 21 5m-8-7 8 7-10 3" class="v-cool-line"/>
+              <text x="143" y="44">Rain and river transport</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Dissolved carbon and calcium can become calcium carbonate in shells. As shells and other carbonate sediment accumulate on the seafloor, carbon enters the long-lived rock reservoir.">
+              <path d="M260 128v16m-4-6 4 6 4-6M305 130v19m-4-6 4 6 4-6M341 130v21m-4-6 4 6 4-6" class="v-cool-dash"/>
+              <path d="M240 148q43 12 127 13l-1 5q-73-1-126-13Z" class="v-shell"/>
+              <path d="M357 157l13-17V94h-28" class="v-callout"/>
+              <text x="190" y="86">Seafloor carbonate</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Follow carbon between reservoirs</legend>
+            <button type="button" data-lab-choice>Air and sea</button>
+            <button type="button" data-lab-choice>Rock weathering</button>
+            <button type="button" data-lab-choice>Carbonate burial</button>
+          </fieldset>
+          <p id="venus-reading-6" data-lab-readout>At the sea surface, carbon dioxide moves both ways. Gas can dissolve into seawater or pass from the water back into the atmosphere.</p>
+          <p class="lab-model">This schematic follows selected pathways on Earth. Present-day Venus has a dense CO₂ atmosphere and a dry surface. <a href="https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/">NASA’s carbon cycle</a> · <a href="https://science.nasa.gov/venus/venus-facts/">NASA’s Venus facts</a>.</p>
+        </div>
+      </figure>
     </section>
     <section class="scene" id="what-became-of-the-water" data-chapter="What became of the water?" aria-labelledby="title-what-became-of-the-water">
       <div class="copy">
@@ -153,11 +379,88 @@
         <figcaption>Alpha Regio, a tessera highland, in a Magellan perspective view with exaggerated height. NASA’s DAVINCI probe is to photograph it on the way down, looking for rocks that usually form only in association with water.</figcaption>
         <p class="credit">Magellan · radar and altimetry, simulated perspective · PIA00481<br>NASA/JPL · <a class="product" href="https://images.nasa.gov/details/PIA00481">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Reconstructing an earlier Venus</figcaption>
-        <dl><div><dt>Present measurement</dt><dd>Atmospheric composition and surface conditions.</dd></div>
-          <div><dt>Historical inference</dt><dd>Models of earlier climates and water loss.</dd></div>
-          <div><dt>Discriminating evidence</dt><dd>Measurements that constrain when water was present.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>What can the heavy hydrogen tell us?</figcaption>
+        <div class="lab-plate">
+          <svg class="venus-plate" viewBox="0 0 400 200" role="img" aria-label="Two countable hydrogen inventories show how selective escape changes the deuterium-to-hydrogen ratio." aria-describedby="venus-reading-7">
+            <text x="80" y="36" text-anchor="middle">Starting inventory</text>
+            <text x="305" y="36" text-anchor="middle">After escape</text>
+            <path class="v-grid" d="M19 46h125m99 0h125M19 162h125m99 0h125"/>
+            <path class="v-gold-line" d="M157 93h72m-10-6 10 6-10 6"/>
+            <g data-lab-frame data-reading="Start with 12 light hydrogen atoms (H) and 2 deuterium atoms (D). Losing 6 H leaves 6 H and 2 D. The D/H ratio doubles from 1/6 to 1/3.">
+              <circle cx="38" cy="71" r="3.8" class="v-light"/>
+              <circle cx="54" cy="71" r="3.8" class="v-light"/>
+              <circle cx="70" cy="71" r="3.8" class="v-light"/>
+              <circle cx="86" cy="71" r="3.8" class="v-light"/>
+              <circle cx="102" cy="71" r="3.8" class="v-light"/>
+              <circle cx="118" cy="71" r="3.8" class="v-light"/>
+              <circle cx="38" cy="85" r="3.8" class="v-light"/>
+              <circle cx="54" cy="85" r="3.8" class="v-light"/>
+              <circle cx="70" cy="85" r="3.8" class="v-light"/>
+              <circle cx="86" cy="85" r="3.8" class="v-light"/>
+              <circle cx="102" cy="85" r="3.8" class="v-light"/>
+              <circle cx="118" cy="85" r="3.8" class="v-light"/>
+              <path d="M38 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <path d="M54 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <circle cx="263" cy="71" r="3.8" class="v-light"/>
+              <circle cx="279" cy="71" r="3.8" class="v-light"/>
+              <circle cx="295" cy="71" r="3.8" class="v-light"/>
+              <circle cx="311" cy="71" r="3.8" class="v-light"/>
+              <circle cx="327" cy="71" r="3.8" class="v-light"/>
+              <circle cx="343" cy="71" r="3.8" class="v-light"/>
+              <path d="M263 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <path d="M279 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <text x="79" y="151" text-anchor="middle">12 H · 2 D</text>
+              <text x="304" y="151" text-anchor="middle">6 H · 2 D</text>
+              <text x="79" y="179" text-anchor="middle">D/H = 1/6</text>
+              <text x="304" y="179" text-anchor="middle">D/H = 1/3</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Start with 18 H and 3 D. Losing 12 H and 1 D also leaves 6 H and 2 D. The same final isotope ratio can accompany a different initial inventory and amount of loss.">
+              <circle cx="38" cy="71" r="3.8" class="v-light"/>
+              <circle cx="54" cy="71" r="3.8" class="v-light"/>
+              <circle cx="70" cy="71" r="3.8" class="v-light"/>
+              <circle cx="86" cy="71" r="3.8" class="v-light"/>
+              <circle cx="102" cy="71" r="3.8" class="v-light"/>
+              <circle cx="118" cy="71" r="3.8" class="v-light"/>
+              <circle cx="38" cy="85" r="3.8" class="v-light"/>
+              <circle cx="54" cy="85" r="3.8" class="v-light"/>
+              <circle cx="70" cy="85" r="3.8" class="v-light"/>
+              <circle cx="86" cy="85" r="3.8" class="v-light"/>
+              <circle cx="102" cy="85" r="3.8" class="v-light"/>
+              <circle cx="118" cy="85" r="3.8" class="v-light"/>
+              <circle cx="38" cy="99" r="3.8" class="v-light"/>
+              <circle cx="54" cy="99" r="3.8" class="v-light"/>
+              <circle cx="70" cy="99" r="3.8" class="v-light"/>
+              <circle cx="86" cy="99" r="3.8" class="v-light"/>
+              <circle cx="102" cy="99" r="3.8" class="v-light"/>
+              <circle cx="118" cy="99" r="3.8" class="v-light"/>
+              <path d="M38 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <path d="M54 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <path d="M70 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <circle cx="263" cy="71" r="3.8" class="v-light"/>
+              <circle cx="279" cy="71" r="3.8" class="v-light"/>
+              <circle cx="295" cy="71" r="3.8" class="v-light"/>
+              <circle cx="311" cy="71" r="3.8" class="v-light"/>
+              <circle cx="327" cy="71" r="3.8" class="v-light"/>
+              <circle cx="343" cy="71" r="3.8" class="v-light"/>
+              <path d="M263 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <path d="M279 118l5 5-5 5-5-5Z" class="v-heavy"/>
+              <text x="79" y="151" text-anchor="middle">18 H · 3 D</text>
+              <text x="304" y="151" text-anchor="middle">6 H · 2 D</text>
+              <text x="79" y="179" text-anchor="middle">D/H = 1/6</text>
+              <text x="304" y="179" text-anchor="middle">D/H = 1/3</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Choose a history for the same final ratio</legend>
+            <button type="button" data-lab-choice>Lose 6 H</button>
+            <button type="button" data-lab-choice>Lose 12 H and 1 D</button>
+          </fieldset>
+          <p id="venus-reading-7" data-lab-readout>Start with 12 light hydrogen atoms (H) and 2 deuterium atoms (D). Losing 6 H leaves 6 H and 2 D. The D/H ratio doubles from 1/6 to 1/3.</p>
+          <p class="lab-model">Invented counts illustrate preferential loss of lighter hydrogen. Venus’s measured deuterium enrichment is evidence of past water loss. An ancient ocean’s depth and age require more evidence. <a href="https://pubmed.ncbi.nlm.nih.gov/17783310/">Pioneer Venus isotope measurement</a>.</p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="look-through-the-clouds-again" data-chapter="Look through the clouds again" aria-labelledby="title-look-through-the-clouds-again">
@@ -173,6 +476,50 @@
         </a>
         <figcaption>Venus, the point of light at left, beside a crescent Moon over Washington on 18 May 2026. From Earth, all we see of Venus is the sunlight its clouds reflect.</figcaption>
         <p class="credit">NASA Headquarters, Washington · 18 May 2026 · NHQ202605180001<br>NASA/Bill Ingalls · <a class="product" href="https://images.nasa.gov/details/NHQ202605180001">Image record</a></p>
+      </figure>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Can you line up two radar maps?</figcaption>
+        <div class="lab-plate">
+          <svg class="venus-plate" viewBox="0 0 400 200" role="img" aria-label="Two idealized maps with ridges, two crater rims and a candidate area of change, shown before and after landmark alignment." aria-describedby="venus-reading-8">
+            <defs>
+              <clipPath id="venus-map-crop"><rect x="16" y="17" width="368" height="128"/></clipPath>
+              <g id="venus-basemap" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M-5 100q34-8 64-43t80-43m-128 98q35-10 59-41t80-45m-114 86q43-28 54-50t46-23"/>
+                <path d="M78 157q32-31 66-42 29-11 45-36t43-39m-138 123q26-30 56-37t47-38 43-38"/>
+                <path d="M227 164q38-26 52-53t47-34q31-11 51-42m-146 136q42-22 58-54t41-33 58-46"/>
+                <path d="M110 58c0-10 9-18 21-18 12 0 18 8 18 16-1 9-10 17-22 17s-18-5-17-15Zm5 1q14 17 28-4"/>
+                <path d="M269 55c-5-8-2-16 9-20s22 0 25 8-4 18-16 20-16-1-18-8Zm5-3q8 13 22 0"/>
+              </g>
+              <path id="venus-candidate" d="M204 74q13-2 22 6t23 11q12 5 11 14-8 9-22 4t-18-14q-6-8-16-13-5-4 0-8Z"/>
+            </defs>
+            <rect x="16" y="17" width="368" height="128" class="v-mapbg"/>
+            <g clip-path="url(#venus-map-crop)"><use href="#venus-basemap" class="v-map-first"/></g>
+            <path d="M20 173h20" class="v-map-key-first"/><text x="46" y="178">First map</text>
+            <g data-lab-frame data-reading="The first survey gives the location of two crater rims and several ridges. The rims are landmarks for placing a second survey on the same ground coordinates.">
+              <path d="M107 48v-11h11m22 38h13V64M265 42V31h11m21 35h13V55" class="v-callout"/>
+              <text x="172" y="178">Two reference craters</text>
+            </g>
+            <g data-lab-frame hidden data-reading="The repeat survey is drawn slightly out of place. Nearly every ridge and both crater rims now have a double edge. That widespread pattern points to misalignment.">
+              <g clip-path="url(#venus-map-crop)"><g transform="translate(10 8)"><use href="#venus-basemap" class="v-map-repeat"/><use href="#venus-candidate" class="v-map-patch"/></g></g>
+              <path d="M166 173h20" class="v-map-key-repeat"/><text x="193" y="178">Repeat map, offset</text>
+            </g>
+            <g data-lab-frame hidden data-reading="After aligning the crater rims, the ridge edges coincide, but one patch remains. That patch is worth investigating. A real comparison also tests look angle and radar scattering.">
+              <g clip-path="url(#venus-map-crop)"><use href="#venus-basemap" class="v-map-repeat"/><use href="#venus-candidate" class="v-map-patch"/></g>
+              <path d="M241 102l29 29h31" class="v-callout"/>
+              <path d="M166 173h20" class="v-map-key-repeat"/><text x="193" y="178">Repeat map, aligned</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden>
+            <legend>Compare repeat coverage</legend>
+            <button type="button" data-lab-choice>First map</button>
+            <button type="button" data-lab-choice>Offset overlay</button>
+            <button type="button" data-lab-choice>Align the craters</button>
+          </fieldset>
+          <p id="venus-reading-8" data-lab-readout>The first survey gives the location of two crater rims and several ridges. The rims are landmarks for placing a second survey on the same ground coordinates.</p>
+          <p class="lab-model">These synthetic maps contain one added patch. NASA’s VERITAS mission plans to use repeat radar measurements to search for active deformation. <a href="https://science.nasa.gov/mission/veritas/science/">VERITAS science goals</a> · <a href="https://www.nasa.gov/missions/veritas/nasas-magellan-data-reveals-volcanic-activity-on-venus/">Magellan vent comparison</a>.</p>
+        </div>
       </figure>
     </section>
     <nav class="chapter-nav" aria-label="Chapter navigation" hidden>

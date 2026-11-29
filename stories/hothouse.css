@@ -1,0 +1,27 @@
+.evidence[data-hothouse] svg {
+  aspect-ratio: 400 / 207;
+}
+.evidence[data-hothouse] svg text {
+  font: 16px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.evidence[data-hothouse] .trap-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 .7rem;
+  align-items: baseline;
+}
+.evidence[data-hothouse] .trap-value {
+  grid-column: 2;
+  grid-row: 1;
+}
+.evidence[data-hothouse] input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+@media (max-width: 420px) {
+  .evidence[data-hothouse] svg text { font-size: 17px; }
+}

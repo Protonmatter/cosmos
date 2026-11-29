@@ -17,6 +17,14 @@ test('the marked events read the times in the chapter’s list @REQ STORY-011', 
   assert.deepEqual(EVENTS.map(e => clockLabel(e.age, e.age < 0.001)), ['01:02', '11:28', '20:20', '23:28', '23:59:54']);
 });
 
+test('the final-minute inset resolves our species and the present @REQ STORY-011', () => {
+  assert.equal(deepTimeShapes(0.1).lastMinute, null);
+  assert.ok(deepTimeShapes(0.0003).lastMinute > 316);
+  assert.equal(deepTimeShapes(0).lastMinute, 374);
+  assert.equal(ageLabel(0.0003), '300,000 years ago');
+  assert.equal(deepTimeShapes(0.0003).time, '23:59:54');
+});
+
 test('ages read in billions, millions or today @REQ STORY-011', () => {
   assert.equal(ageLabel(4.4), '4.4 billion years ago');
   assert.equal(ageLabel(1), '1 billion years ago');

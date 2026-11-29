@@ -39,7 +39,7 @@ test('the readout states the cited range and banded iron @REQ STORY-011', () => 
   assert.equal(oxygenSentence(1.2),
     '1.2 billion years ago, oxygen in the air was between about 0.1% and 10% of today’s level. Estimates are still debated. This time falls outside the two marked iron intervals.');
   assert.equal(oxygenSentence(0.3),
-    '300 million years ago, oxygen in the air was near today’s level. This time falls outside the two marked iron intervals.');
+    '300 million years ago, oxygen in the air varied during an interval when it reached modern levels. This time falls outside the two marked iron intervals.');
   assert.equal(oxygenSentence(0), 'Today oxygen makes up 21% of the air. This time falls outside the two marked iron intervals.');
 });
 

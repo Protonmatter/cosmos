@@ -1,0 +1,41 @@
+/* Mercury's diagram keys distinguish sunlight, shadow and measurement paths. */
+.mercury-labs .lab-plate svg {
+  --rock: #57524d;
+  --rim: #a99c87;
+  --light: #f3c277;
+  --ice: #a4d9e7;
+  --guide: #807e77;
+}
+.mercury-labs .lab-plate .guide,
+.mercury-labs .lab-plate .leader,
+.mercury-labs .lab-plate .sunray,
+.mercury-labs .lab-plate .echo,
+.mercury-labs .lab-plate .rimline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mercury-labs .lab-plate .guide { stroke: var(--guide); stroke-dasharray: 2 4; }
+.mercury-labs .lab-plate .leader { stroke: #b9b2a6; }
+.mercury-labs .lab-plate .sunray { stroke: var(--light); stroke-width: 1.7; }
+.mercury-labs .lab-plate .echo { stroke: var(--ice); stroke-width: 2; }
+.mercury-labs .lab-plate .rimline { stroke: var(--rim); stroke-width: 1.5; }
+.mercury-labs .lab-plate svg text {
+  fill: #e8e4dd;
+  font: 13px system-ui, sans-serif;
+}
+.mercury-labs .lab-plate svg text.measure { font-size: 20px; font-weight: 600; fill: var(--light); }
+.mercury-labs .lab-plate svg text.sensor { fill: var(--ice); }
+.mercury-labs .lab-plate svg text.sunlit { fill: var(--light); }
+.mercury-labs .lab-plate .trap-dark { stroke: #8ab7c9; stroke-width: 2.2; }
+.mercury-labs .lab-plate .trap-rays { stroke-width: 1.6; }
+.mercury-labs .lab-plate svg text.trap-label { fill: #d7f1fa; font-size: 13px; }
+.mercury-labs .trap-control { flex-wrap: wrap; }
+.mercury-labs .trap-control label { width: 100%; }
+.mercury-labs .lab-notes .trap-readout { margin-top: .6rem; }
+@media (max-width: 480px) {
+  .mercury-labs .lab-plate svg text { font-size: 16px; }
+}
+@media print {
+  .mercury-labs .lab-plate { print-color-adjust: exact; }
+}

@@ -1,0 +1,73 @@
+/* These plates retain the reader's chapter grid, phone margins and print flow. */
+.earth-plate {
+  --ep-grid: #39434b;
+  --ep-rule: #8e969b;
+  --ep-blue: #93c9e3;
+  --ep-heat: #ef9474;
+}
+.earth-plate > .earth-drawing { aspect-ratio: auto; }
+.earth-plate .earth-drawing text { fill: var(--ink); font: 16px system-ui, sans-serif; }
+.earth-plate .earth-drawing :is(.ep-small, .ep-scale, .ep-small text, .ep-scale text) { font: 14px system-ui, sans-serif; fill: var(--ink-2); }
+.earth-plate .earth-drawing .ep-heading { font: 600 18px var(--heading); }
+.earth-plate .earth-drawing :is(.ep-number, .ep-number text) {
+  fill: var(--gold);
+  font: 600 20px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.earth-plate :is(.ep-axis, .ep-guide, .ep-grid, .ep-curve) { fill: none; }
+.earth-plate .ep-axis { stroke: var(--ep-rule); stroke-width: 1.5; }
+.earth-plate .ep-guide { stroke: var(--ep-rule); stroke-dasharray: 3 4; }
+.earth-plate .ep-grid { stroke: var(--ep-grid); }
+.earth-plate .ep-curve { stroke: var(--gold); stroke-width: 2.5; stroke-linejoin: round; }
+.earth-plate .ep-point { fill: var(--ink); stroke: var(--bg); stroke-width: 1.4; }
+.earth-plate .trap-model a { text-decoration: underline; text-underline-offset: .15em; }
+
+.s-ground { fill: #192629; }
+.s-ray { fill: none; stroke: var(--gold); stroke-width: 2; }
+.s-sun, .s-day, .t-sun { fill: var(--gold); }
+.s-sun[data-below="true"] { fill: var(--bg); stroke: var(--gold); stroke-width: 2; }
+.s-night { fill: #2e3e50; }
+.t-light { fill: none; stroke: var(--gold); }
+.t-ocean { fill: #284f65; stroke: var(--ep-blue); stroke-width: 1.6; }
+.t-axis { fill: none; stroke: var(--ink-2); stroke-dasharray: 2 4; }
+.t-earth { fill: #365b4d; stroke: #a5bca6; }
+.t-latitudes { fill: none; stroke: #91b49a; }
+.t-moon { fill: #ddd6c8; stroke: var(--bg); }
+
+.q-mantle { fill: #273741; stroke: #a9baca; }
+.q-outer { fill: #845332; stroke: #da9f68; }
+.q-inner { fill: #b58552; stroke: #f0c08d; }
+.q-direct, .q-mantle-key { fill: none; stroke: #b8d9b0; stroke-width: 1.6; }
+.q-core, .q-core-key { fill: none; stroke: #f4c383; stroke-width: 1.6; stroke-dasharray: 3 2; }
+.q-pshadow, .q-p-key { fill: none; stroke: #eb8c78; stroke-width: 4; }
+.q-sshadow, .q-s-key { fill: none; stroke: var(--ep-blue); stroke-width: 2; stroke-dasharray: 4 3; }
+.q-quake, .q-quake-key { fill: var(--ink); stroke: var(--bg); stroke-width: 1.4; }
+.q-station { stroke: var(--ink); stroke-width: .7; }
+.d-face { fill: #202c33; stroke: var(--ep-grid); }
+.d-dial-ticks { fill: none; stroke: var(--ep-rule); stroke-width: 1.4; }
+.d-hand, .d-human { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
+.ep-jump { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 16px; }
+.ep-jump label { font-size: 14px; color: var(--ink-2); }
+.ep-jump select { max-width: 100%; min-height: 36px; font: inherit; font-size: 14px; }
+.o-interval { fill: none; stroke: var(--ink); stroke-width: 2.8; }
+.o-iron { fill: none; stroke: var(--ink); stroke-width: 2; }
+.earth-plate .oxygen-note { paint-order: stroke; stroke: var(--bg); stroke-width: 2px; stroke-linejoin: round; }
+.h-tracks { stroke: var(--ep-grid); stroke-width: 8; }
+.h-solar { fill: var(--gold); }
+.h-reflected { fill: var(--ep-blue); }
+.h-escaping, .h-mercury, .h-bulb { fill: var(--ep-heat); }
+.h-tube { fill: var(--ep-grid); }
+.h-up, .h-back { stroke: var(--ep-heat); stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.h-up { stroke-width: 4; }
+.h-back { stroke-width: 5.9; }
+
+@media (max-width: 35em) {
+  .earth-plate > .controls .trap-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; }
+  .earth-plate > .controls input { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 38px; margin: 0; }
+  .earth-plate > .controls .trap-value { grid-column: 2; grid-row: 1; font-size: 14px; }
+}
+@media print {
+  .earth-plate { --ep-grid: #aaa; --ep-rule: #555; --ep-blue: #276383; --ep-heat: #944832; }
+  .earth-plate :is(.s-ground, .d-face) { fill: #eee; }
+  .earth-plate .d-events { display: none; }
+}

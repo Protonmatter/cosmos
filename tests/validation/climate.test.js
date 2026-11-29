@@ -4,7 +4,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SOLAR, SIGMA, absorbed, surfaceKelvin, surfaceCelsius, heatSentence, heatShapes } from '../../stories/climate.js';
+import { SOLAR, SIGMA, absorbed, surfaceKelvin, surfaceCelsius, heatBudget, heatSentence, heatShapes } from '../../stories/climate.js';
 
 const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} is not within ${eps} of ${b}`);
 
@@ -45,6 +45,18 @@ test('the drawing follows both inputs and stays in the frame @REQ STORY-011', ()
     const s = heatShapes(a, e);
     assert.ok(s.mercury.y >= 20 && s.mercury.y + s.mercury.height <= 130.01, JSON.stringify(s.mercury));
     assert.ok(!JSON.stringify(s).includes('NaN'));
+  }
+});
+
+test('both radiation budgets close at all four slider extremes @REQ STORY-011', () => {
+  for (const a of [0.1, 0.3, 0.7]) {
+    for (const e of [0, 0.78, 1]) {
+      const b = heatBudget(a, e);
+      near(b.incoming, b.reflected + b.escaping, 1e-9);
+      near(b.emitted, b.escaping + b.returned, 1e-9);
+      near(b.emitted, SIGMA * surfaceKelvin(a, e) ** 4, 1e-9);
+      near(b.returned, e * b.emitted / 2, 1e-9);
+    }
   }
 });
 

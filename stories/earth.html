@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:wght@400;600&display=swap">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="chapter-lab.css">
+  <link rel="stylesheet" href="earth-plates.css">
+  <link rel="stylesheet" href="hothouse.css">
   <link rel="stylesheet" href="ice-albedo.css">
   <link rel="stylesheet" href="print/earth.css" media="print">
   <script defer src="reader.js"></script>
@@ -20,6 +23,8 @@
   <script type="module" src="deep-time.js"></script>
   <script type="module" src="oxygen.js"></script>
   <script type="module" src="ice-albedo.js"></script>
+  <script type="module" src="hothouse.js"></script>
+  <script type="module" src="chapter-lab.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -101,15 +106,36 @@
         <figcaption>Earth on 21 December 2025, the December solstice, from DSCOVR’s EPIC camera. The southern hemisphere leans toward the Sun, so Antarctica sits in full daylight.</figcaption>
         <p class="credit">DSCOVR / EPIC · 21 December 2025, 04:35 UTC · natural colour<br>NASA EPIC Team · <a class="product" href="https://epic.gsfc.nasa.gov/?date=2025-12-21">Image record</a></p>
       </figure>
-      <figure class="evidence live" data-seasons>
+      <figure class="evidence live earth-plate" data-seasons>
         <figcaption>The same latitude, through the year</figcaption>
         <div class="controls" hidden>
           <div class="trap-control"><label for="seasons-day">Day of the year</label><input id="seasons-day" name="day" type="range" min="1" max="365" step="1" value="172" aria-valuetext="21 June"><span class="trap-value" data-value="day" aria-hidden="true">21 June</span></div>
           <div class="trap-control"><label for="seasons-latitude">Latitude</label><input id="seasons-latitude" name="latitude" type="range" min="-90" max="90" step="1" value="45" aria-valuetext="45 degrees north"><span class="trap-value" data-value="latitude" aria-hidden="true">45° N</span></div>
         </div>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Noon Sun and daylight. On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight."><path d="M18 140H226" stroke="#958e82"/><path d="M218 140A96 96 0 0 0 122 44" stroke="var(--line)" fill="none"/><circle cx="122" cy="140" r="3" fill="#f0ece5"/><path class="ray s-ray" d="M157.3 50.7L122 140"/><circle class="s-sun" cx="157.3" cy="50.7" r="8" fill="#e1ad66"/><text class="s-angle" x="18" y="24">noon Sun 68°</text><text x="226" y="132" text-anchor="end">south</text><rect x="252" y="78" width="136" height="20" fill="#1c2430"/><rect class="s-day" x="276.3" y="78" width="87.4" height="20" fill="#e1ad66"/><text x="252" y="70">midnight</text><text x="320" y="116" text-anchor="middle">noon</text><text x="388" y="70" text-anchor="end">midnight</text><text x="252" y="140">daylight in 24 hours</text></svg>
-        <p class="trap-readout" aria-live="polite">On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight.</p>
-        <p class="trap-model">Model: axis tilted 23.44°, circular orbit, Sun as a point. Declination = 23.44° × sin(360° × (day − 80) ÷ 365); noon height = 90° − |latitude − declination|; day length from the sunset hour angle. Southern latitudes see the Sun to the north at noon; the drawing keeps it on one side.</p>
+        <svg aria-describedby="ep-model-seasons" class="earth-drawing" viewBox="0 0 400 282" role="img" aria-label="Noon Sun and daylight. On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight.">
+          <text class="ep-heading" x="12" y="22">Local solar noon</text>
+          <text class="ep-number s-angle" x="385" y="22" text-anchor="end">68° above</text>
+          <path class="ep-guide" d="M132 90a68 68 0 0 1 136 0 M200 24V90"/>
+          <path d="M20 90Q200 88 380 90V121H20Z" class="s-ground"/>
+          <path class="ep-axis" d="M20 90H380"/>
+          <text class="ep-small" x="24" y="82">North</text><text class="ep-small" x="376" y="82" text-anchor="end">South</text>
+          <path class="s-ray" d="M225 26.8L200 90"/>
+          <circle class="s-sun" cx="225" cy="26.8" r="6.5"/>
+          <circle class="ep-point" cx="200" cy="90" r="3.5"/>
+          <text class="ep-small" x="24" y="114">Horizon</text>
+          <rect x="70" y="133" width="260" height="10" class="s-night"/>
+          <rect class="s-day" x="116.5" y="133" width="167.1" height="10"/>
+          <text class="ep-small" x="70" y="161" text-anchor="middle">Midnight</text><text class="ep-small" x="200" y="161" text-anchor="middle">Noon</text><text class="ep-small" x="330" y="161" text-anchor="middle">Midnight</text>
+          <text class="ep-heading" x="46" y="185">Daylight through the year</text>
+          <path class="ep-grid" d="M46 195H376 M46 222H376 M46 249H376"/>
+          <g class="ep-scale" text-anchor="end"><text x="40" y="200">24 h</text><text x="40" y="227">12 h</text><text x="40" y="254">0 h</text></g>
+          <path class="ep-curve s-year" d="M46 229.5 L46.9 229.5 L47.8 229.4 L48.7 229.4 L49.6 229.4 L50.5 229.3 L51.4 229.3 L52.3 229.2 L53.3 229.2 L54.2 229.1 L55.1 229.1 L56 229 L56.9 228.9 L57.8 228.9 L58.7 228.8 L59.6 228.7 L60.5 228.7 L61.4 228.6 L62.3 228.5 L63.2 228.5 L64.1 228.4 L65 228.3 L65.9 228.2 L66.9 228.1 L67.8 228.1 L68.7 228 L69.6 227.9 L70.5 227.8 L71.4 227.7 L72.3 227.6 L73.2 227.5 L74.1 227.4 L75 227.3 L75.9 227.2 L76.8 227.1 L77.7 227 L78.6 226.9 L79.5 226.8 L80.5 226.7 L81.4 226.6 L82.3 226.5 L83.2 226.4 L84.1 226.3 L85 226.2 L85.9 226.1 L86.8 226 L87.7 225.9 L88.6 225.8 L89.5 225.7 L90.4 225.5 L91.3 225.4 L92.2 225.3 L93.1 225.2 L94 225.1 L95 225 L95.9 224.9 L96.8 224.7 L97.7 224.6 L98.6 224.5 L99.5 224.4 L100.4 224.3 L101.3 224.2 L102.2 224 L103.1 223.9 L104 223.8 L104.9 223.7 L105.8 223.6 L106.7 223.4 L107.6 223.3 L108.6 223.2 L109.5 223.1 L110.4 223 L111.3 222.8 L112.2 222.7 L113.1 222.6 L114 222.5 L114.9 222.4 L115.8 222.2 L116.7 222.1 L117.6 222 L118.5 221.9 L119.4 221.8 L120.3 221.6 L121.2 221.5 L122.2 221.4 L123.1 221.3 L124 221.2 L124.9 221 L125.8 220.9 L126.7 220.8 L127.6 220.7 L128.5 220.6 L129.4 220.4 L130.3 220.3 L131.2 220.2 L132.1 220.1 L133 220 L133.9 219.8 L134.8 219.7 L135.8 219.6 L136.7 219.5 L137.6 219.4 L138.5 219.3 L139.4 219.1 L140.3 219 L141.2 218.9 L142.1 218.8 L143 218.7 L143.9 218.6 L144.8 218.5 L145.7 218.3 L146.6 218.2 L147.5 218.1 L148.4 218 L149.4 217.9 L150.3 217.8 L151.2 217.7 L152.1 217.6 L153 217.5 L153.9 217.4 L154.8 217.3 L155.7 217.2 L156.6 217.1 L157.5 217 L158.4 216.9 L159.3 216.8 L160.2 216.7 L161.1 216.6 L162 216.5 L163 216.4 L163.9 216.3 L164.8 216.2 L165.7 216.1 L166.6 216 L167.5 215.9 L168.4 215.9 L169.3 215.8 L170.2 215.7 L171.1 215.6 L172 215.5 L172.9 215.5 L173.8 215.4 L174.7 215.3 L175.6 215.3 L176.5 215.2 L177.5 215.1 L178.4 215.1 L179.3 215 L180.2 214.9 L181.1 214.9 L182 214.8 L182.9 214.8 L183.8 214.7 L184.7 214.7 L185.6 214.6 L186.5 214.6 L187.4 214.6 L188.3 214.5 L189.2 214.5 L190.1 214.5 L191.1 214.4 L192 214.4 L192.9 214.4 L193.8 214.4 L194.7 214.3 L195.6 214.3 L196.5 214.3 L197.4 214.3 L198.3 214.3 L199.2 214.3 L200.1 214.3 L201 214.3 L201.9 214.3 L202.8 214.3 L203.7 214.3 L204.7 214.3 L205.6 214.3 L206.5 214.4 L207.4 214.4 L208.3 214.4 L209.2 214.4 L210.1 214.4 L211 214.5 L211.9 214.5 L212.8 214.5 L213.7 214.6 L214.6 214.6 L215.5 214.7 L216.4 214.7 L217.3 214.8 L218.3 214.8 L219.2 214.9 L220.1 214.9 L221 215 L221.9 215 L222.8 215.1 L223.7 215.2 L224.6 215.2 L225.5 215.3 L226.4 215.4 L227.3 215.4 L228.2 215.5 L229.1 215.6 L230 215.7 L230.9 215.7 L231.9 215.8 L232.8 215.9 L233.7 216 L234.6 216.1 L235.5 216.2 L236.4 216.3 L237.3 216.3 L238.2 216.4 L239.1 216.5 L240 216.6 L240.9 216.7 L241.8 216.8 L242.7 216.9 L243.6 217 L244.5 217.1 L245.5 217.2 L246.4 217.3 L247.3 217.4 L248.2 217.5 L249.1 217.6 L250 217.7 L250.9 217.8 L251.8 218 L252.7 218.1 L253.6 218.2 L254.5 218.3 L255.4 218.4 L256.3 218.5 L257.2 218.6 L258.1 218.7 L259 218.9 L260 219 L260.9 219.1 L261.8 219.2 L262.7 219.3 L263.6 219.4 L264.5 219.5 L265.4 219.7 L266.3 219.8 L267.2 219.9 L268.1 220 L269 220.1 L269.9 220.3 L270.8 220.4 L271.7 220.5 L272.6 220.6 L273.6 220.7 L274.5 220.9 L275.4 221 L276.3 221.1 L277.2 221.2 L278.1 221.3 L279 221.5 L279.9 221.6 L280.8 221.7 L281.7 221.8 L282.6 221.9 L283.5 222.1 L284.4 222.2 L285.3 222.3 L286.2 222.4 L287.2 222.5 L288.1 222.7 L289 222.8 L289.9 222.9 L290.8 223 L291.7 223.1 L292.6 223.3 L293.5 223.4 L294.4 223.5 L295.3 223.6 L296.2 223.7 L297.1 223.9 L298 224 L298.9 224.1 L299.8 224.2 L300.8 224.3 L301.7 224.5 L302.6 224.6 L303.5 224.7 L304.4 224.8 L305.3 224.9 L306.2 225 L307.1 225.1 L308 225.3 L308.9 225.4 L309.8 225.5 L310.7 225.6 L311.6 225.7 L312.5 225.8 L313.4 225.9 L314.4 226 L315.3 226.2 L316.2 226.3 L317.1 226.4 L318 226.5 L318.9 226.6 L319.8 226.7 L320.7 226.8 L321.6 226.9 L322.5 227 L323.4 227.1 L324.3 227.2 L325.2 227.3 L326.1 227.4 L327 227.5 L328 227.6 L328.9 227.7 L329.8 227.7 L330.7 227.8 L331.6 227.9 L332.5 228 L333.4 228.1 L334.3 228.2 L335.2 228.3 L336.1 228.3 L337 228.4 L337.9 228.5 L338.8 228.6 L339.7 228.6 L340.6 228.7 L341.5 228.8 L342.5 228.8 L343.4 228.9 L344.3 229 L345.2 229 L346.1 229.1 L347 229.1 L347.9 229.2 L348.8 229.2 L349.7 229.3 L350.6 229.3 L351.5 229.4 L352.4 229.4 L353.3 229.5 L354.2 229.5 L355.1 229.5 L356.1 229.6 L357 229.6 L357.9 229.6 L358.8 229.6 L359.7 229.6 L360.6 229.7 L361.5 229.7 L362.4 229.7 L363.3 229.7 L364.2 229.7 L365.1 229.7 L366 229.7 L366.9 229.7 L367.8 229.7 L368.7 229.7 L369.7 229.7 L370.6 229.7 L371.5 229.7 L372.4 229.6 L373.3 229.6 L374.2 229.6 L375.1 229.6 L376 229.5"/>
+          <path class="ep-guide s-cursor" d="M201 195V249"/>
+          <circle class="ep-point s-year-point" cx="201" cy="214.3" r="4"/>
+          <g class="ep-scale"><text x="46" y="271">Jan</text><text x="211" y="271" text-anchor="middle">Jul</text><text x="376" y="271" text-anchor="end">Dec</text></g>
+        </svg>
+        <p class="trap-readout" aria-live="polite" aria-atomic="true">On 21 June at 45° N the noon Sun stands 68° high, with 15 h 26 min of daylight.</p>
+        <p class="trap-model" id="ep-model-seasons">The upper view looks along the north–south meridian. The gold strip shows daylight in local solar time. The curve uses a 23.44° tilt, a circular orbit and a point Sun on a level horizon. It omits atmospheric refraction. <a href="https://science.nasa.gov/earth/facts/">NASA on Earth’s tilt</a>.</p>
         <dl><div><dt>21 June at 45° N</dt><dd>Noon Sun 68° high, 15 h 26 min of daylight.</dd></div>
           <div><dt>21 December at 45° N</dt><dd>Noon Sun 22° high, 8 h 35 min of daylight.</dd></div>
           <div><dt>Why</dt><dd>A higher Sun spreads the same beam over less ground, and for longer.</dd></div></dl>
@@ -144,11 +170,45 @@
         <figcaption>A line of thunderstorms over Brazil, photographed from the ISS toward the horizon. The towers are water that evaporation lifted and the air is now condensing; their rain starts the trip back downhill.</figcaption>
         <p class="credit">ISS Expedition 20 · 6 October 2009 · ISS020-E-047807 · cropped to remove the frame label<br>NASA/JSC · <a class="product" href="https://images.nasa.gov/details/iss020e047807">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>One route through the water cycle</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="One route through the water cycle. A text explanation follows."><path d="M12 131h110l66-69 34 29 42-42 95 83h28v21H12Z" fill="#435e59"/><path d="M15 132h99v21H15Z" fill="#5192ae"/><path d="M65 115V60q0-16 18-16h128m-7-6 8 6-8 6m16 4v24m-5-6 5 7 5-7" class="ray"/><text x="21" y="29">Evaporation</text><text x="236" y="28">Precipitation</text><text x="154" y="150">Runoff to sea</text></svg><dl><div><dt>Ocean to air</dt><dd>Evaporation takes up heat.</dd></div>
-          <div><dt>Air to land</dt><dd>Condensation and precipitation deliver water.</dd></div>
-          <div><dt>Land to ocean</dt><dd>Runoff and groundwater return it.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>How much ocean water makes it onto land?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Global water exchange. Ocean evaporation exceeds ocean precipitation by about 40,000 cubic kilometres a year.">
+            <defs>
+              <linearGradient id="water-sea" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#326f85"/><stop offset="1" stop-color="#142f40"/></linearGradient>
+              <marker id="water-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#f5c882"/></marker>
+            </defs>
+            <path d="M7 136H175V190H7Z" fill="url(#water-sea)"/>
+            <path d="M141 190l22-32 14-21 53-12 41-36 13 8 37-38 29 27 18-8 25 21v91Z" fill="#35473e" stroke="#65816d"/>
+            <path d="m271 89 13 8 37-38-21 40-15 7Zm50-30 29 27-15-6-6 4Z" fill="#b6c3b5"/>
+            <path d="M393 119c-24-15-47-22-68-17m68 31c-25-17-50-22-77-18m77 34c-33-22-69-24-108-8m108 23c-42-22-90-21-132-2" fill="none" stroke="#70806b" opacity=".55"/>
+            <path d="M310 97q-26 12-28 24t-28 9q-19-1-27 7t-31 2l-25 3" fill="none" stroke="#95c5ca" stroke-width="2"/>
+            <path d="M8 136h164m-150 8h35m8 4h45m-97 12h28m42 8h59" fill="none" stroke="#89b7c7"/>
+            <path d="M61 58c-14 1-14-11-2-13 1-12 16-15 23-7 9-14 28-10 30 3 10-4 21 2 20 10 8 5 2 9-8 9H61ZM261 53c-12 0-13-10-3-13 1-10 14-15 23-7 9-11 23-8 26 4 9-3 18 3 16 10 6 3 2 7-7 7Z" fill="#343e42" stroke="#849197"/>
+            <g data-lab-frame data-reading="About 413,000 km³ evaporates from the ocean each year. About 373,000 km³ falls directly back as rain or snow. Winds carry the 40,000 km³ difference to land.">
+              <g fill="none" stroke="#f5c882" stroke-width="3.3" marker-end="url(#water-arrow)"><path d="M47 131C35 109 40 85 51 67"/><path d="M119 66q13 28 4 63"/></g>
+              <text x="10" y="20">Ocean evaporation and rain</text>
+              <text x="52" y="91">413 up</text><text x="136" y="111">373 down</text>
+            </g>
+            <g data-lab-frame hidden data-reading="Land receives about 113,000 km³ of precipitation each year. Evaporation and transpiration send 73,000 km³ back to the air. The remaining 40,000 km³ came from the ocean as vapour.">
+              <g fill="none" stroke="#f5c882" stroke-width="3" marker-end="url(#water-arrow)"><path d="M141 47q49-10 105-4"/><path d="M263 61 249 106"/><path d="M345 74q-7-22-14-30"/></g>
+              <text x="11" y="20">Moisture crossing the coast</text><text x="159" y="70">40 across</text>
+              <text x="163" y="104">113 down</text><text x="348" y="45">73 up</text>
+            </g>
+            <g data-lab-frame hidden data-reading="About 40,000 km³ flows from land back to the ocean each year in this global budget. That return balances the net transport of water vapour in the opposite direction.">
+              <path d="M311 97q-28 13-30 25t-26 10q-19-1-26 7t-32 2l-37 9" fill="none" stroke="#f5c882" stroke-width="3" marker-end="url(#water-arrow)"/>
+              <path d="M253 153q-31 16-67 13t-40-4" fill="none" stroke="#9cbfc5" stroke-dasharray="3 4" marker-end="url(#water-arrow)"/>
+              <text x="11" y="20">Rivers and groundwater return water</text><text x="183" y="101">40 to sea</text>
+            </g>
+            <text x="12" y="187">Ocean</text><text x="382" y="187" text-anchor="end">Land</text>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden><legend>Trace the water budget</legend><button type="button" data-lab-choice>Over ocean</button><button type="button" data-lab-choice>Over land</button><button type="button" data-lab-choice>Back to sea</button></fieldset>
+          <p data-lab-readout>About 413,000 km³ evaporates from the ocean each year. About 373,000 km³ falls directly back as rain or snow. Winds carry the 40,000 km³ difference to land.</p>
+          <noscript><p>Land receives 113,000 km³ each year. Evaporation and transpiration return 73,000 km³ to the air, leaving 40,000 km³ to flow back to sea.</p></noscript>
+          <p class="lab-model">Arrow labels give global annual flows in thousands of cubic kilometres. The landscape shows one route through the estimated long-term budget. <a href="https://staff.cgd.ucar.edu/trenbert/trenberth.pdf/GEWEX-JHydroMet8.pdf">Trenberth et al., figure 1</a></p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="the-ocean-remembers" data-chapter="The ocean remembers" aria-labelledby="title-the-ocean-remembers">
@@ -165,11 +225,43 @@
         <figcaption>Hurricane Milton over the Gulf of Mexico on 8 October 2024, a Category 5 storm at the time, with part of the space station at left. Its clouds rearrange by the hour; the water beneath holds heat for far longer.</figcaption>
         <p class="credit">ISS Expedition 72 · 8 October 2024 · iss072e029445<br>NASA · <a class="product" href="https://images.nasa.gov/details/iss072e029445">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Reservoirs linked on different clocks</figcaption>
-        <dl><div><dt>Atmosphere</dt><dd>Wind moves moisture and heat.</dd></div>
-          <div><dt>Upper ocean</dt><dd>Water exchanges heat and gases with air.</dd></div>
-          <div><dt>Deeper water</dt><dd>Circulation redistributes stored material over longer times.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Where did the ocean store the added heat?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Share of global ocean heat gain from 1971 to 2018. The top 700 metres stored 61%, the next 1,300 metres stored 31%, and deeper water stored 8%.">
+            <defs>
+              <clipPath id="ocean-profile"><path d="M59 43H162v98l-19 13-17-1-25 25-16-10-26 6Z"/></clipPath>
+              <linearGradient id="ocean-depth" x2="0" y2="1"><stop stop-color="#477d8e"/><stop offset=".55" stop-color="#254a60"/><stop offset="1" stop-color="#142c40"/></linearGradient>
+            </defs>
+            <text x="9" y="21">Depth (m)</text><text x="180" y="21">Share of ocean heat gain</text>
+            <g clip-path="url(#ocean-profile)">
+              <rect x="59" y="43" width="104" height="137" fill="url(#ocean-depth)"/>
+              <path d="M56 43h110M56 64h110M56 103h110" stroke="#9db9c2" fill="none" stroke-dasharray="3 3"/>
+            </g>
+            <path d="m59 174 26-6 16 10 25-25 17 1 19-13v40H59Z" fill="#625c4d"/>
+            <path d="M59 43q9-3 17 0t17 0t17 0t17 0t17 0t18 0" fill="none" stroke="#abd3dc" stroke-width="2"/>
+            <g text-anchor="end"><text x="50" y="47">0</text><text x="50" y="68">700</text><text x="50" y="107">2,000</text></g>
+            <text x="180" y="56">Upper ocean</text><text x="180" y="101">Intermediate</text><text x="180" y="146">Deep ocean</text>
+            <g fill="#252f35"><rect x="180" y="65" width="202" height="9"/><rect x="180" y="110" width="202" height="9"/><rect x="180" y="155" width="202" height="9"/></g>
+            <g fill="#67909c"><rect x="180" y="65" width="123.2" height="9"/><rect x="180" y="110" width="62.6" height="9"/><rect x="180" y="155" width="16.2" height="9"/></g>
+            <g text-anchor="end"><text x="382" y="56">61%</text><text x="382" y="101">31%</text><text x="382" y="146">8%</text></g>
+            <g data-lab-frame data-reading="From 1971 to 2018, the upper 700 metres stored about 61% of the heat gained by the ocean, roughly 242 zettajoules. This is the layer in direct contact with the atmosphere.">
+              <rect x="59" y="44" width="103" height="20" fill="#e8bd79" opacity=".68"/><rect x="180" y="65" width="123.2" height="9" fill="#f0c17e"/>
+            </g>
+            <g data-lab-frame hidden data-reading="Water from 700 to 2,000 metres stored about 31% of global ocean heat gain over this period, roughly 123 zettajoules. Circulation transfers heat beneath the surface layer.">
+              <rect x="59" y="64" width="103" height="39" fill="#e8bd79" opacity=".68"/><rect x="180" y="110" width="62.6" height="9" fill="#f0c17e"/>
+            </g>
+            <g data-lab-frame hidden data-reading="Water below 2,000 metres stored about 8% of global ocean heat gain over this period, roughly 31 zettajoules. Sparse deep measurements make this estimate less certain.">
+              <rect x="59" y="103" width="103" height="77" clip-path="url(#ocean-profile)" fill="#e8bd79" opacity=".68"/><rect x="180" y="155" width="16.2" height="9" fill="#f0c17e"/>
+            </g>
+            <text x="180" y="189">1971 to 2018</text>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden><legend>Select a depth</legend><button type="button" data-lab-choice>0–700 m</button><button type="button" data-lab-choice>700–2,000 m</button><button type="button" data-lab-choice>Below 2,000 m</button></fieldset>
+          <p data-lab-readout>From 1971 to 2018, the upper 700 metres stored about 61% of the heat gained by the ocean, roughly 242 zettajoules. This is the layer in direct contact with the atmosphere.</p>
+          <p class="lab-model">Together the three layers gained about 396 zettajoules. Each bar uses that ocean total as its denominator. One zettajoule is 10<sup>21</sup> joules. <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/">IPCC AR6, table 7.1</a></p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="the-pull-of-the-moon" data-chapter="The pull of the Moon" aria-labelledby="title-the-pull-of-the-moon">
@@ -186,14 +278,37 @@
         <figcaption>Tidal flats and channels on Long Island, Bahamas, from the space station in November 2010. Water floods and drains flats like these as the tide rises and falls.</figcaption>
         <p class="credit">ISS Expedition 26 · 27 November 2010 · ISS026-E-005121 · cropped to remove the frame label<br>NASA/JSC · <a class="product" href="https://images.nasa.gov/details/iss026e005121">Image record</a></p>
       </figure>
-      <figure class="evidence live" data-tides>
+      <figure class="evidence live earth-plate" data-tides>
         <figcaption>Two tides that add or partly cancel</figcaption>
         <div class="controls" hidden>
           <div class="trap-control"><label for="tides-days">Days after new Moon</label><input id="tides-days" name="days" type="range" min="0" max="29" step="1" value="0" aria-valuetext="day 0, new Moon"><span class="trap-value" data-value="days" aria-hidden="true">day 0</span></div>
         </div>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Sun, Earth's tidal bulges and the Moon. Day 0 after new Moon (new Moon): the tidal range is 1.46 times the Moon’s tide alone, a spring tide."><circle cx="18" cy="86" r="12" fill="#e1ad66"/><text x="8" y="118">Sun</text><circle cx="150" cy="86" r="64" fill="none" stroke="var(--line)"/><path class="t-ocean" d="M198.6 86L198.2 81.8L197 77.7L195.1 73.9L192.5 70.5L189.3 67.7L185.8 65.4L181.9 63.6L178 62.5L174 62L170.2 61.9L166.6 62.2L163.4 62.9L160.4 63.7L157.8 64.6L155.5 65.4L153.5 66L151.7 66.5L150 66.6L148.3 66.5L146.5 66L144.5 65.4L142.2 64.6L139.6 63.7L136.7 62.9L133.4 62.2L129.8 61.9L126 62L122 62.5L118.1 63.6L114.2 65.4L110.7 67.7L107.5 70.5L104.9 73.9L103 77.7L101.8 81.8L101.4 86L101.8 90.2L103 94.3L104.9 98.1L107.5 101.5L110.7 104.3L114.2 106.7L118.1 108.4L122 109.5L126 110L129.8 110.1L133.4 109.8L136.6 109.1L139.6 108.3L142.2 107.4L144.5 106.6L146.5 106L148.3 105.5L150 105.4L151.7 105.5L153.5 106L155.5 106.6L157.8 107.4L160.4 108.3L163.4 109.1L166.6 109.8L170.2 110.1L174 110L178 109.5L181.9 108.4L185.8 106.7L189.3 104.3L192.5 101.5L195.1 98.1L197 94.3L198.2 90.2Z" fill="#3f6f8f"/><circle cx="150" cy="86" r="26" fill="#5d6b4c"/><circle class="t-moon" cx="86" cy="86" r="7" fill="#c9c2b6"/><rect x="262" y="78" width="120" height="16" fill="#1c2430"/><rect class="t-bar" x="262" y="78" width="116.8" height="16" fill="#e1ad66"/><path d="M342 72V100" stroke="#f0ece5"/><text x="342" y="66" text-anchor="middle">Moon only</text><text x="262" y="118">tidal range</text><text class="t-value" x="262" y="140">1.46 ×</text></svg>
-        <p class="trap-readout" aria-live="polite">Day 0 after new Moon (new Moon): the tidal range is 1.46 times the Moon’s tide alone, a spring tide.</p>
-        <p class="trap-model">Model: equilibrium tide seen from above the North Pole, bulges exaggerated; the solar tide is 0.46 of the lunar one, and the range is √(1 + 0.46² + 2 × 0.46 × cos 2θ) times the Moon’s alone, θ the Moon’s angle from the Sun. Real coastlines amplify and delay tides.</p>
+        <svg aria-describedby="ep-model-tides" class="earth-drawing" viewBox="0 0 400 277" role="img" aria-label="Sun, Earth's tidal bulges and the Moon. Day 0 after new Moon (new Moon): the tidal range is 1.46 times the Moon’s tide alone, a spring tide.">
+          <text class="ep-heading" x="12" y="20">North polar view</text>
+          <circle cx="27" cy="86" r="13" class="t-sun"/>
+          <path class="t-light" d="M48 81h20 M48 91h20"/>
+          <text class="ep-small" x="27" y="119" text-anchor="middle">Sun</text>
+          <circle class="ep-guide" cx="150" cy="86" r="64"/>
+          <path class="t-ocean" d="M198.6 86L198.2 81.8L197 77.7L195.1 73.9L192.5 70.5L189.3 67.7L185.8 65.4L181.9 63.6L178 62.5L174 62L170.2 61.9L166.6 62.2L163.4 62.9L160.4 63.7L157.8 64.6L155.5 65.4L153.5 66L151.7 66.5L150 66.6L148.3 66.5L146.5 66L144.5 65.4L142.2 64.6L139.6 63.7L136.7 62.9L133.4 62.2L129.8 61.9L126 62L122 62.5L118.1 63.6L114.2 65.4L110.7 67.7L107.5 70.5L104.9 73.9L103 77.7L101.8 81.8L101.4 86L101.8 90.2L103 94.3L104.9 98.1L107.5 101.5L110.7 104.3L114.2 106.7L118.1 108.4L122 109.5L126 110L129.8 110.1L133.4 109.8L136.6 109.1L139.6 108.3L142.2 107.4L144.5 106.6L146.5 106L148.3 105.5L150 105.4L151.7 105.5L153.5 106L155.5 106.6L157.8 107.4L160.4 108.3L163.4 109.1L166.6 109.8L170.2 110.1L174 110L178 109.5L181.9 108.4L185.8 106.7L189.3 104.3L192.5 101.5L195.1 98.1L197 94.3L198.2 90.2Z"/>
+          <path class="t-axis" d="M214 86L86 86"/>
+          <circle cx="150" cy="86" r="17" class="t-earth"/>
+          <path d="M135 82q15-9 30 0 M134 91q16 7 32 0" class="t-latitudes"/>
+          <circle class="t-moon" cx="86" cy="86" r="6.5"/>
+          <text class="ep-small" x="239" y="53">Moon phase</text>
+          <text class="ep-heading t-phase" x="239" y="77">new Moon</text>
+          <text class="ep-small" x="239" y="109">Model range</text>
+          <text class="ep-number t-value" x="239" y="134">1.46 ×</text>
+          <text class="ep-heading" x="54" y="175">Range over one lunar month</text>
+          <path class="ep-grid" d="M54 188H376 M54 242H376"/>
+          <path class="ep-guide" d="M54 215H376"/>
+          <g class="ep-scale" text-anchor="end"><text x="47" y="193">1.5 ×</text><text x="47" y="220">1 ×</text><text x="47" y="247">0.5 ×</text></g>
+          <path class="ep-curve" d="M54 190.2 L56.7 190.3 L59.4 190.5 L62.1 191 L64.7 191.6 L67.4 192.5 L70.1 193.5 L72.8 194.7 L75.5 196 L78.2 197.5 L80.8 199.2 L83.5 201 L86.2 203 L88.9 205 L91.6 207.2 L94.3 209.6 L96.9 212 L99.6 214.5 L102.3 217 L105 219.6 L107.7 222.2 L110.4 224.8 L113 227.3 L115.7 229.8 L118.4 232.1 L121.1 234.2 L123.8 236.1 L126.5 237.7 L129.1 238.9 L131.8 239.6 L134.5 239.8 L137.2 239.6 L139.9 238.9 L142.6 237.7 L145.2 236.1 L147.9 234.2 L150.6 232.1 L153.3 229.8 L156 227.3 L158.7 224.8 L161.3 222.2 L164 219.6 L166.7 217 L169.4 214.5 L172.1 212 L174.8 209.6 L177.4 207.2 L180.1 205 L182.8 203 L185.5 201 L188.2 199.2 L190.9 197.5 L193.5 196 L196.2 194.7 L198.9 193.5 L201.6 192.5 L204.3 191.6 L207 191 L209.6 190.5 L212.3 190.3 L215 190.2 L217.7 190.3 L220.4 190.5 L223.1 191 L225.7 191.6 L228.4 192.5 L231.1 193.5 L233.8 194.7 L236.5 196 L239.2 197.5 L241.8 199.2 L244.5 201 L247.2 203 L249.9 205 L252.6 207.2 L255.3 209.6 L257.9 212 L260.6 214.5 L263.3 217 L266 219.6 L268.7 222.2 L271.4 224.8 L274 227.3 L276.7 229.8 L279.4 232.1 L282.1 234.2 L284.8 236.1 L287.5 237.7 L290.1 238.9 L292.8 239.6 L295.5 239.8 L298.2 239.6 L300.9 238.9 L303.5 237.7 L306.2 236.1 L308.9 234.2 L311.6 232.1 L314.3 229.8 L317 227.3 L319.7 224.8 L322.3 222.2 L325 219.6 L327.7 217 L330.4 214.5 L333.1 212 L335.7 209.6 L338.4 207.2 L341.1 205 L343.8 203 L346.5 201 L349.2 199.2 L351.9 197.5 L354.5 196 L357.2 194.7 L359.9 193.5 L362.6 192.5 L365.3 191.6 L368 191 L370.6 190.5 L373.3 190.3 L376 190.2"/>
+          <path class="ep-guide t-cursor" d="M54 186V247"/>
+          <circle class="ep-point t-point" cx="54" cy="190.2" r="4"/>
+          <g class="ep-scale"><text x="54" y="266">New</text><text x="215" y="266" text-anchor="middle">Full</text><text x="376" y="266" text-anchor="end">New</text></g>
+        </svg>
+        <p class="trap-readout" aria-live="polite" aria-atomic="true">Day 0 after new Moon (new Moon): the tidal range is 1.46 times the Moon’s tide alone, a spring tide.</p>
+        <p class="trap-model" id="ep-model-tides">The blue outline exaggerates the equilibrium tide on an idealized ocean-covered Earth. The dotted axis points to the Moon. A range of 1 × is the lunar tide alone. The model uses a 29.53-day cycle and a solar tide 0.46 times the lunar tide. Basin shape, depth and coastlines change the timing and range at a real port. <a href="https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html">NOAA on spring and neap tides</a>.</p>
         <dl><div><dt>Spring tide</dt><dd>Range 1.46 × the Moon’s tide alone, at new and full Moon.</dd></div>
           <div><dt>Neap tide</dt><dd>Range 0.54 × the Moon’s tide alone, at first and last quarter.</dd></div>
           <div><dt>Why</dt><dd>The solar tide is about half the lunar one; aligned they add, at right angles they subtract.</dd></div></dl>
@@ -228,17 +343,44 @@
         <figcaption>The San Andreas Fault crossing the Carrizo Plain, California, from lower right to upper left, in an image from NASA’s Terra satellite. Earthquakes on faults like this send the waves seismographs record around the world.</figcaption>
         <p class="credit">Terra / ASTER · PIA14555<br>NASA/GSFC/METI/ERSDAC/JAROS and U.S./Japan ASTER Science Team · <a class="product" href="https://images.nasa.gov/details/PIA14555">Image record</a></p>
       </figure>
-      <figure class="evidence live" data-seismic>
+      <figure class="evidence live earth-plate" data-seismic>
         <figcaption>Where an earthquake’s waves do not arrive</figcaption>
         <div class="controls" hidden>
           <div class="trap-control"><label for="seismic-quake">Earthquake position</label><input id="seismic-quake" name="quake" type="range" min="0" max="355" step="5" value="0" aria-valuetext="0 degrees"><span class="trap-value" data-value="quake" aria-hidden="true">0°</span></div>
         </div>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Earth in cross-section with the liquid core, the earthquake and the shadow zones. With the earthquake at 0°, seismograph A (50° away) records P and S waves; B (130° away) records no direct P or S waves, in the shadow zone; C (110° away) records no direct P or S waves, in the shadow zone."><circle cx="200" cy="90" r="74" fill="#2f3d47"/><path class="q-direct" d="M200 16L225.3 20.5M200 16L174.7 20.5M200 16L247.6 33.3M200 16L152.4 33.3M200 16L264.1 53M200 16L135.9 53M200 16L272.9 77.2M200 16L127.1 77.2M200 16L272.9 102.8M200 16L127.1 102.8" stroke="#8fb573" stroke-width="1" fill="none"/><circle cx="200" cy="90" r="40" fill="#8a5a2b"/><path class="q-core" d="M200 16L237 154.1M200 16L219.2 161.5M200 16L200 164M200 16L180.8 161.5M200 16L163 154.1" stroke="#e1ad66" stroke-width="1" stroke-dasharray="3 3" fill="none"/><path class="q-pshadow" d="M271.8 107.9A74 74 0 0 1 247.6 146.7" stroke="#d9654b" stroke-width="5" fill="none"/><path class="q-pshadow" d="M152.4 146.7A74 74 0 0 1 128.2 107.9" stroke="#d9654b" stroke-width="5" fill="none"/><path class="q-sshadow" d="M277.6 109.4A80 80 0 0 1 122.4 109.4" stroke="#6aa0c8" stroke-width="2" stroke-dasharray="4 3" fill="none"/><circle class="q-quake" cx="200" cy="16" r="5" fill="#f0ece5"/><path class="q-station" data-station="A" data-kind="both" d="M264.3 31l5 8h-10z"/><path class="q-station" data-station="B" data-kind="none" d="M264.3 139l5 8h-10z"/><path class="q-station" data-station="C" data-kind="none" d="M121.1 113.7l5 8h-10z"/><text x="272.3" y="40">A</text><text x="272.3" y="148">B</text><text x="113.1" y="122.7" text-anchor="end">C</text><text x="184" y="94">liquid</text><path d="M8 30h18" stroke="#8fb573"/><text x="32" y="34">P and S</text><path d="M8 48h18" stroke="#e1ad66" stroke-dasharray="3 3"/><text x="32" y="52">P via core</text><path d="M8 66h18" stroke="#d9654b" stroke-width="5"/><text x="32" y="70">P shadow</text><path d="M8 84h18" stroke="#6aa0c8" stroke-width="2" stroke-dasharray="4 3"/><text x="32" y="88">no S waves</text></svg>
-        <p class="trap-readout" aria-live="polite">With the earthquake at 0°, seismograph A (50° away) records P and S waves; B (130° away) records no direct P or S waves, in the shadow zone; C (110° away) records no direct P or S waves, in the shadow zone.</p>
-        <p class="trap-model">Model: the observed shadow zones, drawn schematically, not ray-traced. Direct P and S waves reach the surface to about 104° from the earthquake; from 104° to 140° no direct P waves arrive; beyond 140° P waves arrive through the core; S waves never pass 104°. Triangles are seismographs: green records P and S, red nothing direct, amber P only.</p>
+        <svg aria-describedby="ep-model-seismic" class="earth-drawing" viewBox="0 0 400 278" role="img" aria-label="Cross-section of the mantle, liquid outer core and solid inner core. With the earthquake at 0°, seismograph A (50° away) records P and S waves; B (130° away) records no direct P or S waves, in the shadow zone; C (110° away) records no direct P or S waves, in the shadow zone.">
+          <text class="ep-heading" x="12" y="20">Paths through Earth</text>
+          <g transform="translate(-95 38)">
+            <circle cx="200" cy="90" r="74" class="q-mantle"/>
+            <circle cx="200" cy="90" r="40" class="q-outer"/>
+            <circle cx="200" cy="90" r="14" class="q-inner"/>
+            <path class="q-direct" d="M200 16Q170.5 65.2 127.1 102.8 M200 16Q168.4 48.8 128.5 70.8 M200 16Q175.4 30.6 147.7 37.7 M200 16Q224.6 30.6 252.3 37.7 M200 16Q231.6 48.8 271.5 70.8 M200 16Q229.5 65.2 272.9 102.8"/>
+            <path class="q-core" d="M200 16Q193.5 35.4 184.7 53L168.3 114.4Q167.1 134.1 163 154.1 M200 16Q200 35 200 50L200 130Q200 145 200 164 M200 16Q206.5 35.4 215.3 53L231.7 114.4Q232.9 134.1 237 154.1"/>
+            <path class="q-pshadow" d="M271.8 107.9A74 74 0 0 1 247.6 146.7"/><path class="q-pshadow" d="M152.4 146.7A74 74 0 0 1 128.2 107.9"/>
+            <path class="q-sshadow" d="M277.6 109.4A80 80 0 0 1 122.4 109.4"/>
+            <circle class="q-quake" cx="200" cy="16" r="4.5"/>
+            <path class="q-station" data-station="A" data-kind="both" d="M264.3 31l5 8h-10z"/>
+            <path class="q-station" data-station="B" data-kind="none" d="M264.3 139l5 8h-10z"/>
+            <path class="q-station" data-station="C" data-kind="none" d="M121.1 113.7l5 8h-10z"/>
+            <g class="ep-small"><text x="273" y="40">A</text><text x="273" y="149">B</text><text x="111" y="124" text-anchor="end">C</text></g>
+          </g>
+          <text class="ep-heading" x="208" y="43">Station arrivals</text>
+          <text class="ep-small" x="210" y="66">Site</text><text class="ep-small" x="280" y="66" text-anchor="end">Arc</text><text class="ep-small" x="295" y="66">Signal</text>
+          <g data-receiver="A" transform="translate(0 0)"><path class="ep-grid" d="M208 75H387"/><text x="211" y="97">A</text><text class="q-distance" x="280" y="97" text-anchor="end">50°</text><text class="q-result" x="295" y="97">P + S</text></g>
+          <g data-receiver="B" transform="translate(0 31)"><path class="ep-grid" d="M208 75H387"/><text x="211" y="97">B</text><text class="q-distance" x="280" y="97" text-anchor="end">130°</text><text class="q-result" x="295" y="97">Shadow</text></g>
+          <g data-receiver="C" transform="translate(0 62)"><path class="ep-grid" d="M208 75H387"/><text x="211" y="97">C</text><text class="q-distance" x="280" y="97" text-anchor="end">110°</text><text class="q-result" x="295" y="97">Shadow</text></g>
+          <circle cx="216" cy="181" r="4.5" class="q-quake-key"/><text class="ep-small" x="231" y="186">Earthquake</text>
+          <circle cx="216" cy="206" r="5" class="q-outer"/><text class="ep-small" x="231" y="211">Liquid outer core</text>
+          <path class="q-mantle-key" d="M14 234h23"/><text class="ep-small" x="44" y="239">Mantle paths</text>
+          <path class="q-core-key" d="M208 234h23"/><text class="ep-small" x="238" y="239">P via core</text>
+          <path class="q-p-key" d="M14 260h23"/><text class="ep-small" x="44" y="265">P shadow</text>
+          <path class="q-s-key" d="M208 260h23"/><text class="ep-small" x="238" y="265">Direct S shadow</text>
+        </svg>
+        <p class="trap-readout" aria-live="polite" aria-atomic="true">With the earthquake at 0°, seismograph A (50° away) records P and S waves; B (130° away) records no direct P or S waves, in the shadow zone; C (110° away) records no direct P or S waves, in the shadow zone.</p>
+        <p class="trap-model" id="ep-model-seismic">Stations are fixed. The angle is their shortest surface arc from a shallow earthquake. Paths illustrate refraction at the liquid outer core. The 104° and 140° limits are approximate and depend on source depth and Earth structure. The station panel covers direct mantle waves and core-transmitted P only. Other arrivals, including converted and diffracted waves, can enter a shadow. <a href="https://www.usgs.gov/media/videos/shadow-zone">USGS shadow-zone diagram</a>.</p>
         <dl><div><dt>0° to 104°</dt><dd>Direct P and S waves arrive.</dd></div>
-          <div><dt>104° to 140°</dt><dd>No direct P waves: the core bends them away.</dd></div>
-          <div><dt>Beyond 104°</dt><dd>No S waves at all: they cannot cross a liquid.</dd></div></dl>
+          <div><dt>104° to 140°</dt><dd>The drop in P-wave speed at the outer core refracts the rays, leaving a gap in arrivals.</dd></div>
+          <div><dt>Beyond 104°</dt><dd>Direct S waves end here because shear waves cannot cross the liquid outer core.</dd></div></dl>
       </figure>
     </section>
     <section class="scene" id="a-river-carries-a-mountain" data-chapter="A river carries a mountain" aria-labelledby="title-a-river-carries-a-mountain">
@@ -255,11 +397,47 @@
         <figcaption>The Paraíba do Sul delta, northeast of Rio de Janeiro, in January 1996. The river was in flood, and its brown water carries material from the land into the sea.</figcaption>
         <p class="credit">Space Shuttle Endeavour, STS-72 · January 1996 · STS072-738-019<br>NASA/JSC · <a class="product" href="https://images.nasa.gov/details/sts072-738-019">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>The slow carbon cycle</figcaption>
-        <dl><div><dt>Rock and rain</dt><dd>Weathering releases dissolved ions.</dd></div>
-          <div><dt>River and sea</dt><dd>Dissolved products enter the ocean.</dd></div>
-          <div><dt>Burial and volcanism</dt><dd>Carbon moves into and out of long-lived stores.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Follow two carbon atoms from rock weathering to the sea</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Two carbon atoms from carbon dioxide enter river water as bicarbonate. One can be buried in marine carbonate when the other returns to dissolved carbon dioxide.">
+            <defs><marker id="river-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#f2c581"/></marker></defs>
+            <path d="M8 114 53 60 66 69 90 40 135 88 149 82 177 103 208 114 244 122 263 128 286 143 314 151 391 158V189H8Z" fill="#49473c" stroke="#91846b"/>
+            <path d="m53 60 13 9 24-29 18 20-15-7-8 15-8-1-14 16z" fill="#a6a897"/>
+            <path d="M8 137q53-33 92-21t78 9q50 0 92 29t121 20m-383-15q42-31 92-23t66 7q53-6 101 26t124 17" fill="none" stroke="#81745b"/>
+            <path d="M247 124h145v34l-78-7-28-8-23-15Z" fill="#315568" stroke="#6f9bad"/>
+            <path d="M108 70q3 16 15 19t14 11q3 6 26 9t38 9l43 5" fill="none" stroke="#9ec4d0" stroke-width="3"/>
+            <path d="M244 122q24 5 42 14m-39-12 27 12" fill="none" stroke="#a58d69" stroke-width="2"/>
+            <text x="14" y="188">Upland</text><text x="145" y="188">River</text><text x="386" y="188" text-anchor="end">Seafloor</text>
+            <g data-lab-frame data-reading="In carbonated rain or soil water, weathering one unit of calcium silicate consumes two CO₂ molecules. Both carbon atoms enter solution as bicarbonate.">
+              <text x="12" y="22">Weathering takes up 2 CO₂</text>
+              <g stroke="#abd0d7" stroke-width="2"><path d="m55 30-4 8m17-6-4 8m-18 1-4 8m35-18-4 8"/></g>
+              <circle cx="99" cy="68" r="8" fill="none" stroke="#f2c581" stroke-width="2"/>
+              <path d="M108 68h47" fill="none" stroke="#f2c581" stroke-width="1.5"/>
+              <text x="160" y="73">Calcium silicate</text>
+            </g>
+            <g data-lab-frame hidden data-reading="For each calcium ion released, the river carries two bicarbonate ions. Their two carbon atoms travel dissolved in water, alongside the visible grains of sediment.">
+              <text x="12" y="22">River water carries 2 HCO₃⁻</text>
+              <path d="M140 102q19 9 43 12t50 8" fill="none" stroke="#f2c581" stroke-width="3" marker-end="url(#river-arrow)"/>
+              <path d="M184 110l19-33h27" fill="none" stroke="#f2c581"/>
+              <text x="235" y="81">Dissolved ions</text>
+            </g>
+            <g data-lab-frame hidden data-reading="When calcium carbonate forms, one carbon atom enters the solid and one returns to CO₂ in seawater. If the carbonate is buried, the net result of weathering and burial is one CO₂ stored per unit of calcium silicate.">
+              <text x="12" y="22">Burial retains 1 of the 2 carbon atoms</text>
+              <path d="M284 128q15 2 35 16" fill="none" stroke="#f2c581" stroke-width="2.6" marker-end="url(#river-arrow)"/>
+              <path d="M284 128q25 7 49 4" fill="none" stroke="#f2c581" stroke-width="2" marker-end="url(#river-arrow)"/>
+              <path d="m345 130 11-25" fill="none" stroke="#f2c581"/><text x="281" y="99">1 CO₂ in water</text>
+              <path d="M317 152q26 5 70 6" fill="none" stroke="#f2c581" stroke-width="4"/>
+              <path d="m326 154-22 9h-21" fill="none" stroke="#f2c581"/><text x="276" y="166" text-anchor="end">1 CaCO₃ in sediment</text>
+            </g>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden><legend>Follow the dissolved carbon</legend><button type="button" data-lab-choice>Weathering</button><button type="button" data-lab-choice>Transport</button><button type="button" data-lab-choice>Burial</button></fieldset>
+          <p data-lab-readout>In carbonated rain or soil water, weathering one unit of calcium silicate consumes two CO₂ molecules. Both carbon atoms enter solution as bicarbonate.</p>
+          <noscript><p>The river carries two bicarbonate ions for each calcium ion. When calcium carbonate forms, one carbon atom enters the solid and one returns to CO₂ in seawater.</p></noscript>
+          <p class="lab-model">This example uses the mineral wollastonite (CaSiO₃). Over geological time, tectonics and volcanism can return buried carbon to the atmosphere. <a href="https://gfd.whoi.edu/wp-content/uploads/sites/14/2020/03/143-2019-DCO-WholeEarthCarbon.pdf">Lee et al., equations 11.15–11.19</a> · <a href="https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/">NASA carbon cycle</a></p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="ice-that-keeps-records" data-chapter="Ice that keeps records" aria-labelledby="title-ice-that-keeps-records">
@@ -291,14 +469,52 @@
         <figcaption>The Jack Hills of Western Australia from NASA’s Terra satellite. Zircon grains about 4.4 billion years old, the oldest material on Earth yet dated, came from rock here. The landscape is today’s; the grains are the witnesses.</figcaption>
         <p class="credit">Terra / ASTER · PIA12064<br>NASA/GSFC/METI/ERSDAC/JAROS and U.S./Japan ASTER Science Team · <a class="product" href="https://images.nasa.gov/details/PIA12064">Image record</a></p>
       </figure>
-      <figure class="evidence live" data-deep-time>
+      <figure class="evidence live earth-plate" data-deep-time>
         <figcaption>Earth’s history as one day</figcaption>
         <div class="controls" hidden>
           <div class="trap-control"><label for="deep-time-moment">Moment in Earth’s history</label><input id="deep-time-moment" name="moment" type="range" min="0" max="4.6" step="0.01" value="0.2" aria-valuetext="4.4 billion years ago"><span class="trap-value" data-value="moment" aria-hidden="true">01:02</span></div>
+          <div class="ep-jump"><label for="time-event">Jump to a milestone</label>
+            <select class="d-events" id="time-event">
+              <option value="" disabled>Between milestones</option>
+              <option value="0" selected>Oldest zircons</option>
+              <option value="1">Great Oxidation</option>
+              <option value="2">Snowball Earth</option>
+              <option value="3">Cretaceous hothouse</option>
+              <option value="4">Our species</option>
+            </select>
+          </div>
         </div>
-        <svg viewBox="0 0 400 172" role="img" aria-label="A 24-hour clock and a bar with Earth’s history on it. 4.4 billion years ago is 01:02 on Earth’s 24-hour day. Nearest marked moment: the oldest zircons, about 4.4 billion years ago, at 01:02."><circle cx="70" cy="86" r="62" fill="#1c2430"/><path d="M70.0 34.0L70.0 26.0M84.5 31.9L85.5 28.0M98.0 37.5L100.0 34.0M109.6 46.4L112.4 43.6M118.5 58.0L122.0 56.0M124.1 71.5L128.0 70.5M122.0 86.0L130.0 86.0M124.1 100.5L128.0 101.5M118.5 114.0L122.0 116.0M109.6 125.6L112.4 128.4M98.0 134.5L100.0 138.0M84.5 140.1L85.5 144.0M70.0 138.0L70.0 146.0M55.5 140.1L54.5 144.0M42.0 134.5L40.0 138.0M30.4 125.6L27.6 128.4M21.5 114.0L18.0 116.0M15.9 100.5L12.0 101.5M18.0 86.0L10.0 86.0M15.9 71.5L12.0 70.5M21.5 58.0L18.0 56.0M30.4 46.4L27.6 43.6M42.0 37.5L40.0 34.0M55.5 31.9L54.5 28.0" stroke="#958e82" stroke-width="1.5"/><text x="70" y="47" text-anchor="middle">0</text><text x="112" y="90" text-anchor="end">6</text><text x="70" y="133" text-anchor="middle">12</text><text x="28" y="90">18</text><line class="d-hand" x1="70" y1="86" x2="76.5" y2="62.9" stroke="#e1ad66" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="86" r="4" fill="#e1ad66"/><path d="M150 70H388" stroke="#3a4350" stroke-width="10"/><path class="d-tick" d="M160.3 58v24" stroke="#e1ad66" stroke-width="3"/><path class="d-tick" d="M263.8 58v24" stroke="#958e82" stroke-width="1.5"/><path class="d-tick" d="M351.8 58v24" stroke="#958e82" stroke-width="1.5"/><path class="d-tick" d="M382.8 58v24" stroke="#958e82" stroke-width="1.5"/><path class="d-tick" d="M388 58v24" stroke="#958e82" stroke-width="1.5"/><path class="d-marker" d="M160.3 50v40" stroke="#f0ece5" stroke-width="2"/><text class="d-time" x="170" y="44" text-anchor="middle">01:02</text><text x="150" y="106">Earth forms</text><text x="388" y="106" text-anchor="end">today</text></svg>
-        <p class="trap-readout" aria-live="polite">4.4 billion years ago is 01:02 on Earth’s 24-hour day. Nearest marked moment: the oldest zircons, about 4.4 billion years ago, at 01:02.</p>
-        <p class="trap-model">Model: Earth’s 4.6 billion years scaled onto one day, clock time = 24 h × (4.6 − age in billions of years) ÷ 4.6. The ticks are the moments in the list below; the brightest is the one nearest the chosen moment.</p>
+        <svg aria-describedby="ep-model-deep-time" class="earth-drawing" viewBox="0 0 400 275" role="img" aria-label="A 24-hour clock and a bar with Earth’s history on it. 4.4 billion years ago is 01:02 on Earth’s 24-hour day. Nearest marked moment: the oldest zircons, about 4.4 billion years ago, at 01:02.">
+          <text class="ep-heading" x="12" y="18">One rotation = 4.6 billion years</text>
+          <g transform="translate(0 10)">
+            <circle cx="70" cy="86" r="60" class="d-face"/>
+            <path d="M70.0 34.0L70.0 26.0M84.5 31.9L85.5 28.0M98.0 37.5L100.0 34.0M109.6 46.4L112.4 43.6M118.5 58.0L122.0 56.0M124.1 71.5L128.0 70.5M122.0 86.0L130.0 86.0M124.1 100.5L128.0 101.5M118.5 114.0L122.0 116.0M109.6 125.6L112.4 128.4M98.0 134.5L100.0 138.0M84.5 140.1L85.5 144.0M70.0 138.0L70.0 146.0M55.5 140.1L54.5 144.0M42.0 134.5L40.0 138.0M30.4 125.6L27.6 128.4M21.5 114.0L18.0 116.0M15.9 100.5L12.0 101.5M18.0 86.0L10.0 86.0M15.9 71.5L12.0 70.5M21.5 58.0L18.0 56.0M30.4 46.4L27.6 43.6M42.0 37.5L40.0 34.0M55.5 31.9L54.5 28.0" class="d-dial-ticks"/>
+            <g class="ep-scale" text-anchor="middle"><text x="70" y="48">0</text><text x="108" y="91">6</text><text x="70" y="131">12</text><text x="33" y="91">18</text></g>
+            <line class="d-hand" x1="70" y1="86" x2="76.5" y2="62.9"/>
+            <circle cx="70" cy="86" r="4" class="ep-point"/>
+          </g>
+          <g transform="translate(0 16)">
+            <path class="ep-grid" d="M150 70H388" stroke-width="8"/>
+            <path class="d-tick" d="M160.3 58v24" stroke="#e1ad66" stroke-width="3"/>
+            <path class="d-tick" d="M263.8 58v24" stroke="#958e82" stroke-width="1.5"/>
+            <path class="d-tick" d="M351.8 58v24" stroke="#958e82" stroke-width="1.5"/>
+            <path class="d-tick" d="M382.8 58v24" stroke="#958e82" stroke-width="1.5"/>
+            <path class="d-tick" d="M388 58v24" stroke="#958e82" stroke-width="1.5"/>
+            <path class="d-marker ep-axis" d="M160.3 50v40"/>
+            <text class="d-time ep-number" x="170" y="44" text-anchor="middle">01:02</text>
+            <text class="ep-small" x="150" y="108">Earth forms</text><text class="ep-small" x="387" y="108" text-anchor="end">Today</text>
+          </g>
+          <path class="ep-grid" d="M15 164H385"/>
+          <text class="ep-heading" x="12" y="188">The final minute, enlarged</text>
+          <text class="ep-small" x="12" y="212">Our species appears about 6 seconds before midnight.</text>
+          <path class="ep-axis" d="M26 235H374"/>
+          <path class="ep-grid" d="M26 229v12 M84 229v12 M142 229v12 M200 229v12 M258 229v12 M316 229v12 M374 229v12"/>
+          <path class="d-human" d="M341.3 225v20"/>
+          <circle class="ep-point d-last-point" cx="341.3" cy="235" r="4" visibility="hidden"/>
+          <text class="ep-scale" x="26" y="263">23:59:00</text><text class="ep-scale" x="200" y="263" text-anchor="middle">23:59:30</text><text class="ep-scale" x="374" y="263" text-anchor="end">24:00:00</text>
+        </svg>
+        <p class="trap-readout" aria-live="polite" aria-atomic="true">4.4 billion years ago is 01:02 on Earth’s 24-hour day. Nearest marked moment: the oldest zircons, about 4.4 billion years ago, at 01:02.</p>
+        <p class="trap-model" id="ep-model-deep-time">The day uses a rounded Earth age of 4.6 billion years. Each clock minute spans about 3.2 million years. The five ticks mark the dated milestones. Their clock readings show scale and inherit the uncertainty of those ages. <a href="https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens">Smithsonian on the age of our species</a>.</p>
         <dl><div><dt>01:02</dt><dd>Oldest zircons, about 4.4 billion years ago.</dd></div>
           <div><dt>11:28</dt><dd>Great Oxidation, about 2.4 billion years ago.</dd></div>
           <div><dt>20:20</dt><dd>Snowball Earth, about 700 million years ago.</dd></div>
@@ -320,12 +536,12 @@
         <figcaption>A stromatolite about 2.7 billion years old from the Tumbiana Formation, Western Australia, with a US penny for scale. Its fine layers formed in an ancient lake, a record of microbial life from before the Great Oxidation Event.</figcaption>
         <p class="credit">Tumbiana Formation sample · PIA24240<br>NASA/JPL-Caltech · <a class="product" href="https://images.nasa.gov/details/PIA24240">Image record</a></p>
       </figure>
-      <figure class="evidence live" data-oxygen>
+      <figure class="evidence live earth-plate" data-oxygen>
         <figcaption>Four billion years of atmospheric oxygen</figcaption>
         <div class="oxygen-plot">
           <svg viewBox="-14 0 400 285" role="img" aria-labelledby="oxygen-title" aria-describedby="oxygen-desc oxygen-readout">
             <title id="oxygen-title">Atmospheric oxygen and banded iron through time</title>
-            <desc id="oxygen-desc">Oxygen is shown relative to today on a logarithmic scale. Downward arrows mark an upper limit, a bounded band shows the debated range, and the open circle marks today’s reference level. The cursor marks the same age on the oxygen chart and the striped banded-iron track.</desc>
+            <desc id="oxygen-desc">Oxygen is shown relative to today on a logarithmic scale. Downward arrows mark an upper limit, a bounded band shows the debated range, and the open circle marks today’s reference level. The cursor marks the same age on the oxygen chart and the striped banded-iron track. A brace spans the estimated range at the cursor. An outlined square marks an overlap with the iron record.</desc>
             <defs>
               <pattern id="iron-layers" width="12" height="6" patternUnits="userSpaceOnUse">
                 <rect width="12" height="6" class="iron-bed"/>
@@ -348,7 +564,7 @@
             <path class="oxygen-arrows" d="M78 164v13m-3.5-4 3.5 4 3.5-4 M118 164v13m-3.5-4 3.5 4 3.5-4 M158 164v13m-3.5-4 3.5 4 3.5-4"/>
             <rect class="oxygen-band" x="185.6" y="72" width="150.7" height="46"/>
             <path class="oxygen-edge" d="M185.6 72H336.3 M185.6 118H336.3"/>
-            <path class="oxygen-near" d="M336.3 49H380"/>
+            <path class="oxygen-near" d="M336.3 42v-4 M336.3 42H377"/>
             <circle class="oxygen-today" cx="380" cy="49" r="3.5"/>
 
             <text class="oxygen-heading" x="0" y="197">Banded iron deposits</text>
@@ -370,6 +586,8 @@
             <g class="o-marker" transform="translate(218 0)" aria-hidden="true">
               <path class="oxygen-guide" d="M0 44V176 M0 220V238"/>
               <path class="oxygen-pointer" d="M-3.5 183h7L0 177z"/>
+              <path class="o-interval" d="M-4 72H4 M0 72V118 M-4 118H4"/>
+              <rect class="o-iron" x="-3" y="222" width="6" height="14" visibility="visible"/>
             </g>
             <text class="oxygen-note" x="61" y="157">Upper limit</text>
             <text class="oxygen-note" x="261" y="90" text-anchor="middle">Estimated range</text>
@@ -388,10 +606,10 @@
           <dl>
             <div data-band="archean"><dt>Before the Great Oxidation</dt><dd>Until about 2.4 billion years ago, oxygen stayed mostly below 0.001% of today’s level.</dd></div>
             <div data-band="proterozoic" aria-current="true"><dt>After the Great Oxidation</dt><dd>Estimates span 0.1% to 10% of today’s level, a hundredfold range.</dd></div>
-            <div data-band="phanerozoic"><dt>The last 540 million years</dt><dd>Oxygen rose toward modern levels. The 100% reference is today’s atmosphere, with about 21% oxygen by volume.</dd></div>
+            <div data-band="phanerozoic"><dt>The last 540 million years</dt><dd>Oxygen rose toward modern levels and fluctuated. The 100% reference is today’s atmosphere, with about 21% oxygen by volume.</dd></div>
           </dl>
         </div>
-        <p class="trap-model">The bands summarize published oxygen estimates for broad intervals. Each grid step up is a tenfold increase. The two striped windows show when banded iron accumulated. Dates are approximate.</p>
+        <p class="trap-model">The bands summarize published oxygen estimates for broad intervals. Each grid step up is a tenfold increase. The cursor brackets the estimated range or points down from an upper limit. The square appears where its date crosses a striped iron window. The youngest interval is qualitative. Only today has a plotted reference point. <a href="https://pubmed.ncbi.nlm.nih.gov/28378894/">Laakso and Schrag’s reconstruction</a>.</p>
       </figure>
     </section>
     <section class="scene" id="snowball-earth" data-chapter="Snowball Earth" aria-labelledby="title-snowball-earth">
@@ -511,12 +729,33 @@
         <figcaption>Atolls of the Maldives in the Indian Ocean, from the space station in January 2010: reefs in warm, shallow water. A present-day analogue for the shallow seas that spread across Cretaceous continents.</figcaption>
         <p class="credit">ISS Expedition 22 · 12 January 2010 · ISS022-E-024557 · cropped to remove the frame label<br>NASA/JSC · <a class="product" href="https://images.nasa.gov/details/iss022e024557">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Warming for each doubling of carbon dioxide</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Warming bars for two carbon dioxide levels. A text explanation follows."><path d="M60 150H360" stroke="#958e82"/><rect x="110" y="102.0" width="60" height="48.0" fill="#e1ad66"/><path d="M140 110.0V86.0" stroke="#f0ece5" stroke-width="2"/><text x="106" y="166">560 ppm</text><rect x="250" y="54.0" width="60" height="96.0" fill="#e1ad66"/><path d="M280 70.0V22.0" stroke="#f0ece5" stroke-width="2"/><text x="246" y="166">1,120 ppm</text></svg><dl><div><dt>Pre-industrial, 280 ppm</dt><dd>The baseline.</dd></div>
-          <div><dt>560 ppm, one doubling</dt><dd>About +3 °C (likely 2.5 to 4 °C).</dd></div>
-          <div><dt>1,120 ppm, two doublings</dt><dd>About +6 °C (likely 5 to 8 °C).</dd></div></dl>
-        <p class="model">Model: equilibrium warming = 3 °C per doubling, likely 2.5 to 4 °C (IPCC AR6). Not a simulation of the Cretaceous, whose geography and ocean also differed. Interactive version to follow.</p>
+      <figure class="evidence live" data-hothouse>
+        <figcaption>What does doubling CO₂ do to temperature?</figcaption>
+        <div class="controls" hidden>
+          <div class="trap-control"><label for="hothouse-co2">Carbon dioxide</label><input id="hothouse-co2" name="co2" type="range" min="280" max="2000" step="10" value="1120" aria-valuetext="1,120 parts per million"><span class="trap-value" data-value="co2" aria-hidden="true">1,120 ppm</span></div>
+        </div>
+        <svg viewBox="0 0 400 207" role="img" aria-label="Equilibrium warming against carbon dioxide. At 1,120 ppm, equilibrium warming is 6.0 °C (5.0 to 8.0 °C). The global mean reaches 19.5 °C (18.5 to 21.5 °C). The separate fossil-leaf estimate marks 840 ppm.">
+          <text x="44" y="19">Equilibrium warming (°C)</text><text x="385" y="19" text-anchor="end">CO₂ (ppm)</text>
+          <path d="M44 33H384M44 73H384M44 113H384" fill="none" stroke="#475052" stroke-dasharray="3 4"/>
+          <path d="M44 33V153H384m-284.7 0v5M210 153v5M384 153v5" fill="none" stroke="#879190"/>
+          <g text-anchor="end"><text x="28" y="157">0</text><text x="28" y="117">4</text><text x="28" y="77">8</text><text x="28" y="37">12</text></g>
+          <path data-co2-band d="M44,153 L51.9,145.3 L59.8,138.5 L67.7,132.4 L75.6,126.9 L83.5,121.9 L91.4,117.3 L99.3,113 L107.3,109 L115.2,105.3 L123.1,101.8 L131,98.5 L138.9,95.4 L146.8,92.4 L154.7,89.6 L162.6,86.9 L170.5,84.4 L178.4,81.9 L186.3,79.5 L194.2,77.3 L202.1,75.1 L210,73 L218,71 L225.9,69 L233.8,67.1 L241.7,65.3 L249.6,63.5 L257.5,61.8 L265.4,60.1 L273.3,58.5 L281.2,56.9 L289.1,55.4 L297,53.9 L304.9,52.4 L312.8,51 L320.7,49.6 L328.7,48.2 L336.6,46.9 L344.5,45.6 L352.4,44.4 L360.3,43.1 L368.2,41.9 L376.1,40.7 L384,39.5 L384,82.1 L376.1,82.8 L368.2,83.6 L360.3,84.3 L352.4,85.1 L344.5,85.9 L336.6,86.7 L328.7,87.5 L320.7,88.4 L312.8,89.2 L304.9,90.1 L297,91 L289.1,92 L281.2,92.9 L273.3,93.9 L265.4,95 L257.5,96 L249.6,97.1 L241.7,98.2 L233.8,99.3 L225.9,100.5 L218,101.7 L210,103 L202.1,104.3 L194.2,105.7 L186.3,107.1 L178.4,108.6 L170.5,110.1 L162.6,111.7 L154.7,113.4 L146.8,115.1 L138.9,117 L131,118.9 L123.1,121 L115.2,123.2 L107.3,125.5 L99.3,128 L91.4,130.7 L83.5,133.6 L75.6,136.7 L67.7,140.1 L59.8,143.9 L51.9,148.2 L44,153 Z" fill="#8c683c" fill-opacity=".65"/>
+          <path data-co2-centre d="M44,153 L51.9,147.2 L59.8,142.1 L67.7,137.6 L75.6,133.4 L83.5,129.7 L91.4,126.2 L99.3,123 L107.3,120 L115.2,117.2 L123.1,114.6 L131,112.1 L138.9,109.8 L146.8,107.6 L154.7,105.5 L162.6,103.4 L170.5,101.5 L178.4,99.7 L186.3,97.9 L194.2,96.2 L202.1,94.6 L210,93 L218,91.5 L225.9,90 L233.8,88.6 L241.7,87.2 L249.6,85.9 L257.5,84.6 L265.4,83.3 L273.3,82.1 L281.2,80.9 L289.1,79.8 L297,78.7 L304.9,77.6 L312.8,76.5 L320.7,75.5 L328.7,74.4 L336.6,73.4 L344.5,72.5 L352.4,71.5 L360.3,70.6 L368.2,69.7 L376.1,68.8 L384,67.9" stroke="#f0bf79" stroke-width="2.7" fill="none"/>
+          <path data-co2-cursor d="M210 33V153" stroke="#c6c5b8" stroke-dasharray="2 3" fill="none"/>
+          <path data-co2-interval d="M210 103V73" stroke="#f9ddb0" stroke-width="2.5" fill="none"/>
+          <circle data-co2-dot cx="210" cy="93" r="4.5" fill="#fff0c9" stroke="#34291d" stroke-width="1.5"/>
+          <g text-anchor="middle"><text x="44" y="173">280</text><text x="99.3" y="173">560</text><text x="210" y="173">1,120</text></g><text x="385" y="173" text-anchor="end">2,000</text>
+          <path d="M94 191h93.7M94 187v8m93.7-8v8" fill="none" stroke="#93c6d6" stroke-width="1.7"/>
+          <path d="m154.7 185 6 6-6 6-6-6Z" fill="#a4d7e4"/>
+          <text x="202" y="196">Fossil-leaf CO₂</text>
+        </svg>
+        <p class="trap-readout" aria-live="polite">At 1,120 ppm, equilibrium warming is 6.0 °C (5.0 to 8.0 °C). The global mean reaches 19.5 °C (18.5 to 21.5 °C).</p>
+        <p class="trap-model">The gold curve uses 3 °C × log₂(CO₂ / 280 ppm). Its band uses the IPCC likely sensitivity of 2.5 to 4 °C per doubling. The reference mean of 13.5 °C comes from the Copernicus 1850–1900 estimate. The calculation omits Cretaceous geography and ocean circulation. <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/">IPCC AR6, table 7.13</a> · <a href="https://climate.copernicus.eu/global-climate-highlights-2024">Copernicus temperature reference</a></p>
+        <dl>
+          <div><dt>One doubling</dt><dd>From 280 to 560 ppm, the central estimate warms by 3 °C. From 560 to 1,120 ppm, it warms by another 3 °C.</dd></div>
+          <div><dt>The fossil leaves</dt><dd>The blue mark shows a peak estimate of 840 ppm near 100 million years ago. Its horizontal line spans the study’s 95% interval, about 530 to 1,010 ppm. <a href="https://nottingham-repository.worktribe.com/OutputFile/935537">Richey et al. (2018)</a></dd></div>
+          <div><dt>The ancient climate</dt><dd>1,120 ppm was an input to a separate Cretaceous climate simulation. The gold curve isolates CO₂ sensitivity under modern reference conditions. <a href="https://cp.copernicus.org/articles/16/953/2020/">Laugié et al. (2020)</a></dd></div>
+        </dl>
       </figure>
     </section>
     <section class="scene" id="life-joins-the-exchange" data-chapter="Life joins the exchange" aria-labelledby="title-life-joins-the-exchange">
@@ -533,11 +772,49 @@
         <figcaption>The Ucayali River winding through lowland Amazon rainforest in central Peru. The dark green is forest canopy, leaves that draw carbon dioxide from the air.</figcaption>
         <p class="credit">ISS Expedition 74 · 15 April 2026 · iss074e0492148<br>NASA/Jessica Meir · <a class="product" href="https://images.nasa.gov/details/iss074e0492148">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Where a carbon atom can go</figcaption>
-        <dl><div><dt>Photosynthesis</dt><dd>Carbon enters living tissue.</dd></div>
-          <div><dt>Respiration and decay</dt><dd>Carbon returns to air and water.</dd></div>
-          <div><dt>Burial</dt><dd>A fraction enters slower reservoirs.</dd></div></dl>
+      <figure class="evidence chapter-lab" data-chapter-lab>
+        <figcaption>Where does the carbon in a leaf go?</figcaption>
+        <div class="lab-plate">
+          <svg viewBox="0 0 400 200" role="img" aria-label="Follow six carbon atoms in a leaf. Photosynthesis takes six molecules of carbon dioxide from the air to make one glucose molecule.">
+            <defs>
+              <g id="leaf-carbon"><circle r="4" fill="#f2c581" stroke="#221c19" stroke-width="1.2"/></g>
+              <g id="leaf-six"><use href="#leaf-carbon" x="-12" y="-6"/><use href="#leaf-carbon" y="-6"/><use href="#leaf-carbon" x="12" y="-6"/><use href="#leaf-carbon" x="-12" y="6"/><use href="#leaf-carbon" y="6"/><use href="#leaf-carbon" x="12" y="6"/></g>
+              <marker id="leaf-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#f2c581"/></marker>
+            </defs>
+            <path d="M9 142q51-6 101 0t92-1q35 0 60-8t57 1q45 7 72-1v59H9Z" fill="#383c30" stroke="#77806b"/>
+            <path d="M9 155q52-6 98 0t98-1q44-2 65-7t55 0q40 4 66 0m-382 20q51-5 102 1t94-1q41-2 64-7t55 0q41 4 67-1m-382 22q51-4 103 1t94-2q40-2 68-7t55-1q33 3 62 0" fill="none" stroke="#736e59"/>
+            <path d="M121 142q-4-27-1-47t-4-42m4 62q29-10 47-39m-46 24q-17-6-31-23m32 51q-15-2-34-15" fill="none" stroke="#94a078" stroke-width="3"/>
+            <g fill="#486958" stroke="#9fb595">
+              <path d="M118 85Q87 76 94 43q28 7 24 42ZM128 103q3-37 45-44-4 34-45 44ZM104 92q-33 1-45-30 34-2 45 30ZM104 122q-28 5-48-20 31-5 48 20Z"/>
+            </g>
+            <path d="m117 82-18-30m31 48 35-33m-62 24L68 68m35 52-39-14" stroke="#b0bba0" fill="none"/>
+            <path d="M121 141q-5 12-21 20m21-20q5 13 22 17m-23-17q5 14 1 26" fill="none" stroke="#af9979" stroke-width="1.8"/>
+            <g data-lab-frame data-reading="A leaf uses light to fix six CO₂ molecules into one glucose molecule in the net photosynthesis equation. All six carbon atoms are now in organic matter.">
+              <text x="12" y="22">Photosynthesis takes up 6 CO₂</text>
+              <path d="M242 51q-31-5-58 23" stroke="#f2c581" stroke-width="2.5" fill="none" marker-end="url(#leaf-arrow)"/>
+              <use href="#leaf-six" x="152" y="78"/><text x="247" y="55">CO₂ in air</text>
+              <text x="183" y="114">6 carbon atoms in sugar</text>
+            </g>
+            <g data-lab-frame hidden data-reading="If the plant or a decomposer fully respires one glucose molecule with oxygen, all six carbon atoms return as six CO₂ molecules. Respiration releases energy the organism can use.">
+              <text x="12" y="22">Respiration releases 6 CO₂</text>
+              <path d="M178 86q29-24 59-26" fill="none" stroke="#f2c581" stroke-width="2.5" marker-end="url(#leaf-arrow)"/>
+              <use href="#leaf-six" x="261" y="55"/><text x="226" y="92">6 CO₂ molecules</text>
+              <text x="222" y="117">return to the air</text>
+            </g>
+            <g data-lab-frame hidden data-reading="If these six carbon atoms escape decay and are buried, none is released as CO₂ at burial. Only a fraction of plant matter takes this route. Its carbon can remain in sediments for millions of years.">
+              <text x="12" y="22">Burial keeps organic carbon in sediment</text>
+              <path d="M173 85q53 14 64 42t35 32" fill="none" stroke="#f2c581" stroke-dasharray="4 3" stroke-width="2.5" marker-end="url(#leaf-arrow)"/>
+              <use href="#leaf-six" x="296" y="167"/><text x="220" y="94">6 carbon atoms</text><text x="234" y="115">preserved</text>
+            </g>
+            <use href="#leaf-carbon" x="19" y="185"/><text x="30" y="189">1 carbon atom</text>
+          </svg>
+        </div>
+        <div class="lab-notes">
+          <fieldset class="lab-controls" hidden><legend>Trace the carbon</legend><button type="button" data-lab-choice>Photosynthesis</button><button type="button" data-lab-choice>Respiration</button><button type="button" data-lab-choice>Burial</button></fieldset>
+          <p data-lab-readout>A leaf uses light to fix six CO₂ molecules into one glucose molecule in the net photosynthesis equation. All six carbon atoms are now in organic matter.</p>
+          <noscript><p>Complete respiration of that glucose returns six CO₂ molecules. If organic matter escapes decay and is buried, its carbon can stay in sediment for millions of years.</p></noscript>
+          <p class="lab-model">Each gold dot follows one carbon atom. Respiration and burial show alternative fates for the same six atoms. <a href="https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/">NASA fast and slow carbon cycles</a></p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="lights-at-night" data-chapter="Lights at night" aria-labelledby="title-lights-at-night">
@@ -569,15 +846,38 @@
         <figcaption>Sunglint on the South Pacific beneath bright clouds, photographed from Space Shuttle Columbia in 1996. Cloud tops send sunlight back to space; the dark ocean absorbs most of what reaches it.</figcaption>
         <p class="credit">Space Shuttle Columbia, STS-80 · November and December 1996 · STS080-759-075<br>NASA/JSC · <a class="product" href="https://images.nasa.gov/details/sts080-759-075">Image record</a></p>
       </figure>
-      <figure class="evidence live" data-heat>
+      <figure class="evidence live earth-plate" data-heat>
         <figcaption>Sunlight in, heat out</figcaption>
         <div class="controls" hidden>
           <div class="trap-control"><label for="heat-albedo">Reflectivity (albedo)</label><input id="heat-albedo" name="albedo" type="range" min="0.1" max="0.7" step="0.01" value="0.3" aria-valuetext="30% of sunlight reflected"><span class="trap-value" data-value="albedo" aria-hidden="true">30%</span></div>
           <div class="trap-control"><label for="heat-epsilon">Greenhouse strength</label><input id="heat-epsilon" name="epsilon" type="range" min="0" max="1" step="0.01" value="0.78" aria-valuetext="0.78"><span class="trap-value" data-value="epsilon" aria-hidden="true">0.78</span></div>
         </div>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Incoming sunlight, the reflected share, the greenhouse layer and the surface temperature. Reflecting 30% of sunlight, Earth absorbs 238 W/m² averaged over the globe; with a greenhouse strength of 0.78 the surface averages about 15 °C."><rect class="h-band" x="196" y="50" width="144" height="14" fill="#9fb3c8" opacity="0.5"/><path d="M40 20l90 110" class="ray"/><path class="h-reflected" d="M130 130l60-90" stroke="#c9c2b6" stroke-width="4" fill="none"/><path d="M230 130l30-110" stroke="#b5533c" stroke-width="3" fill="none"/><path class="h-back" d="M212 64v64" stroke="#b5533c" stroke-width="4.7" fill="none"/><path d="M20 140H340" stroke="#3f6f8f" stroke-width="12"/><rect x="362" y="20" width="12" height="110" fill="#1c2430"/><rect class="h-mercury" x="362" y="55.4" width="12" height="74.6" fill="#d9654b"/><circle cx="368" cy="138" r="9" fill="#d9654b"/><text x="24" y="16">sunlight in</text><text class="h-reflected-label" x="150" y="36">30% reflected</text><text x="266" y="24">heat out</text><text class="h-band-label" x="256" y="84">greenhouse 0.78</text><text class="h-back-label" x="206" y="112" text-anchor="end">back</text><text class="h-temp" x="368" y="166" text-anchor="middle">15 °C</text></svg>
-        <p class="trap-readout" aria-live="polite">Reflecting 30% of sunlight, Earth absorbs 238 W/m² averaged over the globe; with a greenhouse strength of 0.78 the surface averages about 15 °C.</p>
-        <p class="trap-model">Model: single-layer energy balance, T = [S(1 − α) ÷ 4σ(1 − ε/2)]^¼, with S = 1,361 W/m², α the share of sunlight reflected and ε the share of outgoing heat the air absorbs, half of which it sends back down. Real climate adds clouds, oceans and feedbacks; this shows the balance alone.</p>
+        <svg aria-describedby="ep-model-heat" class="earth-drawing" viewBox="0 0 400 281" role="img" aria-label="Global radiation budget in watts per square metre. Of 340 incoming, 102 is reflected and 238 escapes as infrared. The surface emits 390 and the air returns 152. Model surface temperature 15 °C.">
+          <text class="ep-heading" x="12" y="22">At the top of the atmosphere</text>
+          <text class="ep-small" x="384" y="44" text-anchor="end">W/m²</text>
+          <g class="ep-small"><text x="12" y="69">Sunlight in</text><text x="12" y="99">Reflected light</text><text x="12" y="129">Heat to space</text></g>
+          <g class="h-tracks"><path d="M150 63h170 M150 93h170 M150 123h170"/></g>
+          <rect class="h-solar" x="150" y="59" width="170" height="8"/>
+          <rect class="h-reflected" x="150" y="89" width="51" height="8"/>
+          <rect class="h-escaping" x="150" y="119" width="119" height="8"/>
+          <g class="ep-number" text-anchor="end"><text x="384" y="69">340</text><text data-flux="reflected" x="384" y="99">102</text><text data-flux="escaping" x="384" y="129">238</text></g>
+          <path class="ep-grid" d="M12 149H388"/>
+          <text class="ep-heading" x="12" y="175">Infrared at the surface</text>
+          <text class="ep-small" x="12" y="200">Surface emits</text><text class="ep-small" x="160" y="200">Air returns</text>
+          <g class="h-up"><path d="M21 243V217"/><path d="m15 224 6-8 6 8"/></g>
+          <g class="h-back"><path d="M169 216v26"/><path d="m163 235 6 8 6-8"/></g>
+          <text class="ep-number" data-flux="emitted" x="39" y="237">390</text>
+          <text class="ep-number" data-flux="returned" x="187" y="237">152</text>
+          <text class="ep-small" x="12" y="267">Flux in W/m²</text>
+          <g transform="translate(273 151) scale(.68)">
+            <rect class="h-tube" x="92" y="20" width="12" height="110" rx="5"/>
+            <rect class="h-mercury" x="92" y="55.4" width="12" height="74.6"/>
+            <circle class="h-bulb" cx="98" cy="137" r="10"/>
+          </g>
+          <text class="ep-number h-temp" x="341" y="270" text-anchor="middle">15 °C</text>
+        </svg>
+        <p class="trap-readout" aria-live="polite" aria-atomic="true">Reflecting 30% of sunlight, Earth absorbs 238 W/m² averaged over the globe; with a greenhouse strength of 0.78 the surface averages about 15 °C.</p>
+        <p class="trap-model" id="ep-model-heat">At equilibrium, incoming sunlight equals reflected light plus escaping infrared. At the surface, emitted infrared equals absorbed sunlight plus infrared returned by the air. Fluxes are global means rounded separately. One infrared-absorbing layer radiates equally upward and downward. Its strength is the fraction of surface infrared it absorbs. Clouds, convection and ocean heat storage are outside the model. <a href="https://courses.ems.psu.edu/meteo469/node/198">Penn State’s one-layer energy balance</a>.</p>
         <dl><div><dt>With greenhouse gases</dt><dd>Reflectivity 0.30, greenhouse strength 0.78: about 15 °C.</dd></div>
           <div><dt>Without them</dt><dd>Same reflectivity, no greenhouse: about −19 °C.</dd></div>
           <div><dt>Sunlight</dt><dd>1,361 W/m² at Earth’s distance, spread over a spinning globe.</dd></div></dl>
