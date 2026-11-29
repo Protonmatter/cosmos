@@ -61,6 +61,19 @@ Every chapter of the Mercury story has its own photograph (`STORY-009`), at leas
 | artemis-spa-terminator | Artemis II crew photograph art002e009283 · 6 April 2026 · eastern edge of the South Pole-Aitken basin with the terminator at the top | NASA | 5568 × 3712 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/art002e009283) |
 | mercury-north-pole | MESSENGER / MDIS · global mosaic, orthographic projection centred on the north pole, 0° longitude down; the black centre is a coverage gap · PIA15190 | NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | 2147 × 2147 | 720 × 720, 1440 × 1440, 2147 × 2147 | [Product record](https://science.nasa.gov/photojournal/mercury-globe-north-pole/) |
 
+## Venus story photographs
+
+Every chapter of the Venus story has its own photograph (`STORY-009`). Chapters 1 (Mariner 10, `venus-clouds`) and 3 (Maat Mons, `maat-mons`) keep the plates listed above. Chapter 8 used to repeat chapter 1's Mariner 10 frame, and chapter 2 showed the same Magellan globe as the Venus portrait (dHash distance 8); both now have their own. No Parker Solar Probe WISPR view of the night-side surface reaches 2,000 pixels (the largest NASA release is 1920 × 1080), so chapter 4 shows the Magellan view of the Venera 8 landing site instead; its Cyrillic label is part of NASA's product and marks the site the chapter is about.
+
+| Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
+| --- | --- | --- | --- | --- | --- |
+| venus-north-globe | Magellan · first-cycle radar mosaics on a computer-simulated globe, northern hemisphere · PIA00271 | NASA/JPL | 4096 × 4096 | 720 × 720, 1440 × 1440, 2560 × 2560 | [Product record](https://images.nasa.gov/details/PIA00271) |
+| venera8-site | Magellan · radar mosaic of 24 orbits of the Navka region, about 400 km across, with the approximate Venera 8 landing site marked in the product · PIA00460 | NASA/JPL | 8192 × 7168 | 720 × 630, 1440 × 1260, 2560 × 2240 | [Product record](https://images.nasa.gov/details/PIA00460) |
+| imdr-look-directions | Magellan · the Imdr region from the first and second mapping cycles, the spacecraft rotated 180 degrees between them · PIA00260 | NASA/JPL | 2558 × 4190 | 720 × 1179, 1440 × 2359, 2558 × 4190 | [Product record](https://images.nasa.gov/details/PIA00260) |
+| artemis-earth-venus | Artemis II crew photograph art002e000192 · 2 April 2026, after translunar injection · Earth lit by moonlight, Venus atop the zodiacal light | NASA | 5568 × 3712 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/art002e000192) |
+| alpha-regio | Magellan · radar and altimetry, simulated perspective of Alpha Regio with vertical exaggeration · PIA00481 | NASA/JPL | 5000 × 4000 | 720 × 576, 1440 × 1152, 2560 × 2048 | [Product record](https://images.nasa.gov/details/PIA00481) |
+| moon-venus-2026 | Photograph NHQ202605180001 · 18 May 2026 · Moon and Venus in conjunction, from the Mary W. Jackson NASA Headquarters Building, Washington | NASA/Bill Ingalls | 7589 × 5059 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/NHQ202605180001) |
+
 ## Reuse and review
 
 NASA-hosted products may carry partner or third-party rights. Follow each linked record for credits and product-specific terms before preparing an institutional exhibition or redistributing an archive master. The JWST records identify NASA, ESA, CSA, STScI and individual processors. Legacy rows with a repository record still need the exact archive product confirmed. [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/)
