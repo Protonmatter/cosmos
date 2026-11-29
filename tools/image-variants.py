@@ -66,8 +66,15 @@ def to_srgb(image):
     name = ImageCms.getProfileDescription(source).strip()
     if 'srgb' in name.lower():
         return image, f'profile {name}'
-    rgb = image.convert('RGB')
-    converted = ImageCms.profileToProfile(rgb, source, ImageCms.createProfile('sRGB'),
+    # The profile describes the pixels as stored (greyscale, RGB or CMYK), so transform from that mode
+    # and ask only for RGB out; converting to RGB first would no longer match the profile.
+    if image.mode == 'P':
+        image = image.convert('RGB')
+    elif image.mode in ('LA', 'I;16', 'I'):
+        image = image.convert('L')
+    elif image.mode == 'RGBA':
+        image = image.convert('RGB')
+    converted = ImageCms.profileToProfile(image, source, ImageCms.createProfile('sRGB'),
                                           renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC, outputMode='RGB')
     return converted, f'profile {name} converted to sRGB'
 
