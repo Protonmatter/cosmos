@@ -47,3 +47,10 @@ test('the drawing follows both inputs and stays in the frame @REQ STORY-011', ()
     assert.ok(!JSON.stringify(s).includes('NaN'));
   }
 });
+
+test('the chapter text quotes the model’s no-greenhouse temperature @REQ STORY-011', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../../stories/earth.html', import.meta.url), 'utf8');
+  const quoted = Number(html.match(/no greenhouse gases, the balance would settle near minus (\d+) °C/)[1]);
+  assert.equal(-quoted, Math.round(surfaceCelsius(0.3, 0)));
+});
