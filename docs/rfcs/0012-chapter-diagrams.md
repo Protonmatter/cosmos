@@ -36,3 +36,7 @@ The page contains the initial geometry and its accompanying explanation in HTML.
 ## Tradeoffs and rollout
 
 Inline SVG increases the size of the story HTML. It preserves a common scale across a comparison, works offline, prints in place and keeps scientific marks inspectable. Reusing the same comparison control avoids separate navigation conventions across the stories. The Earth and Mercury numerical models keep their dedicated modules and validation cases. Review the new requirements with the implementation in the feature PR.
+
+## Moon investigations
+
+The Moon story adds three investigations under the chapter photographs. An orbit control links the orientation of one surface landmark to its appearance from Earth. Readers can repeat an orbit with rotation switched off. A polar comparison places Shackleton in a regional mosaic and shows the fraction of the six-month observing period when terrain was illuminated. The final chapter uses an X-ray scan of core 73002 to explain what preserving depth and the positions of individual grains allows researchers to study. Scientific images ship with the page and link to their records. The [Moon investigation requirement](../specs/moon-investigations.spec.md) covers these interactions and their static views.

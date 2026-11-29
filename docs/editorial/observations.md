@@ -123,6 +123,21 @@ Every chapter of the Moon story now has its own photograph. Four were taken by t
 | earthset-artemis | Artemis II crew · 6 April 2026, 6:41 p.m. EDT · art002e009288 · through an Orion window | NASA | 5568 × 3712 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/art002e009288) |
 | apollo17-drive-tube | Johnson Space Center · 5 November 2019 · jsc2019e063585 · photograph by James Blair · cropped to 4632 × 2581 to remove the bright bench at the bottom (STORY-007) | NASA | 4632 × 3309 | 720 × 401, 1440 × 802, 2560 × 1426 | [Product record](https://images.nasa.gov/details/jsc2019e063585) |
 
+## Moon investigations
+
+### South polar comparison
+
+| Local image | Source and transformation |
+| --- | --- |
+| `moon-clementine-85s.webp` and `moon-clementine-88s.webp` | Clementine UV/Vis mosaic, PIA00001, NASA/JPL/USGS. Both images come from the 7,943 × 7,943 JPEG. The wider image is a 768 × 768 rendition of the central 85°S field. The detail is a 758 × 758 native-pixel crop to 88°S. Both retain the source orientation, graticule and tones. [NASA record](https://science.nasa.gov/photojournal/south-pole-region-of-the-moon-as-seen-by-clementine/) · [Source JPEG](https://images-assets.nasa.gov/image/PIA00001/PIA00001~orig.jpg) |
+| `moon-lroc-illumination-88s.jpg` | LROC Wide Angle Camera, PIA13720, NASA/GSFC/Arizona State University. Original 1,214 × 1,214 published JPEG, SHA-256 `503881692e30064a222b600cfa2e298b5cb31b44e282fcbc02ee1d3e95b18651`. The team classified each mapped pixel as lit or shadowed across 1,700 images taken over six months. The legend labels the endpoints of that observation window. [LROC method](https://lroc.im-ldi.com/images/271) · [NASA record](https://science.nasa.gov/photojournal/south-pole-illumination-map/) · [Source JPEG](https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia13/pia13720/PIA13720.jpg) |
+
+The pole in Clementine’s orthographic image is the graticule intersection. Its 85°S circle gives a radius of about 947 original pixels. Multiplying by sin(2°)/sin(5°) yields a 379-pixel radius for the 88°S crop. Its zero-based inclusive bounds are columns 3591–4348 and rows 3592–4349. Both maps have 0° longitude up and 90°E right. The LROC image's circular edge bounds the 88°S field. The dashed rim is the IAU Gazetteer’s approximate Shackleton boundary. It falls on the short visible rim arcs in Clementine and encloses LROC’s dark crater floor. The off-centre position of de Gerlache independently checks the orientation. [Shackleton](https://planetarynames.wr.usgs.gov/Feature/5450) · [de Gerlache](https://planetarynames.wr.usgs.gov/Feature/1439)
+
+### Apollo 17 core 73002
+
+The lengthwise and transverse sections are two views of the same sample from the University of Texas High-Resolution X-ray CT Facility. NASA's Apollo curator published the composite as Figure 2 in February 2020. The local `moon-73002-ct.webp` is a lossless 606 × 557 rendition of that complete PNG. The detail uses a viewport on the same pixels, from (233, 117) through (591, 492), retaining the 1 cm scale bar. The five-centimetre scale belongs to the lengthwise section. The source PNG's SHA-256 is `b94db2ef7e94c90539d4b6adc8f06cd8ea2c452d03518b72451a833c6ad137e6`. [NASA curator's account and Figure 2](https://ares.jsc.nasa.gov/astromaterials-newsletter/vol2-no1/apollo-sample-news.cfm) · [Original PNG](https://ares.jsc.nasa.gov/astromaterials-newsletter/vol2-no1/_images/apollo-sample_73002_cross_section.png) · [XCT study and compaction history](https://ntrs.nasa.gov/citations/20250007756)
+
 ## Reuse and review
 
 NASA-hosted products may carry partner or third-party rights. Follow each linked record for credits and product-specific terms before preparing an institutional exhibition or redistributing an archive master. The JWST records identify NASA, ESA, CSA, STScI and individual processors. Legacy rows with a repository record still need the exact archive product confirmed. [NASA media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/)
