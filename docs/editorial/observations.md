@@ -110,7 +110,7 @@ RFC 0011 grows the Earth story to twenty chapters. The twelve photographs below 
 
 ## Moon story photographs
 
-Every chapter of the Moon story now has its own photograph. Five come from the Artemis II lunar flyby of April 2026; the others are Apollo 17, DSCOVR and Clementine products and a 2019 Johnson Space Center photograph of an Apollo 17 core being opened.
+Every chapter of the Moon story now has its own photograph. Four were taken by the Artemis II crew in April 2026. The other four come from Apollo 17, DSCOVR, Clementine and a 2019 Johnson Space Center session to open an Apollo 17 core.
 
 | Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
 | --- | --- | --- | --- | --- | --- |
