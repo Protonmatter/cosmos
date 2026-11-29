@@ -1,4 +1,5 @@
 import { test, expect } from '../support/fixtures.js';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const worlds = ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 
@@ -249,3 +250,74 @@ for (const mode of ['present', 'print']) {
     await page.emulateMedia({ media: 'screen' });
   });
 }
+
+// Every chapter of a photographed story shows its own photograph: present, at least 2,000 px on its
+// long side, and not the same picture as any other chapter in any story or as its world's portrait.
+// Worlds join this list one pull request at a time (RFC 0010, "A photograph for every chapter").
+const photographed = ['sun'];
+
+function storyPlates() {
+  const plates = [];
+  for (const world of worlds) {
+    const html = readFileSync(new URL(`../../stories/${world}.html`, import.meta.url), 'utf8');
+    for (const scene of html.matchAll(/<section class="scene[^"]*"[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
+      const plate = scene[2].match(/<a class="plate"[^>]*?href="([^"]+)"/);
+      plates.push({ world, chapter: scene[1], href: plate ? new URL(plate[1], `http://x/stories/${world}.html`).pathname : null });
+    }
+  }
+  return plates;
+}
+
+test('every chapter of a photographed story has its own photograph of at least 2,000 px @REQ STORY-009', async ({ page }) => {
+  test.setTimeout(240_000);
+  const plates = storyPlates();
+  const portraitFiles = readdirSync(new URL('../../site/worlds/', import.meta.url));
+  const widest = world => portraitFiles.filter(f => f.startsWith(`${world}-`) && f.endsWith('.webp'))
+    .sort((a, b) => parseInt(b.split('-').pop(), 10) - parseInt(a.split('-').pop(), 10))[0];
+  const portraits = Object.fromEntries(worlds.map(world => [world, `/site/worlds/${widest(world)}`]));
+  const missing = plates.filter(p => photographed.includes(p.world) && !p.href).map(p => `${p.world}#${p.chapter}`);
+  expect(missing, 'chapters without a photograph').toEqual([]);
+
+  await page.goto('/');
+  const urls = [...new Set([...plates.filter(p => p.href).map(p => p.href), ...Object.values(portraits)])];
+  // A 256-bit difference hash of each image, reduced in halving steps so that large files are not aliased.
+  const prints = await page.evaluate(async list => {
+    const out = {};
+    for (const url of list) {
+      const img = new Image();
+      img.src = url;
+      try { await img.decode(); } catch { throw new Error(`cannot decode ${url}`); }
+      let source = img, w = img.naturalWidth, h = img.naturalHeight;
+      while (w > 68 || h > 64) {
+        w = Math.max(17, Math.ceil(w / 2)); h = Math.max(16, Math.ceil(h / 2));
+        const step = new OffscreenCanvas(w, h).getContext('2d');
+        step.imageSmoothingQuality = 'high';
+        step.drawImage(source, 0, 0, w, h);
+        source = step.canvas;
+      }
+      const ctx = new OffscreenCanvas(17, 16).getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(source, 0, 0, 17, 16);
+      const px = ctx.getImageData(0, 0, 17, 16).data;
+      const grey = i => 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+      const bits = [];
+      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) bits.push(grey((y * 17 + x) * 4) > grey((y * 17 + x + 1) * 4) ? 1 : 0);
+      out[url] = { bits, long: Math.max(img.naturalWidth, img.naturalHeight) };
+    }
+    return out;
+  }, urls);
+  const distance = (a, b) => a.bits.reduce((n, bit, i) => n + (bit !== b.bits[i]), 0);
+
+  for (const plate of plates.filter(p => photographed.includes(p.world))) {
+    const where = `${plate.world}#${plate.chapter}`;
+    const mine = prints[plate.href];
+    expect(mine.long, `${where}: long side of ${plate.href}`).toBeGreaterThanOrEqual(2000);
+    // The same photograph at another size or name scores 0 to 2 of 256; distinct photographs, even two
+    // plain solar discs from different instruments, score above 70. 24 sits well inside that gap.
+    for (const other of plates.filter(p => p.href && p !== plate)) {
+      const d = other.href === plate.href ? 0 : distance(mine, prints[other.href]);
+      expect(d, `${where} repeats ${other.world}#${other.chapter} (${other.href})`).toBeGreaterThan(24);
+    }
+    expect(distance(mine, prints[portraits[plate.world]]), `${where} repeats the ${plate.world} portrait`).toBeGreaterThan(24);
+  }
+});

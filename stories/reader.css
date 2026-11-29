@@ -81,8 +81,11 @@ h2 { font-size: clamp(40px, 5vw, 76px); }
 .scene > figure:not(.evidence) { grid-column: 3; grid-row: 1; display: grid; justify-items: end; min-width: 0; }
 .scene.opening:has(> figure:not(.evidence)) > .copy, .scene.opening:has(> figure:not(.evidence)) > figure:not(.evidence) { grid-row: 2; }
 .plate { display: block; width: fit-content; max-width: 100%; position: relative; cursor: zoom-in; }
+/* Every photograph fades to black in a thin, even band at its edges, so its frame never shows and no
+   part of the observation is dimmed more than another: evidence can sit anywhere in a frame. */
 .plate img { display: block; width: auto; height: auto; max-width: 100%; max-height: clamp(460px, 54vw, 820px);
-  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 50%, #000 50%, transparent 100%), linear-gradient(180deg, transparent 0, #000 20%, #000 82%, transparent 100%); -webkit-mask-composite: source-in; mask-image: radial-gradient(ellipse 100% 100% at 100% 50%, #000 50%, transparent 100%), linear-gradient(180deg, transparent 0, #000 20%, #000 82%, transparent 100%); mask-composite: intersect; }
+  --edge: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%), linear-gradient(0deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-image: var(--edge); -webkit-mask-composite: source-in; mask-image: var(--edge); mask-composite: intersect; }
 .plate::after { content: 'Inspect'; position: absolute; right: var(--pad); top: 18px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0,0,0,.55); opacity: 0; transition: opacity .2s; }
 .plate:hover::after, .plate:focus-visible::after { opacity: 1; }
 .plate:focus-visible { outline-offset: -6px; }
@@ -100,6 +103,15 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--i
 .evidence dl > div { display: grid; grid-template-columns: minmax(7rem, .7fr) minmax(0, 1.3fr); gap: 1rem; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .evidence dt { font-family: var(--heading); font-size: 24px; line-height: 1.15; color: var(--ink); }
 .evidence dd { color: var(--ink-2); align-self: center; }
+
+/* A chapter with both a photograph and a diagram: the photograph beside the copy, as in a photograph
+   chapter, and the diagram beneath both, its drawing and its rows side by side under a hairline. */
+.scene:has(> figure:not(.evidence)):has(> .evidence) { padding-inline: 0; row-gap: clamp(28px, 4vw, 56px); }
+.scene:has(> figure:not(.evidence)):has(> .evidence) > .evidence { grid-column: 2 / -1; grid-row: 2; margin-right: var(--pad);
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(28px, 4vw, 72px); align-items: center;
+  padding-top: clamp(24px, 3vw, 40px); border-top: 1px solid var(--line); }
+.scene:has(> figure:not(.evidence)):has(> .evidence) > .evidence > figcaption { grid-column: 1 / -1; }
+.scene:has(> figure:not(.evidence)):has(> .evidence) > .evidence svg { margin-bottom: 0; }
 .leader { stroke: var(--ink-3); stroke-width: 1.6; fill: none; }
 .ray { stroke: var(--gold); stroke-width: 2.5; fill: none; }
 
@@ -163,9 +175,8 @@ dialog::backdrop { background: rgba(0,0,0,.92); }
   .scene > .copy, .scene > .evidence { padding: 0 var(--pad); }
   .scene > .evidence { margin-top: 36px; }
   .plate { width: 100%; }
-  .plate img { width: auto; height: auto; max-width: 100%; max-height: 82vh; margin-inline: auto;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent 0, #000 16%, #000 86%, transparent); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent), linear-gradient(0deg, transparent 0, #000 16%, #000 86%, transparent); mask-composite: intersect; }
+  .plate img { width: auto; height: auto; max-width: 100%; max-height: 82vh; margin-inline: auto; }
+  .scene:has(> figure:not(.evidence)):has(> .evidence) > .evidence { display: block; margin-right: 0; padding-top: 28px; }
   .scene > figure:not(.evidence) figcaption, .scene > figure:not(.evidence) .credit { width: auto; margin: 0 var(--pad); text-align: left; }
   .scene > figure:not(.evidence) .credit { margin-bottom: 28px; }
   .chapter-nav .progress { display: none; }

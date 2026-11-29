@@ -43,6 +43,16 @@ The stories are the next step of the walk that [RFC 0009](0009-the-landing-page.
 
 A cross-document view transition that carried the portrait from the landing row into the story was built and taken out. With it, Chromium lays the page out before `reader.js` hides the other chapters, and their photographs load, which `STORY-005` forbids.
 
+## A photograph for every chapter
+
+Before this change, 38 of the 80 chapters showed a photograph and the other 42 a diagram alone. Those 38 photographs were only 23 different pictures, and 18 were under 2,000 pixels on their long side. Each chapter now gets a photograph of its own, one world per pull request, in the landing page’s order, starting with the Sun.
+
+- **Diagrams stay.** A chapter that had only a diagram keeps it and gains a photograph: the photograph beside the copy, as in a photograph chapter, and the diagram beneath both.
+- **Unique, and large enough.** `STORY-009` checks every chapter of each finished world. It must have a photograph at least 2,000 pixels on its long side, and that photograph must not be the same picture as any other chapter’s, in any story, or as the world’s portrait. “The same picture” is judged by a 256-bit difference hash, not by file name. The same photograph at another size scores 0 to 2. Distinct photographs, even two plain solar discs from different instruments, score above 70. The test fails at 24 or below.
+- **Sources.** NASA, ESA and ESO imagery, with each product’s own credit, and the licence where the product carries one. Each photograph is recorded in the [observation ledger](../editorial/observations.md).
+- **An even edge.** Photographs fade to black in a thin, even band on all four sides, instead of fading deeply from the copy’s side. With a photograph in every chapter, the evidence can sit anywhere in a frame. The deep fade dimmed the 2012 filament eruption, which leaves the Sun at the left of its frame.
+- **Colour.** `tools/image-variants.py` now converts an embedded colour profile to sRGB before writing WebP, which carries no profile. An Adobe RGB photograph no longer looks duller on the site than it was published.
+
 ## Review
 
 The [original slide audit](../editorial/slide-audit.md) covers all 42 existing plates. The [observation ledger](../editorial/observations.md) records the input used for each new image and credits. The [requirements](../specs/stories.spec.md) cover the new journeys. Source checking and automated tests do not substitute for a planetary-science editor, rights review for a particular venue, assistive-technology testing and evaluation with visitors.
