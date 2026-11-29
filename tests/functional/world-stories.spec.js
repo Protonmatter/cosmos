@@ -500,3 +500,38 @@ test('without its script the seismic figure shows the earthquake at 0° and no c
   await expect(figure.locator('.trap-readout')).toHaveText(/^With the earthquake at 0°/);
   await expect(figure.getByRole('slider')).toHaveCount(0);
 });
+
+// RFC 0011 stage 2: chapter 18 of the Earth story lets the reader set reflectivity and greenhouse strength.
+test('the heat-balance figure follows reflectivity and greenhouse strength @REQ STORY-011', async ({ page }) => {
+  await page.goto('/stories/earth.html#balancing-the-heat');
+  const figure = page.locator('#balancing-the-heat figure[data-heat]');
+  const albedo = figure.getByRole('slider', { name: 'Reflectivity (albedo)' });
+  const epsilon = figure.getByRole('slider', { name: 'Greenhouse strength' });
+  const readout = figure.locator('.trap-readout');
+  await expect(albedo).toBeVisible();
+  await expect(readout).toHaveText('Reflecting 30% of sunlight, Earth absorbs 238 W/m² averaged over the globe; with a greenhouse strength of 0.78 the surface averages about 15 °C.');
+  const mercuryToday = await figure.locator('.h-mercury').getAttribute('y');
+
+  await epsilon.fill('0');
+  await expect(readout).toHaveText(/with no greenhouse the surface averages about −19 °C\.$/);
+  await expect(epsilon).toHaveAttribute('aria-valuetext', 'no greenhouse');
+  expect(await figure.locator('.h-mercury').getAttribute('y')).not.toBe(mercuryToday);
+
+  await albedo.fill('0.5');
+  await expect(readout).toHaveText(/^Reflecting 50% of sunlight, Earth absorbs 170 W\/m²/);
+  await expect(albedo).toHaveAttribute('aria-valuetext', '50% of sunlight reflected');
+  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+
+  await epsilon.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(epsilon).toHaveValue('0.01');
+});
+
+test('without its script the heat-balance figure shows today and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+  await page.route('**/stories/climate.js', route => route.abort());
+  await page.goto('/stories/earth.html#balancing-the-heat');
+  const figure = page.locator('#balancing-the-heat figure[data-heat]');
+  await expect(figure.locator('svg')).toBeVisible();
+  await expect(figure.locator('.trap-readout')).toHaveText(/about 15 °C\.$/);
+  await expect(figure.getByRole('slider')).toHaveCount(0);
+});
