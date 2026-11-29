@@ -254,7 +254,7 @@ for (const mode of ['present', 'print']) {
 // Every chapter of a photographed story shows its own photograph: present, at least 2,000 px on its
 // long side, and not the same picture as any other chapter in any story or as its world's portrait.
 // Worlds join this list one pull request at a time (RFC 0010, "A photograph for every chapter").
-const photographed = ['sun'];
+const photographed = ['sun', 'mercury'];
 
 function storyPlates() {
   const plates = [];
