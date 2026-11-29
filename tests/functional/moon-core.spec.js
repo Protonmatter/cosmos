@@ -19,7 +19,9 @@ test.describe('Apollo 17 core scan without scripting', () => {
     await expect(slice).toBeChecked();
     await expect(fullImage).toBeHidden();
     await expect(crop).toBeVisible();
-    await expect(crop).toHaveAttribute('viewBox', '233 117 359 376');
+    await expect(crop).toHaveAttribute('viewBox', '235 118 355 372');
+    const bounds = await crop.boundingBox();
+    expect(Math.abs(bounds.width - bounds.height * 355 / 372)).toBeLessThan(1);
     await expect(crop.locator('image')).toHaveAttribute('href', await fullImage.getAttribute('src'));
     await expect(figure.getByText(/Compare its width with the 1 cm bar/)).toBeVisible();
 

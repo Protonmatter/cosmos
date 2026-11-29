@@ -20,6 +20,7 @@
 .moon-core .core-plate img, .moon-core .core-plate svg {
   display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; max-height: none;
 }
+.moon-core .core-plate svg { width: auto; max-width: 100%; aspect-ratio: 355 / 372; }
 .moon-core .core-slice, .moon-core .core-plate .core-slice { display: none; }
 .moon-core:has([value="slice"]:checked) .core-whole { display: none; }
 .moon-core:has([value="slice"]:checked) .core-slice { display: block; }
