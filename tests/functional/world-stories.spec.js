@@ -571,34 +571,71 @@ test('without its script the deep-time clock shows the oldest zircons and no con
 });
 
 // RFC 0011 stage 2: chapter 13 of the Earth story walks through the cited oxygen record.
-test('the oxygen figure reads the cited range at the chosen time @REQ STORY-011', async ({ page }) => {
+test('the oxygen cursor selects the same age on both records @REQ STORY-011', async ({ page }) => {
   await page.goto('/stories/earth.html#the-air-fills-with-oxygen');
-  const figure = page.locator('#the-air-fills-with-oxygen figure[data-oxygen]');
-  const time = figure.getByRole('slider', { name: 'Time' });
+  const figure = page.locator('figure[data-oxygen]');
+  const time = figure.getByRole('slider', { name: 'Selected time' });
+  const chart = figure.getByRole('img', { name: 'Atmospheric oxygen and banded iron through time' });
+  const marker = chart.locator('.o-marker');
+  const current = figure.locator('dl [aria-current="true"]');
   const readout = figure.locator('.trap-readout');
-  await expect(time).toBeVisible();
-  await expect(readout).toHaveText(/^2 billion years ago, oxygen in the air was between about 0\.1% and 10% of today’s level/);
-  const dotAt2 = await figure.locator('.o-dot').getAttribute('cy');
-
-  await time.fill('1');
-  await expect(readout).toHaveText('3 billion years ago, oxygen in the air was less than 0.001% of today’s level. Banded iron formations were being laid down.');
-  await expect(time).toHaveAttribute('aria-valuetext', '3 billion years ago');
-  expect(await figure.locator('.o-dot').getAttribute('cy')).not.toBe(dotAt2);
-
-  await time.fill('4');
-  await expect(readout).toHaveText('Today oxygen makes up 21% of the air. No banded iron formations are being laid down.');
-  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+  await expect(marker).toHaveAttribute('transform', 'translate(218 0)');
+  await expect(current).toContainText('After the Great Oxidation');
+  await expect(readout).toContainText('between about 0.1% and 10%');
 
   await time.focus();
-  await page.keyboard.press('ArrowLeft');
-  await expect(time).toHaveAttribute('aria-valuetext', '10 million years ago');
+  await time.press('Home');
+  await expect(marker).toHaveAttribute('transform', 'translate(56 0)');
+  await expect(time).toHaveAttribute('aria-valuetext', '4 billion years ago');
+  await expect(current).toContainText('Before the Great Oxidation');
+
+  await time.fill('1');
+  await expect(readout).toContainText('less than 0.001%');
+  await expect(chart).toHaveAccessibleDescription(/3 billion years ago.*Banded iron deposits date to this interval/);
+
+  // Crossing the younger iron window changes the rock record within the same oxygen band.
+  await time.fill('3.4');
+  await expect(readout).toContainText('Banded iron deposits date to this interval');
+  await time.press('ArrowRight');
+  await expect(time).toHaveAttribute('aria-valuetext', '590 million years ago');
+  await expect(readout).toContainText('outside the two marked iron intervals');
+  await expect(current).toContainText('After the Great Oxidation');
+
+  await time.fill('3.46');
+  await expect(current).toContainText('The last 540 million years');
+  await time.press('End');
+  await expect(marker).toHaveAttribute('transform', 'translate(380 0)');
+  await expect(time).toHaveAttribute('aria-valuetext', 'today');
+  await expect(readout).toContainText('Today oxygen makes up 21% of the air.');
 });
 
-test('without its script the oxygen figure shows 2 billion years ago and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+test('the oxygen cursor meets the drawn iron-window edges on a phone @REQ STORY-011', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/stories/earth.html#the-air-fills-with-oxygen');
+  const figure = page.locator('figure[data-oxygen]');
+  const time = figure.getByRole('slider', { name: 'Selected time' });
+  const marker = figure.locator('.o-marker');
+  const windows = await figure.locator('.iron-windows rect').evaluateAll(rects =>
+    rects.flatMap(rect => [rect.x.baseVal.value, rect.x.baseVal.value + rect.width.baseVal.value]));
+  // Slider values count forward from 4 billion years ago.
+  const stops = ['0.2', '2.2', '3.2', '3.4'];
+  expect(windows).toHaveLength(stops.length);
+  for (const [i, stop] of stops.entries()) {
+    await time.fill(stop);
+    const x = await marker.evaluate(g => g.transform.baseVal.getItem(0).matrix.e);
+    expect(x).toBeCloseTo(windows[i], 1);
+    await expect(figure.locator('.trap-readout')).toContainText('Banded iron deposits date to this interval');
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('without its script the oxygen figure shows the same two-billion-year selection @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
   await page.route('**/stories/oxygen.js', route => route.abort());
   await page.goto('/stories/earth.html#the-air-fills-with-oxygen');
-  const figure = page.locator('#the-air-fills-with-oxygen figure[data-oxygen]');
-  await expect(figure.locator('svg')).toBeVisible();
-  await expect(figure.locator('.trap-readout')).toHaveText(/^2 billion years ago/);
+  const figure = page.locator('figure[data-oxygen]');
+  await expect(figure.getByRole('img')).toBeVisible();
+  await expect(figure.locator('.o-marker')).toHaveAttribute('transform', 'translate(218 0)');
+  await expect(figure.locator('[aria-current="true"]')).toContainText('After the Great Oxidation');
+  await expect(figure.getByRole('img')).toHaveAccessibleDescription(/2 billion years ago.*0\.1% and 10%/);
   await expect(figure.getByRole('slider')).toHaveCount(0);
 });
