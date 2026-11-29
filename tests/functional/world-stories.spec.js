@@ -321,3 +321,45 @@ test('every chapter of a photographed story has its own photograph of at least 2
     expect(distance(mine, prints[portraits[plate.world]]), `${where} repeats the ${plate.world} portrait`).toBeGreaterThan(24);
   }
 });
+
+// Chapter 3 of the Mercury story: move a crater toward the pole and watch its floor go dark.
+test('the cold-trap figure redraws from the crater latitude @REQ STORY-010', async ({ page }) => {
+  await page.goto('/stories/mercury.html#the-low-polar-sun');
+  const figure = page.locator('#the-low-polar-sun figure[data-cold-trap]');
+  const slider = figure.getByRole('slider', { name: 'Crater latitude' });
+  const readout = figure.locator('.trap-readout');
+  const shadow = figure.locator('.trap-shadow');
+  await expect(slider).toBeVisible();
+  await expect(slider).toHaveValue('85');
+  await expect(readout).toHaveText(/At 85° north the noon Sun stands 5° above the horizon\. 89% .* That includes the deepest point\./);
+  const at85 = await shadow.getAttribute('d');
+
+  await slider.fill('60');
+  await expect(readout).toHaveText(/At 60° north the noon Sun stands 30° above the horizon\. 28% .* The deepest point gets sunlight at noon\./);
+  expect(await shadow.getAttribute('d')).not.toBe(at85);
+  await expect(slider).toHaveAttribute('aria-valuetext', '60 degrees north');
+
+  await slider.fill('90');
+  await expect(readout).toHaveText('At the pole the Sun stays on the horizon. The whole bowl stays dark all day.');
+  await expect(figure.locator('svg')).toHaveAttribute('aria-label', /whole bowl stays dark/);
+  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+
+  await slider.fill('45');
+  await expect(readout).toHaveText(/By noon it reaches every part of this bowl\./);
+  expect(await shadow.getAttribute('d')).toBe('');
+
+  await slider.fill('85');
+  await slider.focus();
+  await page.keyboard.press('ArrowUp');
+  await expect(slider).toHaveValue('86');
+  await expect(figure.locator('.trap-value')).toHaveText('86° N');
+});
+
+test('without its script the cold-trap figure shows 85° north and no control @REQ STORY-010 @REQ STORY-003', async ({ page }) => {
+  await page.route('**/stories/cold-trap.js', route => route.abort());
+  await page.goto('/stories/mercury.html#the-low-polar-sun');
+  const figure = page.locator('#the-low-polar-sun figure[data-cold-trap]');
+  await expect(figure.locator('svg')).toBeVisible();
+  await expect(figure.locator('.trap-readout')).toHaveText(/At 85° north the noon Sun stands 5° above the horizon\./);
+  await expect(figure.getByRole('slider')).toBeHidden();
+});

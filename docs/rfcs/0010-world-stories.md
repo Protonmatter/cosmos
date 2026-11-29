@@ -53,6 +53,10 @@ Before this change, 38 of the 80 chapters showed a photograph and the other 42 a
 - **An even edge.** Photographs fade to black in a thin, even band on all four sides, instead of fading deeply from the copy’s side. With a photograph in every chapter, the evidence can sit anywhere in a frame. The deep fade dimmed the 2012 filament eruption, which leaves the Sun at the left of its frame.
 - **Colour.** `tools/image-variants.py` now converts an embedded colour profile to sRGB before writing WebP, which carries no profile. An Adobe RGB photograph no longer looks duller on the site than it was published.
 
+## A diagram the reader can move
+
+Chapter 3 of the Mercury story draws a cold trap. A latitude control lets the reader move the crater toward the pole and redraws the Sun, its rays, the shadow and a one-sentence readout (`STORY-010`). The drawing is a model, and the figure says so: a round bowl one fifth as deep as it is wide, on flat ground, with the Sun as a point and Mercury's 0.034° tilt taken as zero. With no tilt the Sun is highest at local noon, at 90° minus the latitude, and lower at every other hour; the bowl is round, so the Sun's direction does not change its profile. Whatever is dark at noon is therefore dark all day, which is the claim the readout makes. The geometry lives in `stories/cold-trap.js`, which only the Mercury story loads, and is unit-tested in `tests/validation/cold-trap.test.js`. The page ships the figure drawn for 85° north, so without scripting the reader sees the same drawing and sentence and no control.
+
 ## Review
 
 The [original slide audit](../editorial/slide-audit.md) covers all 42 existing plates. The [observation ledger](../editorial/observations.md) records the input used for each new image and credits. The [requirements](../specs/stories.spec.md) cover the new journeys. Source checking and automated tests do not substitute for a planetary-science editor, rights review for a particular venue, assistive-technology testing and evaluation with visitors.
