@@ -569,3 +569,36 @@ test('without its script the deep-time clock shows the oldest zircons and no con
   await expect(figure.locator('.trap-readout')).toHaveText(/^4\.4 billion years ago is 01:02/);
   await expect(figure.getByRole('slider')).toHaveCount(0);
 });
+
+// RFC 0011 stage 2: chapter 13 of the Earth story walks through the cited oxygen record.
+test('the oxygen figure reads the cited range at the chosen time @REQ STORY-011', async ({ page }) => {
+  await page.goto('/stories/earth.html#the-air-fills-with-oxygen');
+  const figure = page.locator('#the-air-fills-with-oxygen figure[data-oxygen]');
+  const time = figure.getByRole('slider', { name: 'Time' });
+  const readout = figure.locator('.trap-readout');
+  await expect(time).toBeVisible();
+  await expect(readout).toHaveText(/^2 billion years ago, oxygen in the air was between about 0\.1% and 10% of today’s level/);
+  const dotAt2 = await figure.locator('.o-dot').getAttribute('cy');
+
+  await time.fill('1');
+  await expect(readout).toHaveText('3 billion years ago, oxygen in the air was less than 0.001% of today’s level. Banded iron formations were being laid down.');
+  await expect(time).toHaveAttribute('aria-valuetext', '3 billion years ago');
+  expect(await figure.locator('.o-dot').getAttribute('cy')).not.toBe(dotAt2);
+
+  await time.fill('4');
+  await expect(readout).toHaveText('Today oxygen makes up 21% of the air. No banded iron formations are being laid down.');
+  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+
+  await time.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(time).toHaveAttribute('aria-valuetext', '10 million years ago');
+});
+
+test('without its script the oxygen figure shows 2 billion years ago and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+  await page.route('**/stories/oxygen.js', route => route.abort());
+  await page.goto('/stories/earth.html#the-air-fills-with-oxygen');
+  const figure = page.locator('#the-air-fills-with-oxygen figure[data-oxygen]');
+  await expect(figure.locator('svg')).toBeVisible();
+  await expect(figure.locator('.trap-readout')).toHaveText(/^2 billion years ago/);
+  await expect(figure.getByRole('slider')).toHaveCount(0);
+});

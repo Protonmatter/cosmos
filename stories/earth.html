@@ -17,6 +17,7 @@
   <script type="module" src="seismic.js"></script>
   <script type="module" src="climate.js"></script>
   <script type="module" src="deep-time.js"></script>
+  <script type="module" src="oxygen.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -308,7 +309,7 @@
         <p class="eyebrow">Earth · Chapter 13 of 20</p>
         <h2 tabindex="-1" id="title-the-air-fills-with-oxygen">The air fills with oxygen</h2>
         <p class="prose">For about the first half of Earth’s history, free oxygen in the air was mostly below a thousandth of a percent of today’s level. Around 2.4 billion years ago, oxygen made by photosynthesising microbes began to accumulate: the Great Oxidation Event. Iron dissolved in the oceans rusted out and settled in striped layers, the banded iron formations. Oxygen stayed low for well over a billion years more before rising toward modern levels.</p>
-        <p class="source"><a href="https://doi.org/10.1038/nature13068">Lyons, Reinhard and Planavsky 2014, Nature</a> · <a href="https://astrobiology.nasa.gov/news/the-biology-behind-banded-iron-formations/">NASA Astrobiology · Banded iron formations</a></p>
+        <p class="source"><a href="https://doi.org/10.1038/nature13068">Lyons, Reinhard and Planavsky 2014, Nature</a> · <a href="https://astrobiology.nasa.gov/news/the-biology-behind-banded-iron-formations/">NASA Astrobiology · Banded iron formations</a> · <a href="https://doi.org/10.2138/am.2005.1871">Klein 2005, American Mineralogist</a></p>
       </div>
       <figure>
         <a class="plate" aria-label="Inspect full image: A brown slab of rock with fine wavy layers stacked into a dome, beside a US penny for scale, on pale cloth." href="../stories/observations/tumbiana-stromatolite-2560.webp" data-width="2560">
@@ -317,12 +318,17 @@
         <figcaption>A stromatolite about 2.7 billion years old from the Tumbiana Formation, Western Australia, with a US penny for scale. Its fine layers formed in an ancient lake, a record of microbial life from before the Great Oxidation Event.</figcaption>
         <p class="credit">Tumbiana Formation sample · PIA24240<br>NASA/JPL-Caltech · <a class="product" href="https://images.nasa.gov/details/PIA24240">Image record</a></p>
       </figure>
-      <figure class="evidence">
+      <figure class="evidence live" data-oxygen>
         <figcaption>Oxygen in the air, as a share of today’s</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Three steps of atmospheric oxygen through time on a log scale. A text explanation follows."><path d="M20 150H380M20 20V150" stroke="#958e82"/><path d="M20 140H190" stroke="#e1ad66" stroke-width="6"/><path d="M190 96H321" stroke="#e1ad66" stroke-width="22" opacity=".6"/><path d="M341 30H380" stroke="#e1ad66" stroke-width="6"/><text x="24" y="132">&lt;0.001%</text><text x="196" y="80">0.1% to 10%</text><text x="300" y="24">today</text><text x="20" y="166">4 billion years ago</text><text x="330" y="166">now</text></svg><dl><div><dt>Before about 2.4 billion years ago</dt><dd>Mostly less than 0.001% of today’s level.</dd></div>
+        <div class="controls" hidden>
+          <div class="trap-control"><label for="oxygen-time">Time</label><input id="oxygen-time" name="time" type="range" min="0" max="4" step="0.01" value="2" aria-valuetext="2 billion years ago"><span class="trap-value" data-value="time" aria-hidden="true">2 bn yr ago</span></div>
+        </div>
+        <svg viewBox="0 0 400 172" role="img" aria-label="Atmospheric oxygen through time on a log scale, with the banded-iron windows. 2 billion years ago, oxygen in the air was between about 0.1% and 10% of today’s level; estimates are still debated. Banded iron formations were being laid down."><rect x="76.4" y="20" width="164" height="130" fill="#8a5a2b" opacity=".3"/><rect x="322.4" y="20" width="16.4" height="130" fill="#8a5a2b" opacity=".3"/><text x="80.4" y="32">banded iron</text><path d="M60 150H388M60 20V150" stroke="#958e82"/><path d="M56 36.3h4" stroke="#958e82"/><text x="54" y="40.3" text-anchor="end">100%</text><path d="M56 68.8h4" stroke="#958e82"/><text x="54" y="72.8" text-anchor="end">1%</text><path d="M56 117.5h4" stroke="#958e82"/><text x="54" y="121.5" text-anchor="end">0.001%</text><rect x="60" y="117.5" width="131.2" height="32.5" fill="#e1ad66" opacity=".7"/><rect x="191.2" y="52.5" width="152.5" height="32.5" fill="#e1ad66" opacity=".7"/><path d="M343.7 36.3H388" stroke="#e1ad66" stroke-width="4"/><path class="o-marker" d="M224 20V150" stroke="#f0ece5" stroke-width="1.5"/><circle class="o-dot" cx="224" cy="68.8" r="5" fill="#f0ece5"/><text x="60" y="166">4 billion years ago</text><text x="388" y="166" text-anchor="end">today</text></svg>
+        <p class="trap-readout" aria-live="polite">2 billion years ago, oxygen in the air was between about 0.1% and 10% of today’s level; estimates are still debated. Banded iron formations were being laid down.</p>
+        <p class="trap-model">No model: cited ranges only, drawn as bands because the estimates are uncertain (Lyons, Reinhard and Planavsky 2014; Laakso and Schrag 2017). Oxygen on a log scale as a share of today’s level. Brown shading marks when banded iron formations were laid down, 3.8 to 1.8 and 0.8 to 0.6 billion years ago (Klein 2005).</p>
+        <dl><div><dt>Before about 2.4 billion years ago</dt><dd>Mostly less than 0.001% of today’s level.</dd></div>
           <div><dt>Middle Proterozoic</dt><dd>Estimates between about 0.1% and 10%, and still debated.</dd></div>
           <div><dt>Last 540 million years</dt><dd>Rising to near modern levels.</dd></div></dl>
-        <p class="model">Ranges from published reconstructions (Lyons et al. 2014; Laakso and Schrag 2017), drawn as bands because they are uncertain. Interactive version to follow.</p>
       </figure>
     </section>
     <section class="scene" id="snowball-earth" data-chapter="Snowball Earth" aria-labelledby="title-snowball-earth">
