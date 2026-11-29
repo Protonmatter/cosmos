@@ -21,6 +21,7 @@ and image swaps are left to the commit history.
 - *Why seasons happen* is interactive: choose a day and a latitude to see the noon Sun's height and the hours of daylight, with polar day and night named (`STORY-011`).
 - *The pull of the Moon* is interactive: move the Moon through its month to see the tidal bulges turn and the range swing between spring and neap tides (`STORY-011`).
 - *Listening to the inside* is interactive: move the earthquake around the globe and watch the P and S shadow zones turn with it, while three seismographs report what they record (`STORY-011`).
+- *Balancing the heat* is interactive: set how much sunlight Earth reflects and how strongly the air holds heat, and read the surface temperature from a single-layer energy balance (`STORY-011`).
 - The world stories are drawn in the landing page's design: true black, its gold and type, the world's own portrait at the opening, photographs that fade to black instead of sitting in a frame, and the landing's hairline chapter rail ([RFC 0010](docs/rfcs/0010-world-stories.md#in-the-landing-pages-design)). On phones the landing page's world index is ten segments again.
 - The world rail and named index open stories directly. The Solar System Atlas links back to each narrative. Revised physical parameters, JunoCam processing descriptions and image credits across the collection.
 

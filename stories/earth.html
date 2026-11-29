@@ -15,6 +15,7 @@
   <script type="module" src="seasons.js"></script>
   <script type="module" src="tides.js"></script>
   <script type="module" src="seismic.js"></script>
+  <script type="module" src="climate.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -403,7 +404,7 @@
       <div class="copy">
         <p class="eyebrow">Earth · Chapter 18 of 20</p>
         <h2 tabindex="-1" id="title-balancing-the-heat">Balancing the heat</h2>
-        <p class="prose">Earth takes in sunlight and sheds the same energy as infrared heat. About 30 percent of incoming sunlight is reflected straight back by clouds, ice and bright ground. With that reflectivity and no greenhouse gases, the balance would settle near minus 18 °C; the real average is about 15 °C. Greenhouse gases absorb outgoing heat and send part of it back down. A whiter planet cools, a better insulated one warms: the snowball and the hothouse in one equation.</p>
+        <p class="prose">Earth takes in sunlight and sheds the same energy as infrared heat. About 30 percent of incoming sunlight is reflected straight back by clouds, ice and bright ground. With that reflectivity and no greenhouse gases, the balance would settle near minus 19 °C; the real average is about 15 °C. Greenhouse gases absorb outgoing heat and send part of it back down. A whiter planet cools, a better insulated one warms: the snowball and the hothouse in one equation.</p>
         <p class="source"><a href="https://www.ces.fau.edu/nasa/module-2/earth-energy-balance.php">NASA · Earth’s energy balance</a> · <a href="https://www.earthobservatory.nasa.gov/features/EnergyBalance/page6.php">NASA Earth Observatory · Atmosphere’s energy budget</a></p>
       </div>
       <figure>
@@ -413,12 +414,18 @@
         <figcaption>Sunglint on the South Pacific beneath bright clouds, photographed from Space Shuttle Columbia in 1996. Cloud tops send sunlight back to space; the dark ocean absorbs most of what reaches it.</figcaption>
         <p class="credit">Space Shuttle Columbia, STS-80 · November and December 1996 · STS080-759-075<br>NASA/JSC · <a class="product" href="https://images.nasa.gov/details/sts080-759-075">Image record</a></p>
       </figure>
-      <figure class="evidence">
+      <figure class="evidence live" data-heat>
         <figcaption>Sunlight in, heat out</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Incoming sunlight, the reflected share and outgoing heat. A text explanation follows."><path d="M40 20l90 110" class="ray"/><path d="M130 130l60-90" stroke="#c9c2b6" stroke-width="2" fill="none"/><path d="M220 130l40-100M270 130l40-100" stroke="#b5533c" stroke-width="3" fill="none"/><path d="M20 140H380" stroke="#3f6f8f" stroke-width="12"/><text x="24" y="16">sunlight in</text><text x="150" y="36">30% reflected</text><text x="280" y="24">heat out</text></svg><dl><div><dt>With greenhouse gases</dt><dd>Reflectivity 0.30, greenhouse strength 0.78: about 15 °C.</dd></div>
+        <div class="controls" hidden>
+          <div class="trap-control"><label for="heat-albedo">Reflectivity (albedo)</label><input id="heat-albedo" name="albedo" type="range" min="0.1" max="0.7" step="0.01" value="0.3" aria-valuetext="30% of sunlight reflected"><span class="trap-value" data-value="albedo" aria-hidden="true">30%</span></div>
+          <div class="trap-control"><label for="heat-epsilon">Greenhouse strength</label><input id="heat-epsilon" name="epsilon" type="range" min="0" max="1" step="0.01" value="0.78" aria-valuetext="0.78"><span class="trap-value" data-value="epsilon" aria-hidden="true">0.78</span></div>
+        </div>
+        <svg viewBox="0 0 400 172" role="img" aria-label="Incoming sunlight, the reflected share, the greenhouse layer and the surface temperature. Reflecting 30% of sunlight, Earth absorbs 238 W/m² averaged over the globe; with a greenhouse strength of 0.78 the surface averages about 15 °C."><rect class="h-band" x="196" y="50" width="144" height="14" fill="#9fb3c8" opacity="0.5"/><path d="M40 20l90 110" class="ray"/><path class="h-reflected" d="M130 130l60-90" stroke="#c9c2b6" stroke-width="4" fill="none"/><path d="M230 130l30-110" stroke="#b5533c" stroke-width="3" fill="none"/><path class="h-back" d="M212 64v64" stroke="#b5533c" stroke-width="4.7" fill="none"/><path d="M20 140H340" stroke="#3f6f8f" stroke-width="12"/><rect x="362" y="20" width="12" height="110" fill="#1c2430"/><rect class="h-mercury" x="362" y="55.4" width="12" height="74.6" fill="#d9654b"/><circle cx="368" cy="138" r="9" fill="#d9654b"/><text x="24" y="16">sunlight in</text><text class="h-reflected-label" x="150" y="36">30% reflected</text><text x="266" y="24">heat out</text><text class="h-band-label" x="256" y="84">greenhouse 0.78</text><text class="h-back-label" x="206" y="112" text-anchor="end">back</text><text class="h-temp" x="368" y="166" text-anchor="middle">15 °C</text></svg>
+        <p class="trap-readout" aria-live="polite">Reflecting 30% of sunlight, Earth absorbs 238 W/m² averaged over the globe; with a greenhouse strength of 0.78 the surface averages about 15 °C.</p>
+        <p class="trap-model">Model: single-layer energy balance, T = [S(1 − α) ÷ 4σ(1 − ε/2)]^¼, with S = 1,361 W/m², α the share of sunlight reflected and ε the share of outgoing heat the air absorbs, half of which it sends back down. Real climate adds clouds, oceans and feedbacks; this shows the balance alone.</p>
+        <dl><div><dt>With greenhouse gases</dt><dd>Reflectivity 0.30, greenhouse strength 0.78: about 15 °C.</dd></div>
           <div><dt>Without them</dt><dd>Same reflectivity, no greenhouse: about −19 °C.</dd></div>
           <div><dt>Sunlight</dt><dd>1,361 W/m² at Earth’s distance, spread over a spinning globe.</dd></div></dl>
-        <p class="model">Model: single-layer energy balance, T = [S(1 − α) ÷ 4σ(1 − ε/2)]^¼. Interactive version to follow.</p>
       </figure>
     </section>
     <section class="scene" id="the-neighbouring-experiment" data-chapter="The neighbouring experiment" aria-labelledby="title-the-neighbouring-experiment">
