@@ -11,6 +11,8 @@ specs: landing.spec.md, stories.spec.md
 
 # Ten illustrated world stories
 
+> The Earth story is extended to twenty chapters by [RFC 0011](0011-earth-in-twenty-chapters.md).
+
 A reader choosing Mercury now opens *Firelight and Permanent Shadow*. Eight chapters follow the polar-ice question from sunlight geometry to Arecibo radar and MESSENGER neutron measurements. The same navigation serves ten individually authored investigations. The Sun and Moon each have a place alongside the eight planets.
 
 ## Visitor journeys
