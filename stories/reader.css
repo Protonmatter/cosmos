@@ -116,20 +116,22 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--i
 .ray { stroke: var(--gold); stroke-width: 2.5; fill: none; }
 /* The Mercury cold-trap figure (STORY-010): a latitude control redraws the shadow. */
 .trap-control { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
-.trap-control[hidden] { display: none; }
+.trap-control[hidden], .controls[hidden] { display: none; }
+.controls .trap-control:last-child { margin-bottom: 14px; }
+.controls .trap-control { margin-bottom: 8px; }
 .trap-control label { font-size: 13px; letter-spacing: .08em; color: var(--ink-2); white-space: nowrap; }
 .trap-control input { flex: 1; min-width: 0; accent-color: var(--gold); }
 .trap-value { min-width: 4.5ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
-.cold-trap svg { overflow: hidden; height: auto; max-height: none; aspect-ratio: 400 / 172; }
+.cold-trap svg, .live svg { overflow: hidden; height: auto; max-height: none; aspect-ratio: 400 / 172; }
 .trap-sun { fill: var(--gold); }
 .trap-dark { fill: none; stroke: #24232c; stroke-width: 6; stroke-linejoin: round; }
-.scene:has(> figure:not(.evidence)):has(> .cold-trap) > .cold-trap { grid-template-areas: "cap cap" "control svg" "readout svg" "dl model"; align-items: start; row-gap: 0; }
-.cold-trap > figcaption { grid-area: cap; }
-.cold-trap > .trap-control { grid-area: control; align-self: end; }
-.cold-trap > svg { grid-area: svg; align-self: center; }
-.cold-trap > .trap-readout { grid-area: readout; }
-.cold-trap > .trap-model { grid-area: model; margin-top: 12px; }
-.cold-trap > dl { grid-area: dl; }
+.scene:has(> figure:not(.evidence)):has(> .cold-trap) > .cold-trap, .scene:has(> figure:not(.evidence)):has(> .live) > .live { grid-template-areas: "cap cap" "control svg" "readout svg" "dl model"; align-items: start; row-gap: 0; }
+.cold-trap > figcaption, .live > figcaption { grid-area: cap; }
+.cold-trap > .trap-control, .live > .controls { grid-area: control; align-self: end; }
+.cold-trap > svg, .live > svg { grid-area: svg; align-self: center; }
+.cold-trap > .trap-readout, .live > .trap-readout { grid-area: readout; }
+.cold-trap > .trap-model, .live > .trap-model { grid-area: model; margin-top: 12px; }
+.cold-trap > dl, .live > dl { grid-area: dl; }
 .trap-readout { margin: 0 0 8px; color: var(--ink); }
 .trap-model { margin: 0 0 18px; font-size: 13px; color: var(--ink-3); }
 .evidence .model { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
@@ -218,7 +220,7 @@ dialog::backdrop { background: rgba(0,0,0,.92); }
 }
 @media print {
   :root { color-scheme: light; --bg: #fff; --ink: #000; --ink-2: #222; --ink-3: #333; --gold: #513812; --line: #bbb; }
-  .top, .outline, .chapter-nav, .endlinks, .skip, dialog, .js-only, .plate::after, .trap-control { display: none !important; }
+  .top, .outline, .chapter-nav, .endlinks, .skip, dialog, .js-only, .plate::after, .trap-control, .controls { display: none !important; }
   .scene, .scene[hidden] { display: block !important; break-after: page; padding: 1cm; }
   .world .disc { width: 6cm; mix-blend-mode: normal; }
   figure { margin-top: .5cm; break-inside: avoid; }
