@@ -1,0 +1,107 @@
+#snowball-earth > [data-ice] {
+  display: block;
+  --ice-blue: #a2d2e4;
+}
+
+[data-ice] > figcaption, [data-ice] .ice-method { max-width: 64rem; margin-inline: auto; }
+[data-ice] .ice-panels, [data-ice] .ice-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  max-width: 64rem;
+  margin: 0 auto 1rem;
+}
+
+[data-ice] h3 {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 .6rem;
+  margin: 0 0 .5rem;
+  border-bottom: 1px solid var(--line);
+  font: 400 clamp(1rem, 2vw, 1.35rem)/1.35 var(--heading);
+}
+
+[data-ice] h3 span {
+  color: var(--ice-blue);
+  font: 500 .9rem/1.8 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-ice] .i-temp { color: var(--gold); }
+[data-ice] .ice-globe { width: min(100%, 22rem); aspect-ratio: 230 / 215; margin-inline: auto; }
+[data-ice] .ice-chart { aspect-ratio: 356 / 201; }
+[data-ice] svg .ice-ticks text, [data-ice] svg .ice-cross-label {
+  fill: var(--ink-2);
+  font: 14px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+[data-ice] svg .ice-cross-label { fill: var(--ice-blue); }
+[data-ice] .ice-graticule { fill: none; stroke: #618591; stroke-width: .75; }
+[data-ice] .ice-equator { fill: none; stroke: #9ab1b6; stroke-dasharray: 4 3; }
+[data-ice] .ice-limb { fill: none; stroke: #769aa6; stroke-width: 1; }
+[data-ice] .ice-grid { fill: none; stroke: var(--ink-3); stroke-opacity: .25; }
+[data-ice] .ice-axis { fill: none; stroke: var(--ink-3); }
+[data-ice] .ice-zero { fill: none; stroke: var(--ice-blue); stroke-dasharray: 5 4; }
+[data-ice] .ice-callout { fill: none; stroke: var(--ice-blue); }
+[data-ice] .i-crossing { fill: var(--bg); stroke: var(--ice-blue); stroke-width: 1.5; }
+[data-ice] .i-curve { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linejoin: round; }
+[data-ice] .i-guide { stroke: var(--ink-2); stroke-dasharray: 2 3; }
+[data-ice] .i-dot { fill: var(--gold); stroke: var(--bg); stroke-width: 1.6; }
+
+/* Align the thumb and the selected point with the chart's 40..330 data interval. */
+[data-ice] .trap-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .15rem .5rem;
+  margin: .5rem 7.3034% 0 11.236%;
+}
+[data-ice] .trap-control label { white-space: normal; letter-spacing: .02em; }
+[data-ice] .trap-value { font: .875rem/1.5 system-ui, sans-serif; }
+[data-ice] input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: calc(100% + 18px);
+  margin: 0 -9px;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+[data-ice] input::-webkit-slider-runnable-track { height: 2px; background: var(--ink-3); }
+[data-ice] input::-moz-range-track { height: 2px; background: var(--ink-3); }
+[data-ice] input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -8px; border-radius: 50%; background: var(--gold); }
+[data-ice] input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--gold); }
+
+[data-ice] .trap-readout { max-width: 70ch; }
+[data-ice] .ice-interpretation, [data-ice] .ice-method {
+  color: var(--ink-2);
+  font-size: .92rem;
+}
+[data-ice] .ice-method { margin-top: 1rem; border-top: 1px solid var(--line); }
+[data-ice] summary { cursor: pointer; padding: .7rem 0; color: var(--gold); }
+[data-ice] .ice-method p { max-width: 78ch; margin-bottom: .7rem; }
+[data-ice] .ice-method a { text-decoration: underline; text-underline-offset: .15em; }
+[data-ice] table { border-collapse: collapse; width: 100%; font-size: .85rem; font-variant-numeric: tabular-nums; }
+[data-ice] table caption { text-align: left; padding: .5rem 0; color: var(--ink); }
+[data-ice] :is(td, th) { padding: .4rem .15rem; text-align: right; border-bottom: 1px solid var(--line); }
+[data-ice] tr > :first-child { text-align: left; }
+
+@media (max-width: 37.5em) {
+  [data-ice] .ice-panels, [data-ice] .ice-notes { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  [data-ice] .ice-globe { max-width: 12rem; }
+  [data-ice] .ice-chart text, [data-ice] svg .ice-ticks text, [data-ice] svg .ice-cross-label { font-size: 15px; }
+  [data-ice] .ice-method table { table-layout: fixed; }
+  [data-ice] .ice-method th { overflow-wrap: anywhere; }
+}
+
+@media print {
+  #snowball-earth > [data-ice] { --ice-blue: #275365; }
+  [data-ice] .ice-panels { max-width: 17cm; gap: 1cm; grid-template-columns: 2fr 3fr; }
+  [data-ice] .ice-globe { max-width: 4.8cm; }
+}
+
+@media (forced-colors: active) {
+  [data-ice] input { appearance: auto; }
+  [data-ice] .ice-chart { --bg: Canvas; --ink-2: CanvasText; --ink-3: CanvasText; --ice-blue: LinkText; --gold: Highlight; }
+}

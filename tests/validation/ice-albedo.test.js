@@ -1,46 +1,75 @@
-/**
- * Validation: the ice-albedo figure in the Earth story (STORY-011).
- * The heat balance of chapter 18 with today's greenhouse strength (0.78); planetary albedo
- * mixed by area: ice poleward of latitude φ covers 1 − sin φ of the globe and reflects 0.6,
- * the rest reflects 0.3.
- */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { iceShare, planetAlbedo, iceCelsius, FREEZING_EDGE, iceSentence, iceShapes } from '../../stories/ice-albedo.js';
+import { readFileSync } from 'node:fs';
+import { SOLAR, SIGMA } from '../../stories/climate.js';
+import {
+  iceShare, planetAlbedo, iceCelsius, FREEZING_EDGE, iceSentence, iceCurve, iceShapes,
+} from '../../stories/ice-albedo.js';
 
-const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} is not within ${eps} of ${b}`);
+const near = (a, b, eps) => assert.ok(Math.abs(a - b) < eps, `${a} differs from ${b}`);
+const earth = readFileSync(new URL('../../stories/earth.html', import.meta.url), 'utf8');
+const figure = earth.match(/<figure[^>]* data-ice>([\s\S]*?)<\/figure>/)[1];
 
-test('ice covers 1 − sin φ of the globe @REQ STORY-011', () => {
-  near(iceShare(90), 0, 1e-12);
-  near(iceShare(30), 0.5, 1e-12);
-  near(iceShare(0), 1, 1e-12);
+test('surface fractions and energy balance hold across both polar caps @REQ STORY-011', () => {
+  for (const [edge, area] of [[90, 0], [60, 1 - Math.sqrt(3) / 2], [30, 0.5], [0, 1]]) {
+    near(iceShare(edge), area, 1e-12);
+    near(planetAlbedo(edge), 0.3 * (1 - area) + 0.6 * area, 1e-12);
+  }
+  for (let edge = 0; edge <= 90; edge++) {
+    const absorbed = SOLAR / 4 * (1 - planetAlbedo(edge));
+    const emitted = SIGMA * (iceCelsius(edge) + 273.15) ** 4 * (1 - 0.78 / 2);
+    near(emitted, absorbed, 1e-9);
+  }
 });
 
-test('reflectivity and temperature match the chapter’s list @REQ STORY-011', () => {
-  assert.deepEqual([90, 60, 30, 0].map(p => planetAlbedo(p).toFixed(2)), ['0.30', '0.34', '0.45', '0.60']);
-  assert.deepEqual([90, 60, 30, 0].map(p => Math.round(iceCelsius(p))), [15, 11, -2, -23]);
+test('the ice edge crosses a global mean of zero between 33° and 34° @REQ STORY-011', () => {
+  const albedoAtZero = 1 - 4 * SIGMA * 273.15 ** 4 * (1 - 0.78 / 2) / SOLAR;
+  const edgeAtZero = Math.asin((0.6 - albedoAtZero) / 0.3) * 180 / Math.PI;
+  near(FREEZING_EDGE, edgeAtZero, 1e-8);
+  near(iceCelsius(FREEZING_EDGE), 0, 1e-10);
+  assert.match(iceSentence(34), /temperature is 0\.2 °C/);
+  assert.match(iceSentence(33), /temperature is −0\.3 °C/);
+  assert.match(iceSentence(89), /covering less than 1%/);
 });
 
-test('more ice is always colder, and the average crosses freezing near 34° @REQ STORY-011', () => {
-  for (let p = 90; p > 0; p--) assert.ok(iceCelsius(p - 1) < iceCelsius(p));
-  near(iceCelsius(FREEZING_EDGE), 0, 1e-6);
-  assert.ok(FREEZING_EDGE > 33 && FREEZING_EDGE < 34, String(FREEZING_EDGE));
+test('projection and curve follow the same selection for every integer latitude @REQ STORY-011', () => {
+  const radius = 83, centre = 101;
+  let previous = iceShapes(90);
+  for (let edge = 90; edge >= 0; edge--) {
+    const s = iceShapes(edge);
+    const offset = radius * Math.sin(edge * Math.PI / 180);
+    near(s.north.y + s.capHeight, centre - offset, 1e-10);
+    near(s.south.y, centre + offset, 1e-10);
+    near(s.south.y + s.capHeight, centre + radius, 1e-10);
+    near((s.dot.x - 40) / 290, (90 - edge) / 90, 0.0002);
+    near((s.dot.y - 16) / 137, (20 - iceCelsius(edge)) / 50, 0.0004);
+    if (edge < 90) {
+      assert.ok(s.dot.x > previous.dot.x && s.dot.y >= previous.dot.y);
+      assert.ok(iceCelsius(edge) < iceCelsius(edge + 1));
+    }
+    previous = s;
+  }
 });
 
-test('the readout gives ice share, reflectivity and temperature @REQ STORY-011', () => {
-  assert.equal(iceSentence(90), 'With no ice, Earth reflects 30% of sunlight and the surface averages about 15 °C.');
-  assert.equal(iceSentence(60), 'With ice reaching 60° latitude, 13% of the surface is ice, Earth reflects 34% of sunlight and the surface averages about 11 °C.');
-  assert.equal(iceSentence(30), 'With ice reaching 30° latitude, 50% of the surface is ice, Earth reflects 45% of sunlight and the surface averages about −2 °C, below freezing.');
-  assert.equal(iceSentence(0), 'With ice reaching the equator, all of the surface is ice, Earth reflects 60% of sunlight and the surface averages about −23 °C, below freezing.');
-});
-
-test('the drawing follows the ice edge and stays in frame @REQ STORY-011', () => {
-  const warm = iceShapes(90), cold = iceShapes(0);
-  assert.ok(cold.dot.x > warm.dot.x && cold.dot.y > warm.dot.y);
-  assert.equal(warm.capHeight, 0);
-  for (const p of [90, 45, 0]) {
-    const s = iceShapes(p);
-    assert.ok(s.dot.y >= 20 && s.dot.y <= 150 && s.dot.x >= 150 && s.dot.x <= 388);
-    assert.ok(!JSON.stringify(s).includes('NaN'));
+test('the static curve, diamond, guide, ice caps and table match the calculation @REQ STORY-011', () => {
+  assert.ok(figure.includes(`class="i-curve" d="${iceCurve()}"`));
+  const zero = iceShapes(FREEZING_EDGE).dot;
+  assert.ok(figure.includes(`class="i-crossing" transform="translate(${zero.x} ${zero.y})"`));
+  const s = iceShapes(60);
+  assert.ok(figure.includes(`class="i-dot" cx="${s.dot.x}" cy="${s.dot.y}"`));
+  assert.ok(figure.includes(`class="i-guide" x1="${s.dot.x}" x2="${s.dot.x}" y1="${s.dot.y}"`));
+  const north = /class="i-north"[^>]* height="([^"]+)"/.exec(figure);
+  const south = /class="i-south"[^>]* y="([^"]+)"[^>]* height="([^"]+)"/.exec(figure);
+  near(Number(north[1]), s.capHeight, 1e-5);
+  near(Number(south[1]), s.south.y, 1e-5);
+  near(Number(south[2]), s.capHeight, 1e-5);
+  assert.ok(figure.includes(iceSentence(60)));
+  const rows = [...figure.matchAll(/<tr><th scope="row">(\d+)°[^<]*<\/th><td>(\d+)%<\/td><td>(\d+)%<\/td><td>([^<]+)<\/td><\/tr>/g)];
+  assert.deepEqual(rows.map(r => Number(r[1])), [90, 60, 30, 0]);
+  for (const [, latitude, cover, reflected, temp] of rows) {
+    const edge = Number(latitude);
+    assert.equal(Number(cover), Math.round(100 * iceShare(edge)));
+    assert.equal(Number(reflected), Math.round(100 * planetAlbedo(edge)));
+    assert.equal(temp, iceCelsius(edge).toFixed(1).replace('-', '−'));
   }
 });

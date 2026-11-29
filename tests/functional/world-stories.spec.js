@@ -657,39 +657,71 @@ test('without its script the oxygen figure shows the same two-billion-year selec
   await expect(figure.getByRole('slider')).toHaveCount(0);
 });
 
-// RFC 0011 stage 2: chapter 14 of the Earth story lets the reader spread the ice.
-test('the ice-albedo figure cools as the ice spreads @REQ STORY-011', async ({ page }) => {
+// Chapter 14 pairs a prescribed ice edge with the global energy balance.
+test('the ice-albedo globe and curve follow the same edge @REQ STORY-011', async ({ page }) => {
   await page.goto('/stories/earth.html#snowball-earth');
-  const figure = page.locator('#snowball-earth figure[data-ice]');
+  const figure = page.locator('figure[data-ice]');
   const edge = figure.getByRole('slider', { name: 'How far the ice has spread' });
-  const readout = figure.locator('.trap-readout');
-  await expect(edge).toBeVisible();
-  await expect(readout).toHaveText('With ice reaching 60° latitude, 13% of the surface is ice, Earth reflects 34% of sunlight and the surface averages about 11 °C.');
-  const capAt60 = await figure.locator('.i-north').getAttribute('height');
-
-  await edge.fill('60');
-  await expect(readout).toHaveText(/30° latitude, 50% of the surface is ice, Earth reflects 45% .* about −2 °C, below freezing\.$/);
-  await expect(edge).toHaveAttribute('aria-valuetext', 'ice to 30 degrees latitude');
-  expect(Number(await figure.locator('.i-north').getAttribute('height'))).toBeGreaterThan(Number(capAt60));
-
-  await edge.fill('90');
-  await expect(readout).toHaveText(/reaching the equator, all of the surface is ice, .* about −23 °C, below freezing\.$/);
-  await expect(edge).toHaveAttribute('aria-valuetext', 'ice to the equator');
-
-  await edge.fill('0');
-  await expect(readout).toHaveText('With no ice, Earth reflects 30% of sunlight and the surface averages about 15 °C.');
-  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
-
+  const globe = figure.getByRole('img', { name: 'Polar ice seen from the equator' });
+  const chart = figure.getByRole('img', { name: 'Temperature by ice-edge latitude' });
+  await expect(globe).toHaveAccessibleDescription(/60° north and south, covering 13%/);
+  await expect(chart).toHaveAccessibleDescription(/reflects 34%.*absorbs 66%.*10\.7 °C/);
   await edge.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(edge).toHaveAttribute('aria-valuetext', 'ice to 89 degrees latitude');
+  await edge.press('Home');
+  await expect(globe.locator('.i-north')).toHaveAttribute('height', '0');
+  await expect(chart.locator('.i-dot')).toHaveAttribute('cx', '40');
+  await expect(edge).toHaveAttribute('aria-valuetext', 'no ice');
+  await edge.press('ArrowRight');
+  await expect(globe).toHaveAccessibleDescription(/89° north and south, covering less than 1%/);
+  await edge.fill('56');
+  await expect(figure.locator('.i-temp')).toHaveText('0.2 °C');
+  await edge.press('ArrowRight');
+  await expect(edge).toHaveAttribute('aria-valuetext', 'ice reaches 33 degrees north and south');
+  await expect(figure.locator('.i-temp')).toHaveText('−0.3 °C');
+  await edge.fill('60');
+  await expect(globe).toHaveAccessibleDescription(/30° north and south, covering 50%/);
+  await expect(chart).toHaveAccessibleDescription(/reflects 45%.*−1\.9 °C/);
+  await edge.press('End');
+  await expect(globe.locator('.i-south')).toHaveAttribute('y', '101');
+  await expect(chart.locator('.i-dot')).toHaveAttribute('cx', '330');
+  await expect(figure.locator('.trap-readout')).toContainText('absorbs 40%');
 });
 
-test('without its script the ice-albedo figure shows ice to 60° and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+test('the ice-albedo plot and controls fit on a narrow screen @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+  await page.goto('/stories/earth.html#snowball-earth');
+  const figure = page.locator('figure[data-ice]');
+  const edge = figure.getByRole('slider');
+  await figure.locator('summary').click();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const clipped = await figure.locator('svg').evaluateAll(svgs => svgs.flatMap(svg => {
+      const bounds = svg.getBoundingClientRect();
+      return [...svg.querySelectorAll('text')].filter(text => {
+        const box = text.getBoundingClientRect();
+        return box.left < bounds.left || box.right > bounds.right || box.top < bounds.top || box.bottom > bounds.bottom;
+      }).map(text => text.textContent);
+    }));
+    expect(clipped, `Labels outside the diagram at ${width}px`).toEqual([]);
+    const track = await edge.boundingBox();
+    expect(track.height).toBeGreaterThanOrEqual(44);
+    for (const value of [0, 30, 90]) {
+      await edge.fill(String(value));
+      const dot = await figure.locator('.i-dot').boundingBox();
+      const thumbX = track.x + 9 + (track.width - 18) * value / 90;
+      expect(Math.abs(dot.x + dot.width / 2 - thumbX)).toBeLessThan(1);
+    }
+  }
+});
+
+test('the ice-albedo figure retains its selected geometry without JavaScript @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
   await page.route('**/stories/ice-albedo.js', route => route.abort());
   await page.goto('/stories/earth.html#snowball-earth');
-  const figure = page.locator('#snowball-earth figure[data-ice]');
-  await expect(figure.locator('svg')).toBeVisible();
-  await expect(figure.locator('.trap-readout')).toHaveText(/^With ice reaching 60° latitude/);
+  const figure = page.locator('figure[data-ice]');
+  await expect(figure.getByRole('img', { name: 'Polar ice seen from the equator' })).toHaveAccessibleDescription(/60° north and south, covering 13%/);
+  await expect(figure.getByRole('img', { name: 'Temperature by ice-edge latitude' })).toHaveAccessibleDescription(/10\.7 °C/);
+  await expect(figure.locator('.i-dot')).toHaveAttribute('cx', '136.7');
   await expect(figure.getByRole('slider')).toHaveCount(0);
+  await figure.locator('summary').click();
+  await expect(figure.getByRole('table')).toContainText('−22.7');
 });
