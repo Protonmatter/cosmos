@@ -16,6 +16,7 @@
   <script type="module" src="tides.js"></script>
   <script type="module" src="seismic.js"></script>
   <script type="module" src="climate.js"></script>
+  <script type="module" src="deep-time.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -287,14 +288,19 @@
         <figcaption>The Jack Hills of Western Australia from NASA’s Terra satellite. Zircon grains about 4.4 billion years old, the oldest material on Earth yet dated, came from rock here. The landscape is today’s; the grains are the witnesses.</figcaption>
         <p class="credit">Terra / ASTER · PIA12064<br>NASA/GSFC/METI/ERSDAC/JAROS and U.S./Japan ASTER Science Team · <a class="product" href="https://images.nasa.gov/details/PIA12064">Image record</a></p>
       </figure>
-      <figure class="evidence">
+      <figure class="evidence live" data-deep-time>
         <figcaption>Earth’s history as one day</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="A 24-hour bar with Earth’s history marked on it. A text explanation follows."><path d="M20 70H380" stroke="#958e82" stroke-width="10"/><path d="M35.7 58v24" class="ray"/><path d="M192.2 58v24" class="ray"/><path d="M325.2 58v24" class="ray"/><path d="M372.2 58v24" class="ray"/><path d="M380.0 58v24" class="ray"/><text x="14" y="110">00:00 Earth forms</text><text x="300" y="110">24:00 today</text></svg><dl><div><dt>01:02</dt><dd>Oldest zircons, about 4.4 billion years ago.</dd></div>
+        <div class="controls" hidden>
+          <div class="trap-control"><label for="deep-time-moment">Moment in Earth’s history</label><input id="deep-time-moment" name="moment" type="range" min="0" max="4.6" step="0.01" value="0.2" aria-valuetext="4.4 billion years ago"><span class="trap-value" data-value="moment" aria-hidden="true">01:02</span></div>
+        </div>
+        <svg viewBox="0 0 400 172" role="img" aria-label="A 24-hour clock and a bar with Earth’s history on it. 4.4 billion years ago is 01:02 on Earth’s 24-hour day. Nearest marked moment: the oldest zircons, about 4.4 billion years ago, at 01:02."><circle cx="70" cy="86" r="62" fill="#1c2430"/><path d="M70.0 34.0L70.0 26.0M84.5 31.9L85.5 28.0M98.0 37.5L100.0 34.0M109.6 46.4L112.4 43.6M118.5 58.0L122.0 56.0M124.1 71.5L128.0 70.5M122.0 86.0L130.0 86.0M124.1 100.5L128.0 101.5M118.5 114.0L122.0 116.0M109.6 125.6L112.4 128.4M98.0 134.5L100.0 138.0M84.5 140.1L85.5 144.0M70.0 138.0L70.0 146.0M55.5 140.1L54.5 144.0M42.0 134.5L40.0 138.0M30.4 125.6L27.6 128.4M21.5 114.0L18.0 116.0M15.9 100.5L12.0 101.5M18.0 86.0L10.0 86.0M15.9 71.5L12.0 70.5M21.5 58.0L18.0 56.0M30.4 46.4L27.6 43.6M42.0 37.5L40.0 34.0M55.5 31.9L54.5 28.0" stroke="#958e82" stroke-width="1.5"/><text x="70" y="47" text-anchor="middle">0</text><text x="112" y="90" text-anchor="end">6</text><text x="70" y="133" text-anchor="middle">12</text><text x="28" y="90">18</text><line class="d-hand" x1="70" y1="86" x2="76.5" y2="62.9" stroke="#e1ad66" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="86" r="4" fill="#e1ad66"/><path d="M150 70H388" stroke="#3a4350" stroke-width="10"/><path class="d-tick" d="M160.3 58v24" stroke="#e1ad66" stroke-width="3"/><path class="d-tick" d="M263.8 58v24" stroke="#958e82" stroke-width="1.5"/><path class="d-tick" d="M351.8 58v24" stroke="#958e82" stroke-width="1.5"/><path class="d-tick" d="M382.8 58v24" stroke="#958e82" stroke-width="1.5"/><path class="d-tick" d="M388 58v24" stroke="#958e82" stroke-width="1.5"/><path class="d-marker" d="M160.3 50v40" stroke="#f0ece5" stroke-width="2"/><text class="d-time" x="170" y="44" text-anchor="middle">01:02</text><text x="150" y="106">Earth forms</text><text x="388" y="106" text-anchor="end">today</text></svg>
+        <p class="trap-readout" aria-live="polite">4.4 billion years ago is 01:02 on Earth’s 24-hour day. Nearest marked moment: the oldest zircons, about 4.4 billion years ago, at 01:02.</p>
+        <p class="trap-model">Model: Earth’s 4.6 billion years scaled onto one day, clock time = 24 h × (4.6 − age in billions of years) ÷ 4.6. The ticks are the moments in the list below; the brightest is the one nearest the chosen moment.</p>
+        <dl><div><dt>01:02</dt><dd>Oldest zircons, about 4.4 billion years ago.</dd></div>
           <div><dt>11:28</dt><dd>Great Oxidation, about 2.4 billion years ago.</dd></div>
           <div><dt>20:20</dt><dd>Snowball Earth, about 700 million years ago.</dd></div>
           <div><dt>23:28</dt><dd>Cretaceous hothouse, about 100 million years ago.</dd></div>
           <div><dt>23:59:54</dt><dd>Our species, about 300,000 years ago.</dd></div></dl>
-        <p class="model">Clock time = 24 h × (4.6 − age in billions of years) ÷ 4.6. Interactive version to follow.</p>
       </figure>
     </section>
     <section class="scene" id="the-air-fills-with-oxygen" data-chapter="The air fills with oxygen" aria-labelledby="title-the-air-fills-with-oxygen">
