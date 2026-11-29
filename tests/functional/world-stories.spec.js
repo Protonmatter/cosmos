@@ -656,3 +656,40 @@ test('without its script the oxygen figure shows the same two-billion-year selec
   await expect(figure.getByRole('img')).toHaveAccessibleDescription(/2 billion years ago.*0\.1% and 10%/);
   await expect(figure.getByRole('slider')).toHaveCount(0);
 });
+
+// RFC 0011 stage 2: chapter 14 of the Earth story lets the reader spread the ice.
+test('the ice-albedo figure cools as the ice spreads @REQ STORY-011', async ({ page }) => {
+  await page.goto('/stories/earth.html#snowball-earth');
+  const figure = page.locator('#snowball-earth figure[data-ice]');
+  const edge = figure.getByRole('slider', { name: 'How far the ice has spread' });
+  const readout = figure.locator('.trap-readout');
+  await expect(edge).toBeVisible();
+  await expect(readout).toHaveText('With ice reaching 60° latitude, 13% of the surface is ice, Earth reflects 34% of sunlight and the surface averages about 11 °C.');
+  const capAt60 = await figure.locator('.i-north').getAttribute('height');
+
+  await edge.fill('60');
+  await expect(readout).toHaveText(/30° latitude, 50% of the surface is ice, Earth reflects 45% .* about −2 °C, below freezing\.$/);
+  await expect(edge).toHaveAttribute('aria-valuetext', 'ice to 30 degrees latitude');
+  expect(Number(await figure.locator('.i-north').getAttribute('height'))).toBeGreaterThan(Number(capAt60));
+
+  await edge.fill('90');
+  await expect(readout).toHaveText(/reaching the equator, all of the surface is ice, .* about −23 °C, below freezing\.$/);
+  await expect(edge).toHaveAttribute('aria-valuetext', 'ice to the equator');
+
+  await edge.fill('0');
+  await expect(readout).toHaveText('With no ice, Earth reflects 30% of sunlight and the surface averages about 15 °C.');
+  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+
+  await edge.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(edge).toHaveAttribute('aria-valuetext', 'ice to 89 degrees latitude');
+});
+
+test('without its script the ice-albedo figure shows ice to 60° and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+  await page.route('**/stories/ice-albedo.js', route => route.abort());
+  await page.goto('/stories/earth.html#snowball-earth');
+  const figure = page.locator('#snowball-earth figure[data-ice]');
+  await expect(figure.locator('svg')).toBeVisible();
+  await expect(figure.locator('.trap-readout')).toHaveText(/^With ice reaching 60° latitude/);
+  await expect(figure.getByRole('slider')).toHaveCount(0);
+});
