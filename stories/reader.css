@@ -137,6 +137,52 @@ figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--i
 .evidence .model { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
 .trap-model a { color: inherit; }
 
+/* The oxygen and iron records share a horizontal time axis. */
+.scene:has(> figure:not(.evidence)):has(> [data-oxygen]) > [data-oxygen] {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas: "cap cap" "plot reading" "model reading";
+  align-content: start;
+}
+.oxygen-plot { grid-area: plot; min-width: 0; }
+.oxygen-reading { grid-area: reading; min-width: 0; }
+.oxygen-plot svg { aspect-ratio: 400 / 285; }
+.oxygen-plot svg text { font-size: 14px; }
+.oxygen-plot svg .oxygen-heading { fill: var(--ink); font-weight: 600; }
+.oxygen-plot svg .oxygen-note { fill: var(--gold); }
+.oxygen-plot svg .oxygen-event { font-style: italic; fill: var(--ink-2); }
+.oxygen-plot svg :is(.oxygen-ticks text, .iron-dates text, .oxygen-unit) {
+  font: 12px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.oxygen-plot svg .iron-dates text { fill: var(--ink); }
+.oxygen-grid { stroke: var(--ink-3); stroke-opacity: .32; }
+.oxygen-band { fill: var(--gold); fill-opacity: .18; }
+.oxygen-edge, .oxygen-arrows, .oxygen-near { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.oxygen-near { stroke-dasharray: 2 3; }
+.oxygen-today { fill: var(--bg); stroke: var(--gold); stroke-width: 2; }
+.iron-baseline { stroke: var(--ink-3); }
+.iron-bed { fill: #955b42; }
+.iron-seam { fill: none; stroke: #f2b68d; stroke-width: 1.5; }
+.oxygen-guide { stroke: var(--ink); stroke-dasharray: 2 3; }
+.oxygen-pointer { fill: var(--ink); }
+/* Plot endpoints x=56 and x=380 sit 70 and 394 units into the 400-unit viewBox. */
+.oxygen-plot .trap-control { display: grid; grid-template-columns: 1fr auto; gap: 0; margin: 12px 1.5% 0 17.5%; }
+.oxygen-plot .trap-value { font-size: 14px; }
+/* The thumb centre follows the same 56–380 extent as the SVG, including at either stop. */
+.oxygen-plot input { grid-column: 1 / -1; appearance: none; width: calc(100% + 16px); margin: 0 -8px; height: 44px; background: transparent; cursor: pointer; }
+.oxygen-plot input::-webkit-slider-runnable-track { height: 2px; background: var(--ink-3); }
+.oxygen-plot input::-moz-range-track { height: 2px; background: var(--ink-3); }
+.oxygen-plot input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -7px; border-radius: 50%; background: var(--gold); }
+.oxygen-plot input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--gold); }
+@media (forced-colors: active) {
+  .oxygen-plot input { appearance: auto; }
+}
+.oxygen-reading .trap-readout { margin-bottom: 18px; }
+.oxygen-reading dl > div { grid-template-columns: 1fr; gap: 4px; padding: 12px 0 12px 14px; position: relative; }
+.oxygen-reading [aria-current="true"]::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; border-left: 2px solid var(--gold); }
+.oxygen-reading [aria-current="true"] dt { color: var(--gold); }
+.oxygen-reading dd { font-size: 15px; }
+
 /* Moving on: the landing's round arrows either side of where you are, and the gold pill. */
 .chapter-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 var(--pad); padding: 22px 0; border-top: 1px solid var(--line); }
 .chapter-nav .progress { flex: 1; text-align: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
@@ -206,6 +252,7 @@ dialog::backdrop { background: rgba(0,0,0,.92); }
   .present .scene { aspect-ratio: auto; }
 }
 @media (max-width: 35em) {
+  .oxygen-plot svg :is(.oxygen-ticks text, .iron-dates text, .oxygen-unit) { font-size: 14px; }
   .evidence dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .top nav { gap: 0 14px; }
   .top nav a, .top nav button { font-size: 11px; letter-spacing: .1em; }

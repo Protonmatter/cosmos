@@ -17,6 +17,7 @@
   <script type="module" src="seismic.js"></script>
   <script type="module" src="climate.js"></script>
   <script type="module" src="deep-time.js"></script>
+  <script type="module" src="oxygen.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -308,7 +309,7 @@
         <p class="eyebrow">Earth · Chapter 13 of 20</p>
         <h2 tabindex="-1" id="title-the-air-fills-with-oxygen">The air fills with oxygen</h2>
         <p class="prose">For about the first half of Earth’s history, free oxygen in the air was mostly below a thousandth of a percent of today’s level. Around 2.4 billion years ago, oxygen made by photosynthesising microbes began to accumulate: the Great Oxidation Event. Iron dissolved in the oceans rusted out and settled in striped layers, the banded iron formations. Oxygen stayed low for well over a billion years more before rising toward modern levels.</p>
-        <p class="source"><a href="https://doi.org/10.1038/nature13068">Lyons, Reinhard and Planavsky 2014, Nature</a> · <a href="https://astrobiology.nasa.gov/news/the-biology-behind-banded-iron-formations/">NASA Astrobiology · Banded iron formations</a></p>
+        <p class="source"><a href="https://doi.org/10.1038/nature13068">Lyons, Reinhard and Planavsky 2014, Nature</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/28378894/">Laakso and Schrag 2017, Geobiology</a> · <a href="https://astrobiology.nasa.gov/news/the-biology-behind-banded-iron-formations/">NASA Astrobiology · Banded iron formations</a> · <a href="https://doi.org/10.2138/am.2005.1871">Klein 2005, American Mineralogist</a></p>
       </div>
       <figure>
         <a class="plate" aria-label="Inspect full image: A brown slab of rock with fine wavy layers stacked into a dome, beside a US penny for scale, on pale cloth." href="../stories/observations/tumbiana-stromatolite-2560.webp" data-width="2560">
@@ -317,12 +318,78 @@
         <figcaption>A stromatolite about 2.7 billion years old from the Tumbiana Formation, Western Australia, with a US penny for scale. Its fine layers formed in an ancient lake, a record of microbial life from before the Great Oxidation Event.</figcaption>
         <p class="credit">Tumbiana Formation sample · PIA24240<br>NASA/JPL-Caltech · <a class="product" href="https://images.nasa.gov/details/PIA24240">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Oxygen in the air, as a share of today’s</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Three steps of atmospheric oxygen through time on a log scale. A text explanation follows."><path d="M20 150H380M20 20V150" stroke="#958e82"/><path d="M20 140H190" stroke="#e1ad66" stroke-width="6"/><path d="M190 96H321" stroke="#e1ad66" stroke-width="22" opacity=".6"/><path d="M341 30H380" stroke="#e1ad66" stroke-width="6"/><text x="24" y="132">&lt;0.001%</text><text x="196" y="80">0.1% to 10%</text><text x="300" y="24">today</text><text x="20" y="166">4 billion years ago</text><text x="330" y="166">now</text></svg><dl><div><dt>Before about 2.4 billion years ago</dt><dd>Mostly less than 0.001% of today’s level.</dd></div>
-          <div><dt>Middle Proterozoic</dt><dd>Estimates between about 0.1% and 10%, and still debated.</dd></div>
-          <div><dt>Last 540 million years</dt><dd>Rising to near modern levels.</dd></div></dl>
-        <p class="model">Ranges from published reconstructions (Lyons et al. 2014; Laakso and Schrag 2017), drawn as bands because they are uncertain. Interactive version to follow.</p>
+      <figure class="evidence live" data-oxygen>
+        <figcaption>Four billion years of atmospheric oxygen</figcaption>
+        <div class="oxygen-plot">
+          <svg viewBox="-14 0 400 285" role="img" aria-labelledby="oxygen-title" aria-describedby="oxygen-desc oxygen-readout">
+            <title id="oxygen-title">Atmospheric oxygen and banded iron through time</title>
+            <desc id="oxygen-desc">Oxygen is shown relative to today on a logarithmic scale. Downward arrows mark an upper limit, a bounded band shows the debated range, and the open circle marks today’s reference level. The cursor marks the same age on the oxygen chart and the striped banded-iron track.</desc>
+            <defs>
+              <pattern id="iron-layers" width="12" height="6" patternUnits="userSpaceOnUse">
+                <rect width="12" height="6" class="iron-bed"/>
+                <path d="M0 2Q3 1 6 2T12 2" class="iron-seam"/>
+              </pattern>
+            </defs>
+
+            <text class="oxygen-heading" x="0" y="16">Oxygen relative to today</text>
+            <text class="oxygen-unit" x="380" y="16" text-anchor="end">Log scale</text>
+            <path class="oxygen-grid" d="M56 49H380 M56 72H380 M56 95H380 M56 118H380 M56 141H380 M56 164H380"/>
+            <path class="oxygen-grid" d="M185.6 72V182 M185.6 221V238"/>
+            <g text-anchor="end" class="oxygen-ticks">
+              <text x="49" y="53">100%</text><text x="49" y="76">10%</text>
+              <text x="49" y="99">1%</text><text x="49" y="122">0.1%</text>
+              <text x="49" y="145">0.01%</text><text x="49" y="168">0.001%</text>
+            </g>
+
+            <!-- Limit, interval, and qualitative estimate each have a different mark. -->
+            <path class="oxygen-edge" d="M56 164H185.6"/>
+            <path class="oxygen-arrows" d="M78 164v13m-3.5-4 3.5 4 3.5-4 M118 164v13m-3.5-4 3.5 4 3.5-4 M158 164v13m-3.5-4 3.5 4 3.5-4"/>
+            <rect class="oxygen-band" x="185.6" y="72" width="150.7" height="46"/>
+            <path class="oxygen-edge" d="M185.6 72H336.3 M185.6 118H336.3"/>
+            <path class="oxygen-near" d="M336.3 49H380"/>
+            <circle class="oxygen-today" cx="380" cy="49" r="3.5"/>
+
+            <text class="oxygen-heading" x="0" y="197">Banded iron deposits</text>
+            <g class="iron-dates" text-anchor="middle">
+              <text x="153.2" y="218">3.8–1.8</text>
+              <text x="323.3" y="218">0.8–0.6</text>
+            </g>
+            <path class="iron-baseline" d="M56 229H380"/>
+            <g fill="url(#iron-layers)" class="iron-windows">
+              <rect x="72.2" y="223" width="162" height="12" rx="1"/>
+              <rect x="315.2" y="223" width="16.2" height="12" rx="1"/>
+            </g>
+            <path class="oxygen-grid" d="M56 237v5 M185.6 237v5 M336.3 237v5 M380 237v5"/>
+            <g class="oxygen-ticks" text-anchor="middle">
+              <text x="58" y="257">4 billion years ago</text><text x="185.6" y="257">2.4</text>
+              <text x="332.3" y="257" text-anchor="end">0.54</text><text x="380" y="257" text-anchor="end">Today</text>
+            </g>
+            <text class="oxygen-event" x="185.6" y="278" text-anchor="middle">Great Oxidation</text>
+            <g class="o-marker" transform="translate(218 0)" aria-hidden="true">
+              <path class="oxygen-guide" d="M0 44V176 M0 220V238"/>
+              <path class="oxygen-pointer" d="M-3.5 183h7L0 177z"/>
+            </g>
+            <text class="oxygen-note" x="61" y="157">Upper limit</text>
+            <text class="oxygen-note" x="261" y="90" text-anchor="middle">Estimated range</text>
+            <text class="oxygen-note" x="380" y="37" text-anchor="end">Near modern</text>
+          </svg>
+          <div class="controls" hidden>
+            <div class="trap-control">
+              <label for="oxygen-time">Selected time</label>
+              <span class="trap-value" data-value="time" aria-hidden="true">2 billion years ago</span>
+              <input id="oxygen-time" name="time" type="range" min="0" max="4" step="0.01" value="2" aria-valuetext="2 billion years ago">
+            </div>
+          </div>
+        </div>
+        <div class="oxygen-reading">
+          <p id="oxygen-readout" class="trap-readout" aria-live="polite" aria-atomic="true">2 billion years ago, oxygen in the air was between about 0.1% and 10% of today’s level. Estimates are still debated. Banded iron deposits date to this interval.</p>
+          <dl>
+            <div data-band="archean"><dt>Before the Great Oxidation</dt><dd>Until about 2.4 billion years ago, oxygen stayed mostly below 0.001% of today’s level.</dd></div>
+            <div data-band="proterozoic" aria-current="true"><dt>After the Great Oxidation</dt><dd>Estimates span 0.1% to 10% of today’s level, a hundredfold range.</dd></div>
+            <div data-band="phanerozoic"><dt>The last 540 million years</dt><dd>Oxygen rose toward modern levels. The 100% reference is today’s atmosphere, with about 21% oxygen by volume.</dd></div>
+          </dl>
+        </div>
+        <p class="trap-model">The bands summarize published oxygen estimates for broad intervals. Each grid step up is a tenfold increase. The two striped windows show when banded iron accumulated. Dates are approximate.</p>
       </figure>
     </section>
     <section class="scene" id="snowball-earth" data-chapter="Snowball Earth" aria-labelledby="title-snowball-earth">
