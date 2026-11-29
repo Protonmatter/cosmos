@@ -42,3 +42,24 @@ test('a shallower bowl needs a lower Sun to keep its floor dark @REQ STORY-010',
   assert.ok(shadedFraction(10, 0.05) < shadedFraction(10, 0.2));
   assert.equal(deepestPointDark(10, 0.05), false);
 });
+
+test('the "Never lit" label only appears where it fits between the grazing ray and the floor @REQ STORY-010', async () => {
+  const { coldTrapShapes, LABEL } = await import('../../stories/cold-trap.js');
+  const PLAIN = 70, CX = 214, R = 110, DEPTH = 44, RIM = CX - R;
+  const floor = (x) => PLAIN + DEPTH * (1 - ((x - CX) / R) ** 2);
+  let shown = 0;
+  for (let latitude = 45; latitude <= 90; latitude++) {
+    const s = coldTrapShapes(latitude);
+    if (!s.label) continue;
+    shown++;
+    const tanE = Math.tan(s.elevation * Math.PI / 180);
+    for (let x = s.label.x - LABEL.width / 2; x <= s.label.x + LABEL.width / 2; x += 1) {
+      const ray = PLAIN + tanE * (x - RIM);
+      assert.ok(s.label.y - LABEL.ascent >= ray, `${latitude}°: label top crosses the ray at x=${x}`);
+      assert.ok(s.label.y + LABEL.descent <= floor(x), `${latitude}°: label bottom crosses the floor at x=${x}`);
+    }
+  }
+  assert.ok(shown > 0, 'the label never appears');
+  assert.equal(coldTrapShapes(65).label, null);
+  assert.ok(coldTrapShapes(85).label);
+});

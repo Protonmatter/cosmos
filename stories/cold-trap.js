@@ -40,6 +40,26 @@ const PLAIN = 70, CX = 214, R = 110, DEPTH = 2 * R * DEPTH_RATIO, RIM = CX - R;
 const bowlY = (x) => PLAIN + DEPTH * (1 - ((x - CX) / R) ** 2);
 const n = (v) => Math.round(v * 10) / 10;
 
+/** Box of the "Never lit" label in viewBox units: 13 px Lora, measured in Chromium, plus a margin. */
+export const LABEL = { width: 60, ascent: 12, descent: 4 };
+
+// Put the label where its whole box sits between the grazing ray and the floor, with the most
+// room to spare; when no spot along the shadow is tall enough, leave it out.
+function placeLabel(tanE, edgeX) {
+  const half = LABEL.width / 2, height = LABEL.ascent + LABEL.descent;
+  let best = null;
+  for (let x = RIM + half; x <= edgeX - half; x += 1) {
+    let top = -Infinity, bottom = Infinity;
+    for (let t = x - half; t <= x + half; t += 1) {
+      top = Math.max(top, PLAIN + tanE * (t - RIM));
+      bottom = Math.min(bottom, bowlY(t));
+    }
+    const room = bottom - top - height;
+    if (room >= 0 && (!best || room > best.room)) best = { room, x, y: top + LABEL.ascent + room / 2 };
+  }
+  return best ? { x: n(best.x), y: n(best.y), text: 'Never lit' } : null;
+}
+
 function bowl(from, to, steps = 24) {
   const points = [];
   for (let i = 0; i <= steps; i++) {
@@ -73,10 +93,7 @@ export function coldTrapShapes(latitude) {
   const dark = edgeX > RIM + 0.5 ? `M${bowl(RIM, edgeX).join(' L')}` : '';
   const sun = { x: n(RIM - 88 * cos), y: n(PLAIN - 88 * sin) };
   const fraction = shadedFraction(e);
-  // The label sits halfway between the grazing ray and the floor, under the middle of the shadow.
-  const labelX = (RIM + edgeX) / 2 + 8;
-  const labelY = (PLAIN + tanE * (labelX - RIM) + bowlY(labelX)) / 2 + 4;
-  const label = fraction > 0.3 ? { x: n(labelX), y: n(labelY), text: 'Never lit' } : null;
+  const label = fraction > 0.3 ? placeLabel(tanE, edgeX) : null;
   return { elevation: e, fraction, deepestDark: deepestPointDark(e), ground, shadow, dark, rays, sun, label };
 }
 
