@@ -228,3 +228,8 @@ dialog::backdrop { background: rgba(0,0,0,.92); }
   .plate img:not(.print-ready) { content: var(--print-photo, normal); }
   h1, h2 { font-size: 28pt; }
 }
+
+/* Seismographs in the Earth story's seismic figure: what each records. */
+.q-station[data-kind="both"] { fill: #8fb573; }
+.q-station[data-kind="none"] { fill: #d9654b; }
+.q-station[data-kind="p"] { fill: #e1ad66; }

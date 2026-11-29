@@ -469,3 +469,34 @@ test('without its script the tides figure shows new Moon and no controls @REQ ST
   await expect(figure.locator('.trap-readout')).toHaveText(/^Day 0 after new Moon \(new Moon\)/);
   await expect(figure.getByRole('slider')).toHaveCount(0);
 });
+
+// RFC 0011 stage 2: chapter 9 of the Earth story lets the reader move the earthquake round the globe.
+test('the seismic figure turns the shadow zones with the earthquake @REQ STORY-011', async ({ page }) => {
+  await page.goto('/stories/earth.html#listening-to-the-inside');
+  const figure = page.locator('#listening-to-the-inside figure[data-seismic]');
+  const quake = figure.getByRole('slider', { name: 'Earthquake position' });
+  const readout = figure.locator('.trap-readout');
+  await expect(quake).toBeVisible();
+  await expect(readout).toHaveText(/^With the earthquake at 0°, seismograph A \(50° away\) records P and S waves; B \(130° away\) records no direct P or S waves/);
+  const shadowAt0 = await figure.locator('.q-sshadow').getAttribute('d');
+
+  await quake.fill('90');
+  await expect(readout).toHaveText(/C \(160° away\) records P waves through the core but no S waves\.$/);
+  await expect(figure.locator('.q-station[data-station="C"]')).toHaveAttribute('data-kind', 'p');
+  expect(await figure.locator('.q-sshadow').getAttribute('d')).not.toBe(shadowAt0);
+  await expect(quake).toHaveAttribute('aria-valuetext', '90 degrees');
+  expect(await figure.locator('svg').innerHTML()).not.toContain('NaN');
+
+  await quake.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(quake).toHaveValue('95');
+});
+
+test('without its script the seismic figure shows the earthquake at 0° and no controls @REQ STORY-011 @REQ STORY-003', async ({ page }) => {
+  await page.route('**/stories/seismic.js', route => route.abort());
+  await page.goto('/stories/earth.html#listening-to-the-inside');
+  const figure = page.locator('#listening-to-the-inside figure[data-seismic]');
+  await expect(figure.locator('svg')).toBeVisible();
+  await expect(figure.locator('.trap-readout')).toHaveText(/^With the earthquake at 0°/);
+  await expect(figure.getByRole('slider')).toHaveCount(0);
+});

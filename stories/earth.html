@@ -14,6 +14,7 @@
   <script defer src="reader.js"></script>
   <script type="module" src="seasons.js"></script>
   <script type="module" src="tides.js"></script>
+  <script type="module" src="seismic.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-blue-in-the-picture">Skip to the story</a>
@@ -222,12 +223,17 @@
         <figcaption>The San Andreas Fault crossing the Carrizo Plain, California, from lower right to upper left, in an image from NASA’s Terra satellite. Earthquakes on faults like this send the waves seismographs record around the world.</figcaption>
         <p class="credit">Terra / ASTER · PIA14555<br>NASA/GSFC/METI/ERSDAC/JAROS and U.S./Japan ASTER Science Team · <a class="product" href="https://images.nasa.gov/details/PIA14555">Image record</a></p>
       </figure>
-      <figure class="evidence">
+      <figure class="evidence live" data-seismic>
         <figcaption>Where an earthquake’s waves do not arrive</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Earth in cross-section with the liquid core and the shadow zones. A text explanation follows."><circle cx="200" cy="90" r="74" fill="#2f3d47"/><circle cx="200" cy="90" r="40" fill="#8a5a2b"/><circle cx="200" cy="16" r="5" fill="#e1ad66"/><path d="M129 113A74 74 0 0 0 158 151M271 113A74 74 0 0 1 242 151" stroke="#e1ad66" stroke-width="5" fill="none"/><text x="8" y="140">P shadow</text><text x="330" y="140">P shadow</text><text x="168" y="95">liquid</text></svg><dl><div><dt>0° to 104°</dt><dd>Direct P and S waves arrive.</dd></div>
+        <div class="controls" hidden>
+          <div class="trap-control"><label for="seismic-quake">Earthquake position</label><input id="seismic-quake" name="quake" type="range" min="0" max="355" step="5" value="0" aria-valuetext="0 degrees"><span class="trap-value" data-value="quake" aria-hidden="true">0°</span></div>
+        </div>
+        <svg viewBox="0 0 400 172" role="img" aria-label="Earth in cross-section with the liquid core, the earthquake and the shadow zones. With the earthquake at 0°, seismograph A (50° away) records P and S waves; B (130° away) records no direct P or S waves, in the shadow zone; C (110° away) records no direct P or S waves, in the shadow zone."><circle cx="200" cy="90" r="74" fill="#2f3d47"/><path class="q-direct" d="M200 16L225.3 20.5M200 16L174.7 20.5M200 16L247.6 33.3M200 16L152.4 33.3M200 16L264.1 53M200 16L135.9 53M200 16L272.9 77.2M200 16L127.1 77.2M200 16L272.9 102.8M200 16L127.1 102.8" stroke="#8fb573" stroke-width="1" fill="none"/><circle cx="200" cy="90" r="40" fill="#8a5a2b"/><path class="q-core" d="M200 16L237 154.1M200 16L219.2 161.5M200 16L200 164M200 16L180.8 161.5M200 16L163 154.1" stroke="#e1ad66" stroke-width="1" stroke-dasharray="3 3" fill="none"/><path class="q-pshadow" d="M271.8 107.9A74 74 0 0 1 247.6 146.7" stroke="#d9654b" stroke-width="5" fill="none"/><path class="q-pshadow" d="M152.4 146.7A74 74 0 0 1 128.2 107.9" stroke="#d9654b" stroke-width="5" fill="none"/><path class="q-sshadow" d="M277.6 109.4A80 80 0 0 1 122.4 109.4" stroke="#6aa0c8" stroke-width="2" stroke-dasharray="4 3" fill="none"/><circle class="q-quake" cx="200" cy="16" r="5" fill="#f0ece5"/><path class="q-station" data-station="A" data-kind="both" d="M264.3 31l5 8h-10z"/><path class="q-station" data-station="B" data-kind="none" d="M264.3 139l5 8h-10z"/><path class="q-station" data-station="C" data-kind="none" d="M121.1 113.7l5 8h-10z"/><text x="272.3" y="40">A</text><text x="272.3" y="148">B</text><text x="113.1" y="122.7" text-anchor="end">C</text><text x="184" y="94">liquid</text><path d="M8 30h18" stroke="#8fb573"/><text x="32" y="34">P and S</text><path d="M8 48h18" stroke="#e1ad66" stroke-dasharray="3 3"/><text x="32" y="52">P via core</text><path d="M8 66h18" stroke="#d9654b" stroke-width="5"/><text x="32" y="70">P shadow</text><path d="M8 84h18" stroke="#6aa0c8" stroke-width="2" stroke-dasharray="4 3"/><text x="32" y="88">no S waves</text></svg>
+        <p class="trap-readout" aria-live="polite">With the earthquake at 0°, seismograph A (50° away) records P and S waves; B (130° away) records no direct P or S waves, in the shadow zone; C (110° away) records no direct P or S waves, in the shadow zone.</p>
+        <p class="trap-model">Model: the observed shadow zones, drawn schematically, not ray-traced. Direct P and S waves reach the surface to about 104° from the earthquake; from 104° to 140° no direct P waves arrive; beyond 140° P waves arrive through the core; S waves never pass 104°. Triangles are seismographs: green records P and S, red nothing direct, amber P only.</p>
+        <dl><div><dt>0° to 104°</dt><dd>Direct P and S waves arrive.</dd></div>
           <div><dt>104° to 140°</dt><dd>No direct P waves: the core bends them away.</dd></div>
           <div><dt>Beyond 104°</dt><dd>No S waves at all: they cannot cross a liquid.</dd></div></dl>
-        <p class="model">Angles measured around Earth from the earthquake. Schematic, not ray-traced. Interactive version to follow.</p>
       </figure>
     </section>
     <section class="scene" id="a-river-carries-a-mountain" data-chapter="A river carries a mountain" aria-labelledby="title-a-river-carries-a-mountain">
