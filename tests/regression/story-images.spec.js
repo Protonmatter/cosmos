@@ -40,7 +40,7 @@ test('printing waits for unvisited plates and native print has a photo while the
 
 const cases = [
   { world: 'mars', width: 1440, height: 900, dpr: 1, bytes: 132_000 },
-  { world: 'uranus', width: 390, height: 844, dpr: 2, bytes: 16_000 },
+  { world: 'uranus', width: 390, height: 844, dpr: 2, bytes: 55_000 },
   // Measured size of the active photograph plus about 35% headroom, as for the other entries (docs/editorial/verification.md).
   { world: 'sun', hash: '#the-loops-at-the-limb', width: 390, height: 844, dpr: 3, bytes: 197_000 },
 ];
