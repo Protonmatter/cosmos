@@ -6,6 +6,7 @@ and image swaps are left to the commit history.
 
 ## 2026-11-29
 
+- Keyboard users can reach the “Read the rim evidence” disclosure inside the photograph inspector; Tab no longer skips it (`STORY-014`).
 - Three Moon chapters let readers follow one landmark through an orbit, investigate illumination around Shackleton, and look inside Apollo 17 core 73002 in an X-ray scan.
 - Every Sun, Mercury and Venus chapter now ends with an interactive diagram. Earth's existing evidence diagrams also let readers explore a mechanism, compare observations or change a model input. Each has a readable first view without scripting ([RFC 0012](docs/rfcs/0012-chapter-diagrams.md)).
 - Every chapter of the Moon story has its own photograph, at least 2,000 pixels on its long side: Artemis II views of the near side, Orientale basin, Vavilov on the rim of Hertzsprung and Earthset, Apollo 17 at the split boulder, DSCOVR’s view of the sunlit far side, Clementine’s south polar mosaic and an Apollo 17 core opened in 2019. In the Vavilov chapter, readers can trace the two crater rims and inspect their overlap at higher magnification.

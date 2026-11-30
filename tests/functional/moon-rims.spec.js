@@ -153,3 +153,25 @@ test.describe('photographic evidence without script', () => {
     await expect(scene.getByRole('link', { name: /Basin context/ })).toBeVisible();
   });
 });
+
+test('the inspector wraps keyboard focus through the rim evidence disclosure @REQ STORY-014', async ({ page }) => {
+  await page.goto(chapter);
+  const plate = page.locator('#counting-scars .plate');
+  await plate.press('Enter');
+
+  const dialog = page.locator('dialog');
+  const close = dialog.getByRole('button', { name: 'Close', exact: true });
+  const summary = dialog.locator('.rim-reading summary');
+  await expect(close).toBeFocused();
+
+  await page.keyboard.press('Shift+Tab');
+  await expect(summary).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(dialog.locator('.rim-reading p')).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(plate).toBeFocused();
+});
