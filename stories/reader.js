@@ -76,7 +76,10 @@
     image.src = link.href;
     image.alt = link.querySelector('img').alt;
     image.dataset.width = link.dataset.width;
-    viewer.querySelector('figcaption').textContent = figure.querySelector('figcaption').textContent;
+    const caption = viewer.querySelector('figcaption');
+    caption.textContent = figure.querySelector('figcaption').textContent;
+    const credit = figure.querySelector('.credit');
+    if (credit) caption.append(credit.cloneNode(true));
     viewer.querySelector('[data-product]').href = figure.querySelector('.product').href;
     fit();
     viewer.dispatchEvent(new CustomEvent('cosmos:inspect-photo', { detail: figure }));
