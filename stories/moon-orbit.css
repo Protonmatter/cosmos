@@ -1,0 +1,97 @@
+.moon-orbit { min-width: 0; }
+.moon-orbit > figcaption {
+  margin: 0 0 1rem;
+  font: normal clamp(25px, 2.6vw, 39px)/1.1 var(--heading);
+  letter-spacing: -.015em;
+  text-transform: none;
+  color: var(--ink);
+}
+/* A photograph above gives the model a full row. A narrow column or phone
+   automatically keeps the controls beneath the two views. */
+.moon-orbit-layout {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  align-items: start;
+  gap: .2rem clamp(1.5rem, 4vw, 4rem);
+  min-width: 0;
+}
+.moon-orbit-views {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  max-width: 39rem;
+}
+.moon-orbit-views > div + div { border-left: 1px solid var(--line); }
+.moon-orbit-view-title {
+  text-align: center;
+  font: 600 clamp(.86rem, 1.2vw, 1rem)/1.35 var(--body);
+  color: var(--ink-2);
+}
+.moon-orbit .moon-orbit-views svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  margin: 0 auto;
+}
+.moon-orbit .moon-orbit-views .moon-orbit-earth-label {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 3;
+  paint-order: stroke;
+  font: 16px/1 var(--body);
+}
+.moon-orbit-notes { min-width: 0; }
+.moon-orbit-key, .moon-orbit-model { color: var(--ink-2); font-size: .875rem; line-height: 1.55; }
+.moon-orbit-key { margin: .65rem 0 .8rem; }
+.moon-orbit-controls { display: flex; flex-wrap: wrap; align-items: center; column-gap: .85rem; }
+.moon-orbit-controls fieldset, .moon-orbit-controls legend { margin: 0; padding: 0; border: 0; }
+.moon-orbit-controls fieldset { width: 100%; min-width: 0; }
+.moon-orbit-controls legend, .moon-orbit-range label { font: 600 .9rem/1.35 var(--body); color: var(--ink); }
+.moon-orbit-controls fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  margin-right: .6rem;
+  font: .9rem/1.4 var(--body);
+  cursor: pointer;
+}
+.moon-orbit-controls input { accent-color: var(--gold); }
+.moon-orbit-controls input[type="radio"] { margin: 0; }
+.moon-orbit-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  flex: 1 1 13rem;
+  min-width: 0;
+  margin-top: .3rem;
+}
+.moon-orbit-range span { font-size: .83rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.moon-orbit-range input { display: block; grid-column: 1 / -1; width: 100%; min-height: 44px; margin: 0; }
+.moon-orbit-controls button {
+  min-height: 44px;
+  min-width: 6.25rem;
+  padding: .4rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  font: .9rem/1.4 var(--body);
+  cursor: pointer;
+}
+.moon-orbit-controls button:hover { border-color: var(--gold); }
+.moon-orbit [data-lab-readout] {
+  margin: .75rem 0 .55rem;
+  padding-left: .8rem;
+  border-left: 2px solid var(--gold);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.moon-orbit-model a { text-decoration: underline; text-underline-offset: .15em; }
+@media print {
+  .moon-orbit .moon-orbit-controls { display: none; }
+  .moon-orbit .moon-orbit-views { max-width: 15cm; break-inside: avoid; }
+  .moon-orbit-views svg { print-color-adjust: exact; }
+}

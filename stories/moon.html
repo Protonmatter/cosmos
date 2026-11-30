@@ -10,10 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:wght@400;600&display=swap">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="moon-orbit.css">
+  <link rel="stylesheet" href="moon-polar.css">
+  <link rel="stylesheet" href="moon-core.css">
   <link rel="stylesheet" href="print/moon.css" media="print">
   <link rel="stylesheet" href="moon-rims.css">
   <script defer src="reader.js"></script>
   <script defer src="moon-rims.js"></script>
+  <script type="module" src="moon-orbit.js"></script>
 </head>
 <body>
   <a class="skip" href="#the-dark-patches-have-a-history">Skip to the story</a>
@@ -147,11 +151,67 @@
         <figcaption>In July 2015, DSCOVR’s EPIC camera photographed the sunlit far side of the Moon as it crossed in front of Earth. The spacecraft was about 1.6 million km from Earth. From the ground, a slight apparent rocking called libration lets us glimpse the edges of the far side. Over time, about 59% of the lunar surface comes into view.</figcaption>
         <p class="credit">DSCOVR / EPIC · July 2015<br>NASA/NOAA · <a class="product" href="https://images.nasa.gov/details/from-a-million-miles-away-nasa-camera-shows-moon-crossing-face-of-earth_20129140980_o">Image record</a></p>
       </figure>
-      <figure class="evidence">
-        <figcaption>Synchronous rotation · schematic</figcaption>
-        <svg viewBox="0 0 400 172" role="img" aria-label="Synchronous rotation · schematic. A text explanation follows."><circle cx="191" cy="83" r="24" fill="#5799a8"/><ellipse cx="191" cy="83" rx="124" ry="54" class="leader" stroke-dasharray="4 5"/><g fill="#d3c5ab"><circle cx="67" cy="83" r="12"/><circle cx="315" cy="83" r="12"/><circle cx="191" cy="29" r="12"/><circle cx="191" cy="137" r="12"/></g><g fill="#675b54"><circle cx="73" cy="83" r="3"/><circle cx="309" cy="83" r="3"/><circle cx="191" cy="35" r="3"/><circle cx="191" cy="131" r="3"/></g><text x="225" y="158">Dot = near-side landmark</text></svg><dl><div><dt>One orbit</dt><dd>The Moon circles Earth.</dd></div>
-          <div><dt>One turn</dt><dd>It also rotates once on its axis.</dd></div>
-          <div><dt>View from Earth</dt><dd>Nearly the same hemisphere remains in sight.</dd></div></dl>
+      <figure class="evidence moon-orbit" data-moon-orbit>
+        <figcaption>Follow one crater around Earth</figcaption>
+        <div class="moon-orbit-layout">
+          <div class="moon-orbit-views">
+            <div>
+              <p class="moon-orbit-view-title">Orbit from above</p>
+              <svg viewBox="-99 -99 198 198" role="img" aria-label="Looking down on the Moon’s orbit from the north. The gold mark on the Moon points toward Earth." aria-describedby="moon-orbit-reading" data-orbit-sky>
+                <circle r="70" fill="none" stroke="#726e67" stroke-width="1.3"/>
+                <path d="M-45 -54l-9 3 3-8" fill="none" stroke="#c9c2b6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="0" y1="0" x2="70" y2="0" stroke="#9b9181" stroke-dasharray="2 4" data-orbit-sightline/>
+                <circle r="21" fill="#306070" stroke="#92c1c8"/>
+                <g stroke="#83b0b7" fill="none" opacity=".8">
+                  <ellipse rx="12" ry="21"/><path d="M-21 0h42m-38-12q17 5 34 0m-34 24q17-5 34 0"/>
+                </g>
+                <text y="39" text-anchor="middle" class="moon-orbit-earth-label">Earth</text>
+                <g transform="translate(70 0)" data-orbit-body>
+                  <circle r="17" fill="#a19b90" stroke="#e0dad0"/>
+                  <g data-orbit-heading>
+                    <path d="M0 0H-17" stroke="#423422" stroke-width="4.5"/>
+                    <path d="M0 0H-17" stroke="#f3bf65" stroke-width="2"/>
+                    <circle cx="-17" r="3.6" fill="#f3bf65" stroke="#5a4530" stroke-width="1.5"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div>
+              <p class="moon-orbit-view-title">Moon from Earth</p>
+              <svg viewBox="-99 -99 198 198" role="img" aria-label="A gold-ringed crater at the center of the Moon’s disk as seen from Earth." aria-describedby="moon-orbit-reading" data-orbit-disk>
+                <circle r="72" fill="#88847d" stroke="#e0dad0" stroke-width="1.4"/>
+                <g fill="none" stroke="#bcb7ad" stroke-width=".85">
+                  <path d="M-62.35 -36h124.7M-72 0H72M-62.35 36h124.7"/>
+                  <path d="M0 -72A50.91 72 0 0 0 0 72M0 -72V72M0 -72A50.91 72 0 0 1 0 72" data-orbit-meridians/>
+                </g>
+                <g data-orbit-crater>
+                  <path fill="#f7cc7e" d="M-13.74 0a13.74 13.74 0 1 0 27.48 0a13.74 13.74 0 1 0 -27.48 0Z"/>
+                  <path fill="#4b443b" d="M-9.39 0a9.39 9.39 0 1 0 18.78 0a9.39 9.39 0 1 0 -18.78 0Z"/>
+                  <path fill="#f7cc7e" d="M-3.14 0a3.14 3.14 0 1 0 6.28 0a3.14 3.14 0 1 0 -6.28 0Z"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="moon-orbit-notes">
+            <p class="moon-orbit-key">The gold mark follows the same model crater on the Moon’s equator in both views.</p>
+            <div class="moon-orbit-controls" hidden>
+              <fieldset>
+                <legend>Moon’s spin</legend>
+                <label><input type="radio" name="moon-orbit-spin" value="synchronous" checked> One turn per orbit</label>
+                <label><input type="radio" name="moon-orbit-spin" value="fixed"> No rotation</label>
+              </fieldset>
+              <div class="moon-orbit-range">
+                <label for="moon-orbit-angle">Orbit position</label>
+                <span aria-hidden="true" data-orbit-angle>0° · Start</span>
+                <input type="range" id="moon-orbit-angle" min="0" max="360" step="1" value="0" list="moon-orbit-quarters" aria-valuetext="0 degrees, start">
+                <datalist id="moon-orbit-quarters"><option value="0"></option><option value="90"></option><option value="180"></option><option value="270"></option><option value="360"></option></datalist>
+              </div>
+              <button type="button" data-orbit-play>Play orbit</button>
+            </div>
+            <p id="moon-orbit-reading" data-lab-readout aria-live="polite" aria-atomic="true">At the start, the crater faces Earth. Half a turn during half an orbit will keep it centered.</p>
+            <p class="moon-orbit-model">The model uses a circular orbit and exaggerates the sizes for visibility. The real Moon appears to rock slightly. This libration lets us see a little beyond the usual edge over time. <a href="https://svs.gsfc.nasa.gov/4709/">NASA’s rotation model</a> · <a href="https://svs.gsfc.nasa.gov/10836/">See libration</a></p>
+          </div>
+        </div>
       </figure>
     </section>
     <section class="scene" id="a-crater-that-keeps-its-night" data-chapter="A crater that keeps its night" aria-labelledby="title-a-crater-that-keeps-its-night">
@@ -167,6 +227,65 @@
         </a>
         <figcaption>The Moon’s south polar region, centred on the pole on Shackleton’s rim, in a mosaic of about 1,500 Clementine images from 1994. Faint grid lines mark latitude and longitude. Using later elevation maps, researchers estimated that within 10° of each pole, about 16,000 km² in the south and 13,000 km² in the north never receive direct sunlight.</figcaption>
         <p class="credit">Clementine · 1994 · PIA00001 · cropped to the centre of the mosaic<br>NASA/JPL/USGS · <a class="product" href="https://images.nasa.gov/details/PIA00001">Image record</a></p>
+      </figure>
+      <figure class="evidence polar-comparison" aria-labelledby="polar-title">
+        <figcaption id="polar-title">How often does sunlight reach Shackleton?</figcaption>
+        <div class="polar-content">
+          <fieldset class="polar-controls">
+            <legend>Clementine field of view</legend>
+            <label><input type="radio" name="clementine-extent" value="detail" checked> Match LROC · 88°S to pole</label>
+            <label><input type="radio" name="clementine-extent" value="region"> Wider region · 85°S to pole</label>
+          </fieldset>
+          <svg class="polar-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="polar-shackleton" d="M192.8 231.3 L193.2 217.8 197.5 205.1 204.2 194.1 217.3 186.5 231.2 186.5 243.5 191.1 251.5 197.5 258.7 208.4 261.6 221.9 260.4 235.9 254.5 246.0 245.6 252.8 233.8 255.8 219.4 256.1 205.1 248.9 199.6 242.6 Z"/>
+              <path id="polar-cross" d="M194 200h12m-6-6v12"/>
+            </defs>
+          </svg>
+          <div class="polar-pair">
+            <div class="polar-panel">
+              <h3>Clementine mosaic</h3>
+              <p class="polar-subtitle">Visible light · 1994</p>
+              <div class="polar-map polar-detail">
+                <img loading="lazy" decoding="async" src="observations/moon-clementine-88s.webp" width="758" height="758" alt="Inside the 88°S circle, sunlight picks out short arcs of Shackleton’s rim just below and right of the pole. Most of the floor lacks visible detail.">
+                <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                  <use href="#polar-shackleton" class="polar-outline"/><use href="#polar-cross" class="polar-cross"/>
+                </svg>
+              </div>
+              <div class="polar-map polar-region">
+                <img loading="lazy" decoding="async" src="observations/moon-clementine-85s.webp" width="768" height="768" alt="Clementine’s wider view from 85°S shows a cluster of craters around the pole. The dotted inner circle locates LROC’s 88°S coverage.">
+                <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                  <circle class="polar-footprint" cx="200" cy="200" r="80.1"/>
+                  <use href="#polar-shackleton" class="polar-outline" transform="translate(200 200) scale(.4004) translate(-200 -200)"/><use href="#polar-cross" class="polar-cross"/>
+                </svg>
+              </div>
+              <div class="polar-map-key" role="group" aria-label="Landmarks on both maps">
+                <span><i class="polar-rim-key" aria-hidden="true"></i>Shackleton’s approximate rim</span>
+                <span><b class="polar-pole-key" aria-hidden="true">+</b>South pole</span>
+                <span class="polar-region"><i class="polar-field-key" aria-hidden="true"></i>LROC field of view</span>
+              </div>
+            </div>
+            <div class="polar-panel">
+              <h3>LROC illumination map</h3>
+              <p class="polar-subtitle">1,700 images · six months</p>
+              <div class="polar-map">
+                <img loading="lazy" decoding="async" src="observations/moon-lroc-illumination-88s.jpg" width="1214" height="1214" alt="Within 88°S, Shackleton’s floor is black and its narrow rim is bright. Nearby craters show dark interiors and brighter ridges.">
+                <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                  <use href="#polar-shackleton" class="polar-outline"/><use href="#polar-cross" class="polar-cross"/>
+                </svg>
+              </div>
+              <div class="polar-frequency" role="group" aria-label="LROC illumination legend">
+                <p>Share of observations in sunlight</p>
+                <div class="polar-gradient" aria-hidden="true"></div>
+                <div class="polar-range"><span>0% · never seen lit</span><span>100% · always seen lit</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="polar-reading">Clementine caught sunlight on a sliver of the rim. LROC repeatedly saw sunlight there while the floor stayed dark. On this map, 0% means the camera never saw that ground in direct sunlight during these six months. A permanently shadowed location stays out of direct sunlight at every solar angle.</p>
+          <p class="credit">Both maps place 0° longitude at the top. Clementine image by NASA/JPL/USGS. LROC image by NASA/GSFC/Arizona State University.
+            <a href="https://science.nasa.gov/photojournal/south-pole-region-of-the-moon-as-seen-by-clementine/">Clementine mosaic</a> · <a href="https://lroc.im-ldi.com/images/271">LROC map and method</a> · <a href="https://planetarynames.wr.usgs.gov/Feature/5450">IAU crater outline</a>
+          </p>
+        </div>
       </figure>
     </section>
     <section class="scene" id="the-other-shore" data-chapter="The other shore" aria-labelledby="title-the-other-shore">
@@ -195,8 +314,40 @@
         <a class="plate" aria-label="Inspect full image: Three curators in cleanroom caps lean towards a glovebox window, where a long sample tube rests in its bag." href="../stories/observations/apollo17-drive-tube-2560.webp" data-width="2560">
           <img loading="lazy" decoding="async" src="../stories/observations/apollo17-drive-tube-720.webp" srcset="../stories/observations/apollo17-drive-tube-720.webp 720w, ../stories/observations/apollo17-drive-tube-1440.webp 1440w, ../stories/observations/apollo17-drive-tube-2560.webp 2560w" sizes="(max-width: 760px) 94vw, (orientation: portrait) and (max-width: 1100px) 90vw, (min-width: 1440px) 680px, 49vw" width="2560" height="1426" alt="Three curators in cleanroom caps lean towards a glovebox window, where a long sample tube rests in its bag.">
         </a>
-        <figcaption>Curators position an Apollo 17 drive tube before extruding sample 73002 at NASA’s Johnson Space Center on 5 November 2019. Collected in 1972 and kept until then, the tube holds lunar soil in the order it lay below the surface.</figcaption>
+        <figcaption>Curators position an Apollo 17 drive tube before extruding sample 73002 at NASA’s Johnson Space Center on 5 November 2019. The crew collected the tube in 1972. Before opening it, researchers scanned the soil and rock fragments inside to record their positions.</figcaption>
         <p class="credit">Johnson Space Center · 5 November 2019 · jsc2019e063585 · photograph by James Blair · cropped to remove the bright bench<br>NASA · <a class="product" href="https://images.nasa.gov/details/jsc2019e063585">Image record</a></p>
+      </figure>
+      <figure class="evidence moon-core" aria-labelledby="moon-core-title">
+        <figcaption id="moon-core-title">Look inside Apollo 17 core 73002</figcaption>
+        <div class="core-layout">
+          <fieldset class="core-controls">
+            <legend>Inspect the 2019 X-ray CT scan</legend>
+            <label><input type="radio" name="core-view" value="whole" checked> Whole tube</label>
+            <label><input type="radio" name="core-view" value="slice"> Cross-section</label>
+          </fieldset>
+          <div class="core-plate">
+            <img class="core-whole" loading="lazy" decoding="async" src="observations/moon-73002-ct.webp" width="606" height="557" alt="A lengthwise scan of the sample tube at left. A red line leads from the soil column to a circular cross-section at right. Both views include scale bars.">
+            <svg class="core-slice" viewBox="235 118 355 372" role="img" aria-label="Across the tube at the marked depth, one bright angular fragment sits to the left. Larger gray fragments lie to the right among fine soil. The white bar is one centimetre.">
+              <image href="observations/moon-73002-ct.webp" width="606" height="557"/>
+            </svg>
+          </div>
+          <div class="core-notes">
+            <div class="core-whole">
+              <h3>Find the red line</h3>
+              <p>Start at the 5 cm scale bar. Follow the narrow tube up to the red line. The round view cuts across the sample at that depth, like a slice through a loaf.</p>
+            </div>
+            <div class="core-slice">
+              <h3>Find a fragment and its neighbours</h3>
+              <p>Look for the bright, angular piece left of centre. Compare its width with the 1 cm bar, then look at what touches it. The scan records both the piece and its surroundings.</p>
+            </div>
+            <p>The researchers scanned the upper tube before opening it. The material had been compacted during handling. The scan records how the pieces sat at the time of imaging.</p>
+            <p class="credit">Scanned at the University of Texas at Austin’s High-Resolution X-ray CT Facility. NASA Johnson Space Center published the scan in its <a href="https://ares.jsc.nasa.gov/astromaterials-newsletter/vol2-no1/apollo-sample-news.cfm">Astromaterials Newsletter, Figure 2</a> · <a href="https://ntrs.nasa.gov/citations/20250007756">Read the whole-core study</a></p>
+          </div>
+          <details class="core-question">
+            <summary>What would we lose if these grains were poured into a bag?</summary>
+            <p>We could still measure the size and composition of individual grains. Mixing them would erase which fragments touched, and which came from above or below the red line. The scan preserves those relationships for later study.</p>
+          </details>
+        </div>
       </figure>
     </section>
     <nav class="chapter-nav" aria-label="Chapter navigation" hidden>
