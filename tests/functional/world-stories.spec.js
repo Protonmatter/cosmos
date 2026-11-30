@@ -77,6 +77,28 @@ test('the image dialog keeps and restores focus @REQ STORY-004', async ({ page }
   await expect(page).toHaveURL(/#a-globe-built-from-echoes$/);
 });
 
+test('the inspector shows the current photograph’s credit and license @REQ STORY-004', async ({ page }) => {
+  await page.goto('/stories/jupiter.html');
+  const chapter = page.locator('.scene:visible');
+  const dialog = page.getByRole('dialog');
+  const credit = dialog.locator('.credit');
+
+  await chapter.locator('.plate').click();
+  await expect(credit).toHaveText(await chapter.locator('.credit').innerText(), { useInnerText: true });
+  await expect(credit).toContainText('M.H. Wong');
+  const license = dialog.getByRole('link', { name: 'CC BY 4.0' });
+  await expect(license).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/4.0/');
+  await expect(license).toBeVisible();
+
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await page.locator('.chapter-nav .next').click();
+  await expect(chapter).toHaveAttribute('id', 'different-winds-share-a-latitude-line');
+  await chapter.locator('.plate').click();
+  await expect(credit).toHaveCount(1);
+  await expect(credit).toHaveText(await chapter.locator('.credit').innerText(), { useInnerText: true });
+  await expect(license).toHaveCount(0);
+});
+
 test.describe('plain HTML reader', () => {
   test.use({ javaScriptEnabled: false });
   test('chapters are readable at narrow and landscape sizes @REQ STORY-003', async ({ page }) => {
