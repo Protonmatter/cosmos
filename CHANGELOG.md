@@ -4,6 +4,10 @@ The site is continuously deployed from `main` and carries no version number, so
 entries are dated rather than released. Notable changes only — routine copy fixes
 and image swaps are left to the commit history.
 
+## 2026-11-30
+
+- Every chapter of the Saturn story has its own photograph, at least 2,000 pixels on its long side: Cassini’s 2004 portrait, 2009 equinox view and last full mosaic, Voyager 2’s C-ring ringlets, Daphnis raising waves in the Keeler Gap, Daphnis beside Atlas and Pan, the E ring backlit around Enceladus, and an ultraviolet scan of ring composition.
+
 ## 2026-11-29
 
 - Every chapter of the Jupiter story has its own photograph, at least 2,000 pixels on its long side: Hubble’s view of the cloud bands, Cassini’s north polar map and jet-stream chevrons, the Great Red Spot and northern vortices from JunoCam, a Deep Space Network antenna, Juno under test and Galileo’s Io.

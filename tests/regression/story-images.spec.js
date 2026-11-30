@@ -4,11 +4,11 @@ test('printing waits for unvisited plates and native print has a photo while the
   await page.goto('/stories/saturn.html');
   const photos = page.locator('.scene .plate img');
   await photos.first().evaluate(img => img.decode());
-  const unvisited = photos.nth(1);
+  const unvisited = page.locator('.scene .plate img[src*="daphnis-keeler-waves"]');
   await expect(unvisited).toHaveAttribute('loading', 'lazy');
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route('**/daphnis-*.webp', async route => {
+  await page.route('**/daphnis-keeler-waves-*.webp', async route => {
     await gate;
     await route.continue();
   });
@@ -18,7 +18,7 @@ test('printing waits for unvisited plates and native print has a photo while the
         .map(img => img.complete && img.naturalWidth > 0);
     };
   });
-  const request = page.waitForRequest('**/daphnis-*.webp');
+  const request = page.waitForRequest('**/daphnis-keeler-waves-*.webp');
   try {
     await page.getByRole('button', { name: 'Print story' }).click();
     await request;
@@ -34,7 +34,7 @@ test('printing waits for unvisited plates and native print has a photo while the
   } finally {
     release();
   }
-  await expect.poll(() => page.evaluate(() => window.printedPhotos)).toEqual([true, true, true, true]);
+  await expect.poll(() => page.evaluate(() => window.printedPhotos)).toEqual(Array(8).fill(true));
   await expect(page.locator('.scene:visible')).toHaveCount(1);
 });
 

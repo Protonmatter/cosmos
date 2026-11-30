@@ -152,6 +152,21 @@ Every chapter of the Jupiter story now has its own photograph. The Cassini portr
 | jupiter-north-vortices | Juno / JunoCam · 5 July 2022, perijove 43 · PIA25017 · processed from raw JunoCam data by citizen scientist Brian Swift; the NASA record lists “© CC BY” without a licence version | Image data NASA/JPL-Caltech/SwRI/MSSS · processing Brian Swift, CC BY | 2077 × 3568 | 720 × 1237, 1440 × 2474, 2077 × 3568 | [Product record](https://images.nasa.gov/details/PIA25017) |
 | jupiter-north-polar-map | Cassini / ISS narrow-angle camera · 11–12 December 2000 flyby images · north polar projection · PIA07783 | NASA/JPL/Space Science Institute | 2231 × 2266 | 720 × 731, 1440 × 1463, 2231 × 2266 | [Product record](https://images.nasa.gov/details/PIA07783) |
 
+## Saturn story photographs
+
+Every chapter of the Saturn story now has its own photograph. Before this change the story used a 3545-pixel planet portrait, a 1580-pixel Enceladus plume and one 1020-pixel Daphnis view twice; the Daphnis view is replaced by a 2,328-pixel colour mosaic of the same Keeler Gap waves. Two Cassini mosaics wider than about 2.3:1 were trimmed at the sides to 2:1 so the story's fade at the top and bottom of a plate does not leave bright edges on narrow screens. Three images use false or enhanced colour, and their captions say so. All eight are NASA products.
+
+| Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
+| --- | --- | --- | --- | --- | --- |
+| saturn-cassini-portrait | Cassini / ISS · 6 October 2004 · 126-image natural-colour mosaic from about 6.3 million km · PIA06193 | NASA/JPL/Space Science Institute | 8888 × 4544 | 720 × 368, 1440 × 736, 2560 × 1309 | [Product record](https://images.nasa.gov/details/PIA06193) |
+| saturn-ringlets-voyager | Voyager 2 · 23 August 1981 · C ring with B ring at top and left, ultraviolet, clear and green filters from 2.7 million km · PIA01531 · scanned from physical media | NASA/JPL | 2090 × 2328 | 720 × 802, 1440 × 1604, 2090 × 2328 | [Product record](https://images.nasa.gov/details/PIA01531) |
+| daphnis-keeler-waves | Cassini / ISS narrow-angle camera · about 28,000 km from Daphnis, about 15 degrees above the rings · enhanced colour painted onto PIA17212 by Tilmann Denk (Freie Universität Berlin) · PIA23167, released 13 June 2019 | NASA/JPL-Caltech/Space Science Institute | 2328 × 1650 | 720 × 510, 1440 × 1021, 2328 × 1650 | [Product record](https://images.nasa.gov/details/PIA23167) |
+| atlas-daphnis-pan | Cassini / ISS narrow-angle camera · Atlas 12 April 2017, Pan 7 March 2017, Daphnis 16 January 2017 · montage at one scale, Daphnis coloured from a single green-filter image · PIA21449 | NASA/JPL-Caltech/Space Science Institute | 1667 × 2500 | 720 × 1080, 1440 × 2160, 1667 × 2500 | [Product record](https://images.nasa.gov/details/PIA21449) |
+| saturn-e-ring-backlit | Cassini / ISS wide-angle camera · 19 July 2013, from Saturn's shadow · 141-image natural-colour mosaic with faint rings and moons brightened · PIA17172 · cropped to x 1000–8000 (2:1), keeping Enceladus at left | NASA/JPL-Caltech/Space Science Institute | 9000 × 3500 | 720 × 360, 1440 × 720, 2560 × 1280 | [Product record](https://images.nasa.gov/details/PIA17172) |
+| rings-uvis-composition | Cassini / Ultraviolet Imaging Spectrograph · 30 June 2004, orbit insertion · outer C ring and inner B ring in false colour · PIA05076 | NASA/JPL/University of Colorado | 2140 × 1482 | 720 × 499, 1440 × 997, 2140 × 1482 | [Product record](https://images.nasa.gov/details/PIA05076) |
+| saturn-equinox-2009 | Cassini / ISS wide-angle camera · 12 August 2009, about 1.25 days after equinox · 75-image natural-colour mosaic, enhanced to show the rings · PIA11667 | NASA/JPL/Space Science Institute | 7227 × 3847 | 720 × 383, 1440 × 767, 2560 × 1363 | [Product record](https://images.nasa.gov/details/PIA11667) |
+| saturn-cassini-farewell | Cassini / ISS wide-angle camera · 13 September 2017 · 42-image natural-colour mosaic, Cassini's last full view of Saturn · PIA17218 · cropped to x 500–5500 (2:1) | NASA/JPL-Caltech/Space Science Institute | 6000 × 2500 | 720 × 360, 1440 × 720, 2560 × 1280 | [Product record](https://images.nasa.gov/details/PIA17218) |
+
 ## Moon investigations
 
 ### South polar comparison
