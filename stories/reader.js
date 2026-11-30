@@ -87,7 +87,7 @@
   });
   viewer.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const stops = [...viewer.querySelectorAll('button, a[href], [tabindex="0"]')];
+    const stops = [...viewer.querySelectorAll('button, a[href], summary, [tabindex="0"]')];
     const first = stops[0], last = stops[stops.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
