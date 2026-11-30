@@ -154,25 +154,24 @@ test.describe('photographic evidence without script', () => {
   });
 });
 
-// Codex review on #40: the inspector's focus trap must include the cloned disclosure.
-test('the rim evidence disclosure is a focus stop inside the inspector @REQ STORY-014', async ({ page }) => {
+test('the inspector wraps keyboard focus through the rim evidence disclosure @REQ STORY-014', async ({ page }) => {
   await page.goto(chapter);
-  await page.locator('#counting-scars .plate').press('Enter');
+  const plate = page.locator('#counting-scars .plate');
+  await plate.press('Enter');
+
   const dialog = page.locator('dialog');
-  await expect(dialog).toBeVisible();
+  const close = dialog.getByRole('button', { name: 'Close', exact: true });
   const summary = dialog.locator('.rim-reading summary');
-  await expect(summary).toHaveCount(1);
-  const reached = [];
-  for (let i = 0; i < 20; i++) {
-    await page.keyboard.press('Tab');
-    reached.push(await page.evaluate(() => {
-      const el = document.activeElement;
-      return { inDialog: !!el.closest('dialog'), summary: el.matches('dialog .rim-reading summary') };
-    }));
-  }
-  expect(reached.every(stop => stop.inDialog)).toBe(true);
-  expect(reached.some(stop => stop.summary)).toBe(true);
-  await summary.focus();
+  await expect(close).toBeFocused();
+
+  await page.keyboard.press('Shift+Tab');
+  await expect(summary).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(dialog.locator('.rim-reading p')).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(plate).toBeFocused();
 });
