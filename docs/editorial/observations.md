@@ -167,6 +167,20 @@ Every chapter of the Saturn story now has its own photograph. Before this change
 | saturn-equinox-2009 | Cassini / ISS wide-angle camera · 12 August 2009, about 1.25 days after equinox · 75-image natural-colour mosaic, enhanced to show the rings · PIA11667 | NASA/JPL/Space Science Institute | 7227 × 3847 | 720 × 383, 1440 × 767, 2560 × 1363 | [Product record](https://images.nasa.gov/details/PIA11667) |
 | saturn-cassini-farewell | Cassini / ISS wide-angle camera · 13 September 2017 · 42-image natural-colour mosaic, Cassini's last full view of Saturn · PIA17218 · cropped to x 500–5500 (2:1) | NASA/JPL-Caltech/Space Science Institute | 6000 × 2500 | 720 × 360, 1440 × 720, 2560 × 1280 | [Product record](https://images.nasa.gov/details/PIA17218) |
 
+## Uranus story photographs
+
+Every chapter of the Uranus story now has its own photograph. Before this change the story opened with the 1920-pixel Voyager portrait and used the Webb infrared compass image twice; *A new view in infrared* keeps the Webb image and *What a patient observer sees* now compares Hubble's 2014 and 2022 views. Uranus has few NASA images at 2,000 pixels or more, so three chapters show context rather than the planet: Voyager 2 before launch, a SOHO prominence for the solar-wind chapter, and Hubble's 1998 rings and moons for the origin chapter. ESA/Hubble images are CC BY 4.0 and were resized; the aurora collage was also cropped. Hubble's 2011 aurora composites (opo1221a, potw1714a, 1843 × 1559) and the 2025 twenty-year grid (opo2511, 1500 × 1600) were considered and are below the size floor.
+
+| Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
+| --- | --- | --- | --- | --- | --- |
+| uranus-voyager-true-false | Voyager 2 narrow-angle camera · 17 January 1986, 9.1 million km · true colour (left) and contrast-enhanced false colour (right) · PIA00032 | NASA/JPL | 2000 × 1000 | 720 × 360, 1440 × 720, 2000 × 1000 | [Product record](https://images.nasa.gov/details/PIA00032) |
+| uranus-voyager-haze | Voyager 2 · computer enhancement of upper-atmosphere haze · released 2 November 1998 · PIA01488 | NASA/JPL/USGS | 2118 × 2618 | 720 × 890, 1440 × 1780, 2118 × 2618 | [Product record](https://images.nasa.gov/details/PIA01488) |
+| voyager2-testing-1977 | Archival photograph · 23 March 1977 · engineers working on Voyager 2 · PIA21736 | NASA/JPL-Caltech | 3029 × 2410 | 720 × 573, 1440 × 1146, 2560 × 2037 | [Product record](https://images.nasa.gov/details/PIA21736) |
+| uranus-aurorae-2022 | Hubble / STIS · 8 and 10 October 2022 · first two of three panels of heic2503a; outer white border cropped and the white divider between panels painted black so no bright line reaches the plate edge | ESA/Hubble, NASA, L. Lamy, L. Sromovsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 3817 × 1240 | 720 × 347, 1440 × 695, 2528 × 1220 | [ESA/Hubble image record](https://esahubble.org/images/heic2503a/) · [Usage terms](https://esahubble.org/copyright/) |
+| soho-handle-prominence | SOHO / Extreme Ultraviolet Imaging Telescope · 1999 · handle-shaped prominence · PIA03149 | ESA/NASA/SOHO | 2100 × 2034 | 720 × 697, 1440 × 1395, 2100 × 2034 | [Product record](https://images.nasa.gov/details/PIA03149) |
+| uranus-hubble-rings-moons | Hubble / NICMOS · 8 August 1998 · near-infrared false colour by Erich Karkoschka · PIA02963 · cropped to x 80–2320, y 166–2405 inside the white frame line | NASA/JPL/STScI | 2400 × 2433 | 720 × 720, 1440 × 1439, 2240 × 2239 | [Product record](https://images.nasa.gov/details/PIA02963) |
+| uranus-hubble-2014-2022 | Hubble / WFC3 · November 2014 and November 2022 (OPAL) · side-by-side collage heic2303f, full frame resized | NASA, ESA, STScI, A. Simon (NASA-GSFC), M. H. Wong (UC Berkeley), J. DePasquale (STScI) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2760 × 1388 | 720 × 362, 1440 × 724, 2560 × 1287 | [ESA/Hubble image record](https://esahubble.org/images/heic2303f/) · [Usage terms](https://esahubble.org/copyright/) |
+
 ## Moon investigations
 
 ### South polar comparison
