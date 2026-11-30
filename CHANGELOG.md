@@ -6,6 +6,7 @@ and image swaps are left to the commit history.
 
 ## 2026-11-29
 
+- Every chapter of the Mars story has its own photograph, at least 2,000 pixels on its long side: Kodiak, the “Enchanted Lake” layers at the foot of Jezero’s delta, Valles Marineris, clouds over Mont Mercou, MAVEN’s ultraviolet view of escaping hydrogen, ice exposed by a new crater in Arcadia Planitia, Perseverance beside “Cheyava Falls” and Jezero’s delta from orbit.
 - Keyboard users can reach the “Read the rim evidence” disclosure inside the photograph inspector; Tab no longer skips it (`STORY-014`).
 - Three Moon chapters let readers follow one landmark through an orbit, investigate illumination around Shackleton, and look inside Apollo 17 core 73002 in an X-ray scan.
 - Every Sun, Mercury and Venus chapter now ends with an interactive diagram. Earth's existing evidence diagrams also let readers explore a mechanism, compare observations or change a model input. Each has a readable first view without scripting ([RFC 0012](docs/rfcs/0012-chapter-diagrams.md)).
