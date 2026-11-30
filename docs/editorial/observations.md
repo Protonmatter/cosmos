@@ -137,6 +137,21 @@ Every chapter of the Mars story now has its own photograph. *A hill that once be
 | cheyava-falls-selfie | Perseverance / WATSON · 23 July 2024 (sol 1218) · PIA26344 · rover selfie with “Cheyava Falls” | NASA/JPL-Caltech/MSSS | 10502 × 7458 | 720 × 511, 1440 × 1023, 2560 × 1818 | [Product record](https://images.nasa.gov/details/PIA26344) |
 | jezero-delta-hrsc | Mars Express / High Resolution Stereo Camera · released 21 September 2020 · PIA24096 · Jezero crater and its delta · resized and encoded as WebP | ESA/DLR/FU-Berlin · [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) | 4096 × 3879 | 720 × 682, 1440 × 1364, 2560 × 2424 | [ESA image record](https://www.esa.int/ESA_Multimedia/Images/2021/02/Jezero_Crater_delta) · [NASA release](https://images.nasa.gov/details/PIA24096) |
 
+## Jupiter story photographs
+
+Every chapter of the Jupiter story now has its own photograph. The Cassini portrait stays as the story's portrait; *A World in Motion* and *Back above the bands* no longer repeat it, and *A moon caught in the pull* replaces the 960-pixel Io plume with Galileo's global view. Two JunoCam images were processed by citizen scientists; their NASA records list “© CC BY” without a version, and the captions credit the processors. JunoCam products marked CC BY-NC-SA (PIA21778, PIA21970, PIA21971) were considered and not used.
+
+| Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
+| --- | --- | --- | --- | --- | --- |
+| jupiter-hubble-opal | Hubble / Wide Field Camera 3 · 27 June 2019 · OPAL observation heic1914a · full frame resized and encoded as WebP | NASA, ESA, A. Simon (Goddard Space Flight Center), and M.H. Wong (University of California, Berkeley) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 3050 × 3050 | 720 × 720, 1440 × 1440, 2560 × 2560 | [ESA/Hubble image record](https://esahubble.org/images/heic1914a/) · [Usage terms](https://esahubble.org/copyright/) |
+| jupiter-jet-chevrons | Cassini / ISS · released 13 March 2012 · PIA15232 · labels from the original release | NASA/JPL-Caltech/Space Science Institute | 3000 × 1692 | 720 × 406, 1440 × 812, 2560 × 1444 | [Product record](https://images.nasa.gov/details/PIA15232) |
+| great-red-spot-junocam | Juno / JunoCam · 10 July 2017, perijove 7 · PIA25011 · processed from raw JunoCam data by citizen scientist Andrea Luck; the NASA record lists “© CC BY” without a licence version | Image data NASA/JPL-Caltech/SwRI/MSSS · processing Andrea Luck, CC BY | 4500 × 2531 | 720 × 405, 1440 × 810, 2560 × 1440 | [Product record](https://images.nasa.gov/details/PIA25011) |
+| dsn-dss53-night | Deep Space Network Madrid · DSS-53, 34 m beam waveguide antenna, online February 2022 · PIA25137 | NASA/JPL-Caltech | 4032 × 3024 | 720 × 540, 1440 × 1080, 2560 × 1920 | [Product record](https://images.nasa.gov/details/PIA25137) |
+| juno-denver | Lockheed Martin Space Systems, Denver · 26 January 2011 · PIA13905 · Juno in environmental testing | NASA/JPL-Caltech/LMSS | 5616 × 3744 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/PIA13905) |
+| io-galileo | Galileo / SSI · released 27 August 1999 · PIA02308 · global true-colour image of Io | NASA/JPL/University of Arizona | 2796 × 2796 | 720 × 720, 1440 × 1440, 2560 × 2560 | [Product record](https://images.nasa.gov/details/PIA02308) |
+| jupiter-north-vortices | Juno / JunoCam · 5 July 2022, perijove 43 · PIA25017 · processed from raw JunoCam data by citizen scientist Brian Swift; the NASA record lists “© CC BY” without a licence version | Image data NASA/JPL-Caltech/SwRI/MSSS · processing Brian Swift, CC BY | 2077 × 3568 | 720 × 1237, 1440 × 2474, 2077 × 3568 | [Product record](https://images.nasa.gov/details/PIA25017) |
+| jupiter-north-polar-map | Cassini / ISS narrow-angle camera · 11–12 December 2000 flyby images · north polar projection · PIA07783 | NASA/JPL/Space Science Institute | 2231 × 2266 | 720 × 731, 1440 × 1463, 2231 × 2266 | [Product record](https://images.nasa.gov/details/PIA07783) |
+
 ## Moon investigations
 
 ### South polar comparison
