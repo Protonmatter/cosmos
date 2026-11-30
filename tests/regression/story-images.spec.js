@@ -77,3 +77,20 @@ test('a story whose reader script fails to load still shows every chapter @REQ S
   await expect(page.locator('.scene:visible')).toHaveCount(8);
   await expect(page.locator('html')).not.toHaveClass(/reading/);
 });
+
+test('Saturn readers can locate Enceladus on the mobile photograph @REQ STORY-003', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/stories/saturn.html#another-moon-supplies-a-ring');
+  const chapter = page.locator('.scene:visible');
+  const plate = chapter.locator('.plate');
+  const key = chapter.getByText('Locate Enceladus', { exact: true });
+  const markerDisplay = () => plate.evaluate(el => getComputedStyle(el, '::before').display);
+
+  expect(await markerDisplay()).toBe('none');
+  await key.focus();
+  await page.keyboard.press('Enter');
+  await expect(chapter.getByText('The circle marks', { exact: false })).toBeVisible();
+  expect(await markerDisplay()).toBe('block');
+  await page.keyboard.press('Space');
+  expect(await markerDisplay()).toBe('none');
+});

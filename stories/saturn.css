@@ -1,0 +1,50 @@
+/* Keep the locator in the photograph's coordinate system at every display size. */
+.enceladus .plate {
+  width: fit-content;
+  justify-self: end;
+}
+.enceladus .plate::before {
+  content: "";
+  position: absolute;
+  /* PIA17172, cropped to x=1000..8000: the moon is at (139, 746) in the 2560 x 1280 export. */
+  left: 5.45%;
+  top: 58.28%;
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffe6a8;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #111;
+  pointer-events: none;
+  z-index: 1;
+  display: none;
+}
+.enceladus:has(> details[open]) .plate::before { display: block; }
+.enceladus-key {
+  width: min(100%, 34rem);
+  margin-right: var(--pad);
+  text-align: right;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.enceladus-key summary {
+  width: fit-content;
+  margin-left: auto;
+  padding-block: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--gold);
+}
+@media (max-width: 820px), (orientation: portrait) and (max-width: 1100px) {
+  .enceladus .plate { justify-self: center; }
+  .enceladus-key { width: auto; margin-inline: var(--pad); text-align: left; }
+  .enceladus-key summary { margin-left: 0; }
+}
+@media print {
+  .world .disc.wide { --w: 4cm; width: var(--w); }
+  .scene:has(> .evidence) .plate img { height: 5cm; }
+  .scene > .evidence svg { max-height: 3.4cm; }
+  .scene > .evidence dl > div { padding-block: 5px; }
+  .enceladus-key { display: none; }
+  .enceladus .plate::before { display: block; }
+}
