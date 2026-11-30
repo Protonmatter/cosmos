@@ -4,11 +4,11 @@ test('printing waits for unvisited plates and native print has a photo while the
   await page.goto('/stories/saturn.html');
   const photos = page.locator('.scene .plate img');
   await photos.first().evaluate(img => img.decode());
-  const unvisited = photos.nth(1);
+  const unvisited = page.locator('.scene .plate img[src*="daphnis-keeler-waves"]');
   await expect(unvisited).toHaveAttribute('loading', 'lazy');
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route('**/daphnis-*.webp', async route => {
+  await page.route('**/daphnis-keeler-waves-*.webp', async route => {
     await gate;
     await route.continue();
   });
@@ -18,7 +18,7 @@ test('printing waits for unvisited plates and native print has a photo while the
         .map(img => img.complete && img.naturalWidth > 0);
     };
   });
-  const request = page.waitForRequest('**/daphnis-*.webp');
+  const request = page.waitForRequest('**/daphnis-keeler-waves-*.webp');
   try {
     await page.getByRole('button', { name: 'Print story' }).click();
     await request;
@@ -34,7 +34,7 @@ test('printing waits for unvisited plates and native print has a photo while the
   } finally {
     release();
   }
-  await expect.poll(() => page.evaluate(() => window.printedPhotos)).toEqual([true, true, true, true]);
+  await expect.poll(() => page.evaluate(() => window.printedPhotos)).toEqual(Array(8).fill(true));
   await expect(page.locator('.scene:visible')).toHaveCount(1);
 });
 
@@ -76,4 +76,21 @@ test('a story whose reader script fails to load still shows every chapter @REQ S
   await page.goto('/stories/mars.html');
   await expect(page.locator('.scene:visible')).toHaveCount(8);
   await expect(page.locator('html')).not.toHaveClass(/reading/);
+});
+
+test('Saturn readers can locate Enceladus on the mobile photograph @REQ STORY-003', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/stories/saturn.html#another-moon-supplies-a-ring');
+  const chapter = page.locator('.scene:visible');
+  const plate = chapter.locator('.plate');
+  const key = chapter.getByText('Locate Enceladus', { exact: true });
+  const markerDisplay = () => plate.evaluate(el => getComputedStyle(el, '::before').display);
+
+  expect(await markerDisplay()).toBe('none');
+  await key.focus();
+  await page.keyboard.press('Enter');
+  await expect(chapter.getByText('The circle marks', { exact: false })).toBeVisible();
+  expect(await markerDisplay()).toBe('block');
+  await page.keyboard.press('Space');
+  expect(await markerDisplay()).toBe('none');
 });
