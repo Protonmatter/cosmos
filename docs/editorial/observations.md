@@ -123,6 +123,20 @@ Every chapter of the Moon story now has its own photograph. Four were taken by t
 | earthset-artemis | Artemis II crew · 6 April 2026, 6:41 p.m. EDT · art002e009288 · through an Orion window | NASA | 5568 × 3712 | 720 × 480, 1440 × 960, 2560 × 1707 | [Product record](https://images.nasa.gov/details/art002e009288) |
 | apollo17-drive-tube | Johnson Space Center · 5 November 2019 · jsc2019e063585 · photograph by James Blair · cropped to 4632 × 2581 to remove the bright bench at the bottom (STORY-007) | NASA | 4632 × 3309 | 720 × 401, 1440 × 802, 2560 × 1426 | [Product record](https://images.nasa.gov/details/jsc2019e063585) |
 
+## Mars story photographs
+
+Every chapter of the Mars story now has its own photograph. *A hill that once belonged to a river* keeps `kodiak`; *Read the hill again*, which repeated it, now shows Jezero from orbit.
+
+| Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
+| --- | --- | --- | --- | --- | --- |
+| jezero-enchanted-lake | Perseverance / Hazcam · 30 April 2022 (sol 424) · PIA25325 · the “Enchanted Lake” outcrop near the base of Jezero’s delta | NASA/JPL-Caltech | 5120 × 2880 | 720 × 405, 1440 × 810, 2560 × 1440 | [Product record](https://images.nasa.gov/details/PIA25325) |
+| valles-marineris-viking | Viking orbiters · colour composite of medium-resolution black-and-white and low-resolution colour images, Mercator projection · PIA00422 · cropped to 6392 × 3196 (x 600–6991) to keep the western and central canyons; a 2:1 frame keeps the edge fade wide enough on phones (STORY-007) | NASA/JPL/USGS | 9002 × 3196 | 720 × 360, 1440 × 720, 2560 × 1280 | [Product record](https://images.nasa.gov/details/PIA00422) |
+| mont-mercou-clouds | Curiosity / Mastcam · 19 March 2021 (sol 3063) · PIA24622 · 21 images stitched and colour-corrected to appear as the eye would see them | NASA/JPL-Caltech/MSSS | 7000 × 3000 | 720 × 309, 1440 × 617, 2560 × 1097 | [Product record](https://images.nasa.gov/details/PIA24622) |
+| maven-uv-escape | MAVEN / Imaging Ultraviolet Spectrograph · released 14 October 2014 · PIA18613 · atomic carbon, oxygen and hydrogen, axes in Mars radii | NASA/University of Colorado | 5170 × 2045 | 720 × 285, 1440 × 570, 2560 × 1013 | [Product record](https://images.nasa.gov/details/PIA18613) |
+| arcadia-ice-crater | Mars Reconnaissance Orbiter / HiRISE · released 26 March 2024 · PIA26321 · 13 m crater in Arcadia Planitia with exposed ice | NASA/JPL-Caltech/University of Arizona | 2880 × 1800 | 720 × 450, 1440 × 900, 2560 × 1600 | [Product record](https://images.nasa.gov/details/PIA26321) |
+| cheyava-falls-selfie | Perseverance / WATSON · 23 July 2024 (sol 1218) · PIA26344 · rover selfie with “Cheyava Falls” | NASA/JPL-Caltech/MSSS | 10502 × 7458 | 720 × 511, 1440 × 1023, 2560 × 1818 | [Product record](https://images.nasa.gov/details/PIA26344) |
+| jezero-delta-hrsc | Mars Express / High Resolution Stereo Camera · released 21 September 2020 · PIA24096 · Jezero crater and its delta | ESA/DLR/FU Berlin | 4096 × 3879 | 720 × 682, 1440 × 1364, 2560 × 2424 | [Product record](https://images.nasa.gov/details/PIA24096) |
+
 ## Moon investigations
 
 ### South polar comparison
