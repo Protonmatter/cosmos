@@ -1,0 +1,8 @@
+/* Print only: keep each chapter's photograph, explanation and diagram on one page. */
+@media print {
+  .scene.opening .world .disc { width: 4cm; }
+  .scene.opening .plate img { height: 6cm; }
+  .scene:has(> .evidence) .plate img { height: 5cm; }
+  .scene > .evidence svg { max-height: 3.4cm; }
+  .scene > .evidence dl > div { padding-block: 5px; }
+}
