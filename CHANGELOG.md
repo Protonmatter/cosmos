@@ -6,6 +6,7 @@ and image swaps are left to the commit history.
 
 ## 2026-11-30
 
+- Every chapter of the Neptune story has its own photograph, at least 2,000 pixels on its long side: Voyager 2 on approach, Hubble’s clouds from 1994 to 2020 and its shrinking dark spot, Webb’s wide infrared field, Voyager 2 before launch, Hubble’s decade of outer-planet views, Triton’s colour mosaic and a Voyager montage of Neptune from Triton. A print-only stylesheet keeps each chapter on one page.
 - Every chapter of the Uranus story has its own photograph, at least 2,000 pixels on its long side: Voyager 2’s true- and false-colour pair and enhanced haze view, Voyager 2 before launch, Webb’s infrared view, Hubble’s 2022 aurorae, a SOHO prominence, Hubble’s 1998 rings and moons, and Hubble’s 2014 and 2022 views side by side.
 - Every chapter of the Saturn story has its own photograph, at least 2,000 pixels on its long side: Cassini’s 2004 portrait, 2009 equinox view and last full mosaic, Voyager 2’s C-ring ringlets, Daphnis raising waves in the Keeler Gap, Daphnis beside Atlas and Pan, the E ring backlit around Enceladus, and an ultraviolet scan of ring composition.
 
