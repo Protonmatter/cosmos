@@ -153,3 +153,26 @@ test.describe('photographic evidence without script', () => {
     await expect(scene.getByRole('link', { name: /Basin context/ })).toBeVisible();
   });
 });
+
+// Codex review on #40: the inspector's focus trap must include the cloned disclosure.
+test('the rim evidence disclosure is a focus stop inside the inspector @REQ STORY-014', async ({ page }) => {
+  await page.goto(chapter);
+  await page.locator('#counting-scars .plate').press('Enter');
+  const dialog = page.locator('dialog');
+  await expect(dialog).toBeVisible();
+  const summary = dialog.locator('.rim-reading summary');
+  await expect(summary).toHaveCount(1);
+  const reached = [];
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    reached.push(await page.evaluate(() => {
+      const el = document.activeElement;
+      return { inDialog: !!el.closest('dialog'), summary: el.matches('dialog .rim-reading summary') };
+    }));
+  }
+  expect(reached.every(stop => stop.inDialog)).toBe(true);
+  expect(reached.some(stop => stop.summary)).toBe(true);
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(dialog.locator('.rim-reading p')).toBeVisible();
+});
