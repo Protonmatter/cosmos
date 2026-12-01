@@ -89,7 +89,7 @@ Nobody photographed these epochs, so their photographs show present-day places w
 ## Approaches considered
 
 - **A. One large PR** with everything. Rejected: a single review for twenty chapters, twelve new photographs, navigation and eight diagrams; a problem in one part holds up the rest.
-- **B. Staged (chosen).** Stage 1: the twenty-chapter story with copy, sources, photographs, the Pale Blue Dot ending, navigation that fits sixteen, and a static drawing for each of the eight diagrams so every chapter reads complete. Stage 2: eight small PRs, one per diagram, each turning its static drawing into the interactive figure. The two energy-balance figures (heat balance, ice-albedo) share one module, built with whichever lands first. The live story is never half-built.
+- **B. Staged (chosen).** Stage 1: the twenty-chapter story with copy, sources, photographs, the Pale Blue Dot ending, navigation that fits twenty, and a static drawing for each of the eight diagrams so every chapter reads complete. Stage 2: eight small PRs, one per diagram, each turning its static drawing into the interactive figure. The two energy-balance figures (heat balance, ice-albedo) share one module, built with whichever lands first. The live story is never half-built.
 - **C. Diagrams first.** Rejected: the interactives would have no chapters to live in until the story lands.
 
 ## Navigation for twenty chapters

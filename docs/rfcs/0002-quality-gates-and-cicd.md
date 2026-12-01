@@ -7,7 +7,7 @@ created: 2026-08-18
 updated: 2026-11-30
 supersedes: —
 superseded-by: —
-specs: docs/specs/site.spec.md, docs/specs/landing.spec.md, docs/specs/deck.spec.md, docs/specs/explorer.spec.md, docs/specs/poster.spec.md, docs/specs/journeys.spec.md, docs/specs/visual.spec.md
+specs: docs/specs/site.spec.md, docs/specs/landing.spec.md, docs/specs/deck.spec.md, docs/specs/explorer.spec.md, docs/specs/journeys.spec.md, docs/specs/visual.spec.md
 ---
 
 # RFC 0002 — Quality gates, test taxonomy, and the deployment pipeline
