@@ -1,10 +1,10 @@
 ---
 rfc: 0012
 title: Interactive evidence at the foot of world-story chapters
-status: Accepted
+status: Implemented
 author: Codex
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 supersedes: "-"
 superseded-by: "-"
 specs: docs/specs/stories.spec.md, docs/specs/moon-investigations.spec.md
@@ -15,6 +15,8 @@ specs: docs/specs/stories.spec.md, docs/specs/moon-investigations.spec.md
 ## Summary
 
 Every chapter about the Sun, Mercury and Venus ends with a diagram that lets a reader investigate the chapter's central question. Each existing Earth evidence diagram also becomes interactive. The Moon story adds investigations of synchronous rotation, sunlight around Shackleton and the interior of an Apollo 17 sample. Chapter photographs, image credits and the image inspector retain their place in the story.
+
+The [chapter diagram tests](../../tests/functional/chapter-diagrams.spec.js) cover all eight chapters in each of the Sun, Mercury and Venus stories and all twelve Earth evidence figures. The [Moon investigations](../specs/moon-investigations.spec.md) have separate coverage for the orbit model, polar comparison and CT scan.
 
 ## Motivation
 

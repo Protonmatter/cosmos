@@ -1,17 +1,19 @@
 ---
 rfc: 0011
 title: Earth in twenty chapters
-status: Draft
+status: Implemented
 author: Cosmos contributors
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 supersedes: none (extends RFC 0010 for the Earth story only)
-specs: stories.spec.md
+specs: docs/specs/stories.spec.md
 ---
 
 # Earth in twenty chapters
 
 The Earth story grows from eight chapters to twenty and becomes one immersive, cohesive account of the planet: what it looks like from outside, how its air and water move, what the ground and the interior are doing, what the planet was like in earlier epochs under conditions very different from today's, and how life and people change it. It ends on Voyager 1's Pale Blue Dot, to leave the reader with how small and fragile the whole of it is against the size of everything else. Eight chapters carry interactive diagrams that let the reader work a phenomenon out rather than read about it: four for today's planet and one for each deep-time epoch.
+
+> Both stages shipped. The [Earth reader](../../stories/earth.html) contains all twenty chapters and the eight quantitative figures proposed here. [RFC 0012](0012-chapter-diagrams.md) also made the four existing comparisons interactive. The [observation ledger](../editorial/observations.md#earth-in-twenty-chapters) records the final image choices. The chapter table and rollout below preserve the original proposal.
 
 ## Goals
 
@@ -87,7 +89,7 @@ Nobody photographed these epochs, so their photographs show present-day places w
 ## Approaches considered
 
 - **A. One large PR** with everything. Rejected: a single review for twenty chapters, twelve new photographs, navigation and eight diagrams; a problem in one part holds up the rest.
-- **B. Staged (chosen).** Stage 1: the twenty-chapter story with copy, sources, photographs, the Pale Blue Dot ending, navigation that fits sixteen, and a static drawing for each of the eight diagrams so every chapter reads complete. Stage 2: eight small PRs, one per diagram, each turning its static drawing into the interactive figure. The two energy-balance figures (heat balance, ice-albedo) share one module, built with whichever lands first. The live story is never half-built.
+- **B. Staged (chosen).** Stage 1: the twenty-chapter story with copy, sources, photographs, the Pale Blue Dot ending, navigation that fits twenty, and a static drawing for each of the eight diagrams so every chapter reads complete. Stage 2: eight small PRs, one per diagram, each turning its static drawing into the interactive figure. The two energy-balance figures (heat balance, ice-albedo) share one module, built with whichever lands first. The live story is never half-built.
 - **C. Diagrams first.** Rejected: the interactives would have no chapters to live in until the story lands.
 
 ## Navigation for twenty chapters

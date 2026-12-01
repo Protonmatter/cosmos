@@ -10,29 +10,28 @@ development tooling — it tests the site, it does not build it.
 ```bash
 git clone https://github.com/Protonmatter/cosmos.git
 cd cosmos
-npm install
+npm ci
+npx playwright install chromium
 npm run serve     # http://localhost:8000
 ```
 
-You can also just open `index.html` in a browser. Both work.
+The development tools require Node.js 20 or newer. CI uses Node.js 22. You can open `index.html` directly for reading. Use the local server when testing interactive story diagrams that load JavaScript modules.
 
-> **On Windows**, clone *after* `.gitattributes` exists (it does, on `main`). The
-> vendored React bundles are loaded with a Subresource Integrity digest, and a
-> checkout that rewrites LF to CRLF changes their bytes, fails the integrity check,
-> and renders every deck completely blank with no obvious cause. `npm run
-> test:validation` detects this in about a second if it ever happens to you.
+> **On Windows**, preserve the line endings specified by `.gitattributes`. A CRLF rewrite changes the vendored React bundles’ integrity digests and can leave a deck blank. Run `npm run test:validation` to check the vendored bytes.
 
 ## Running the tests
 
 ```bash
-npm test                 # everything the pull-request gate runs
+npm test                 # validation, traceability, functional, e2e and regression
 npm run test:validation  # static checks, ~1s, no browser
 npm run test:trace       # requirement ↔ test traceability
 npm run test:functional  # per-page behaviour
 npm run test:e2e         # journeys across pages
 npm run test:regression  # invariants and past defects
-npm run test:visual      # screenshots; Linux only, see docs/specs/visual.spec.md
+npm run test:visual      # separate Linux screenshot job in CI
 ```
+
+The [visual specification](docs/specs/visual.spec.md#baseline-management) records whether the screenshot job has baselines to compare.
 
 To run only the tests covering one requirement:
 
@@ -77,6 +76,12 @@ The landing page's row of worlds is drawn from those files too. If you replace a
 planet's photograph, measure the new one, update its line in
 `tools/world-portraits.py`, and run it: it rewrites `site/worlds/` and prints the
 size and the edge of each portrait, which `--check` repeats without redrawing.
+
+## Updating a world-story photograph
+
+Update the chapter’s local WebP derivatives, full-size link, dimensions, alt text, caption and product credit together. Record the source, treatment and derivative sizes in the [observation ledger](docs/editorial/observations.md). Each chapter needs its own image at least 2,000 pixels on the long side.
+
+Run `python tools/story-print-previews.py` with Pillow installed and commit the changed stylesheet under `stories/print/`. Check the chapter link in the reader, open the image inspector and try both **Print story** and the browser’s print command. The [verification notes](docs/editorial/verification.md) describe the two print paths.
 
 ## Adding or changing a slide
 

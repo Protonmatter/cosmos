@@ -18,11 +18,7 @@ Visual comparison is also the least stable technique in the suite, so it is scop
 deliberately: four representative views rather than every page, and one pinned
 renderer rather than whatever the contributor happens to run.
 
-Every requirement here is SHOULD. A visual difference is evidence that something
-changed, not proof that something broke — the intended response is a human looking
-at the diff, not an automatic merge block. Treating "it looks different" as a build
-failure trains people to update baselines without reading them, which costs the
-technique the only value it has.
+Each visual requirement is SHOULD. When a comparison runs, a mismatch fails the visual job and CI uploads the diff for review. An intentional change goes through baseline review.
 
 ## Requirements
 
@@ -35,15 +31,11 @@ technique the only value it has.
 
 ## Baseline management
 
-Baselines live beside the test in `tests/visual/appearance.spec.js-snapshots/` and
-are captured on `ubuntu-24.04` with fonts stubbed (see `tests/support/fixtures.js`),
-so the comparison is unaffected by Google Fonts shipping a revision.
+The [screenshot tests](../../tests/visual/appearance.spec.js) look in `tests/visual/appearance.spec.js-snapshots/`. The repository currently has no baselines, so all four tests skip. The same guard applies to `--update-snapshots`, which prevents the workflow from creating the first set. A successful visual job can therefore contain zero image comparisons.
 
 Because fonts are stubbed, the baselines show fallback typography rather than
 Cormorant Garamond and Lora. That is intentional: the purpose is to detect *change*,
 and a baseline that depends on a third-party font file is a baseline that changes
 for reasons unrelated to this repository.
 
-To refresh them, run the **Update visual baselines** workflow. It regenerates the
-images on the runner and opens a pull request containing them, so the change is
-reviewed as a set of before-and-after pictures.
+Once the first baselines are in place, the [Update visual baselines workflow](../../.github/workflows/visual-baselines.yml) refreshes them on `ubuntu-24.04` and opens a pull request for review.

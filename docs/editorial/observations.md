@@ -1,6 +1,6 @@
 # Observation ledger
 
-The eleven new products are distributed as local WebP derivatives. They preserve the complete frame and the colour treatment in the downloaded publication file. Widths are capped at the smaller of 2560 pixels and the input width. A supplied web rendition can be smaller than the archival observation. No observed detail has been synthesized. Legacy products retain the repository’s existing derivatives.
+The world-by-world sections record the photographs used in today’s 92 chapters. The table below preserves the original rollout inventory, including products later replaced. Its eleven new products were distributed as local WebP derivatives. They preserve the complete frame and the colour treatment in the downloaded publication file. Widths are capped at the smaller of 2560 pixels and the input width. A supplied web rendition can be smaller than the archival observation. No observed detail has been synthesized. Legacy products retain the repository’s existing derivatives.
 
 | Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ Every chapter of the Venus story has its own photograph (`STORY-009`). Chapters 
 
 ## Earth story photographs
 
-Every chapter of the Earth story has its own photograph (`STORY-009`). The Blue Marble 2012 composite that chapters 1 and 8 shared is also the Earth portrait (dHash distance 16), so both chapters change: chapter 1 shows a single DSCOVR EPIC view of the same Pacific side of the planet, which the copy's "satellite composite" sentence now contrasts with the portrait above it, and chapter 8 shows Apollo 17's whole-Earth photograph. Chapter 7's Venus globe moves from the 180° hemisphere, which is the Venus portrait, to the 0° hemisphere.
+The eight products below were introduced for the original Earth story. In the twenty-chapter edition, the DSCOVR Pacific view opens chapter 1, Apollo 17’s whole Earth illustrates *Ice that keeps records* (chapter 11), and Magellan’s 0° Venus globe appears in *The neighbouring experiment* (chapter 19). See [Earth in twenty chapters](#earth-in-twenty-chapters) for the twelve additional products.
 
 | Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
 | --- | --- | --- | --- | --- | --- |
@@ -188,7 +188,7 @@ Every chapter of the Neptune story now has its own photograph. Before this chang
 | Key | Acquisition and treatment | Credit | Published input dimensions | Committed web dimensions | Source |
 | --- | --- | --- | --- | --- | --- |
 | neptune-triton-approach | Voyager 2 · 3 July 1989 · Neptune with Triton at lower right · PIA01491 | NASA/JPL | 2073 × 2678 | 720 × 930, 1440 × 1860, 2073 × 2678 | [Product record](https://images.nasa.gov/details/PIA01491) |
-| neptune-clouds-1994-2020 | Hubble / WFPC2 and WFC3 · eight views from 1994 to 2020 · released 17 August 2023 | NASA, ESA, Erandi Chavez (UC Berkeley), Imke de Pater (UC Berkeley) | 2000 × 1082 | 720 × 390, 1440 × 779, 2000 × 1082 | [Product record](https://science.nasa.gov/asset/hubble/neptune-cloud-cover-over-three-decades/) |
+| neptune-clouds-1994-2020 | Hubble / WFPC2 and WFC3 · eight monochrome views from 1994 to 2020, each assigned a blue hue · released 17 August 2023 | NASA, ESA, Erandi Chavez (UC Berkeley), Imke de Pater (UC Berkeley) | 2000 × 1082 | 720 × 390, 1440 × 779, 2000 × 1082 | [Product record](https://science.nasa.gov/asset/hubble/neptune-cloud-cover-over-three-decades/) |
 | neptune-shrinking-dark-spot | Hubble / WFC3 · 18 September 2015, 16 May and 3 October 2016, 6 October 2017 · released 15 February 2018 | NASA, ESA, M. H. Wong and A. I. Hsu (UC Berkeley) | 3000 × 1500 | 720 × 360, 1440 × 720, 2560 × 1280 | [Product record](https://science.nasa.gov/asset/hubble/neptunes-mysterious-shrinking-storm/) |
 | neptune-webb-wide-field | Webb / NIRCam · 12 July 2022 · F140M, F210M, F300M, F460M wide field | NASA, ESA, CSA, STScI; image processing by Joseph DePasquale (STScI) and Naomi Rowe-Gurney (NASA-GSFC) | 4253 × 4134 | 720 × 700, 1440 × 1400, 2560 × 2488 | [Product record](https://science.nasa.gov/asset/webb/neptune-wide-field-nircam/) |
 | voyager2-bus-1977 | Archival photograph · 24 February 1977 · engineers at JPL working on the Voyager 2 bus · PIA21478 | NASA/JPL-Caltech | 3053 × 2419 | 720 × 570, 1440 × 1141, 2560 × 2028 | [Product record](https://images.nasa.gov/details/PIA21478) |
@@ -219,4 +219,4 @@ NASA-hosted products may carry partner or third-party rights. Follow each linked
 
 JunoCam comparison entries [16968](https://www.missionjuno.swri.edu/junocam/processing?id=16968) and [16969](https://www.missionjuno.swri.edu/junocam/processing?id=16969) carry Björn Jónsson’s copyright and NC/SA notation. No licence version or institutional exhibition clearance is inferred. Other community products retain their own entries in the repository image index.
 
-The ten explanatory diagrams are original Cosmos schematics. Distances, sizes and timelines are simplified for the stated mechanism. Each diagram is accompanied by a text equivalent and chapter sources.
+Cosmos schematics accompany the chapter evidence and state where distances, sizes or timelines are simplified. The Moon polar comparison and core investigation also use source imagery credited in the [Moon investigations](#moon-investigations) section.

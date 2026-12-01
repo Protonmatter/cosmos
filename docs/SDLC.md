@@ -80,13 +80,14 @@ Two rules that keep the suite trustworthy:
 ## 5. Build it
 
 ```bash
-npm install
+npm ci
+npx playwright install chromium
 npm run serve      # http://localhost:8000
 npm test           # validation + traceability + functional + e2e + regression
 ```
 
 Nothing here ships to the site. The pages remain standalone HTML that open from
-the filesystem; `node_modules/` is never served, referenced, or deployed.
+the filesystem; the published pages do not depend on `node_modules/`.
 
 ## 6. Open the pull request
 
@@ -94,18 +95,14 @@ The template asks which requirements the change touches and which tests cover
 them. Fill it in — reviewers use it to check the specification and the tests moved
 together.
 
-CI runs validation, traceability, functional, end-to-end, regression, and visual
-comparison. All must pass.
+CI runs validation and traceability before starting the functional, end-to-end and regression tests. A separate Linux job runs the four screenshot tests. The [visual specification](specs/visual.spec.md#baseline-management) explains when they compare images and when they skip.
 
 ## 7. Merge, and it deploys
 
 A push to `main` runs the same gate again and, if green, publishes to
 `https://protonmatter.github.io/cosmos/`.
 
-**If a deploy goes wrong:** `git revert <sha> && git push`. The workflow always
-publishes the current tree, so a revert fully restores the previous site in about
-thirty seconds. For an emergency, the deploy workflow also accepts a manual
-dispatch.
+To roll back a deployment, revert the faulty change on a branch and merge the revert into `main`. Pages publishes the reverted tree after the quality gate and packaging jobs finish. The [deployment workflow](../.github/workflows/pages.yml) also supports manual dispatch.
 
 ## Conventions
 
