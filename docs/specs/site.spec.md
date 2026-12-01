@@ -29,7 +29,7 @@ substitute for the compiler this project does not have.
 A **page** is any `.html` file at the repository root. At the time of writing:
 `index.html`, `beta.html`, `pocket-planetarium.html`, `solar-system.dc.html`,
 `the-moons.dc.html`, `junocam-deck.dc.html`, `junocam-explorer.dc.html`, and
-`junocam-poster.dc.html`.
+`junocam-poster.dc.html`. The ten reader pages under `stories/` are covered by the [world-story specification](stories.spec.md).
 
 A **local reference** is the value of an `href`, `src`, or CSS `url()` that is not
 an absolute URL, a fragment, a `data:` URI, or a `mailto:` link.
@@ -97,15 +97,9 @@ prose there would produce worse output for a screen reader, not better.
 | `SITE-005` | MUST | `textures/moon.jpg` and `textures/saturn_ring.png` are present, and the README attributes them to Solar System Scope under CC BY 4.0 |
 | `SITE-014` | MUST | No development-only artefact (`node_modules/`, `test-results/`, `playwright-report/`) is tracked in version control |
 
-`.nojekyll` matters more than its size suggests: without it, GitHub Pages runs the
-tree through Jekyll, which strips directories whose names begin with an underscore.
-The Pocket Planetarium's design-system bundle lives in
-`beta/pocket-planetarium/_ds/`, so removing that file would silently break the beta
-in production while leaving every local check green.
+The [Pages workflow](../../.github/workflows/pages.yml) uploads the checked-out tree as a static artifact. It explicitly includes hidden files to preserve `.nojekyll`. The Pocket Planetarium’s exported design system lives under `beta/pocket-planetarium/_ds/`.
 
-`SITE-005` protects a licensing obligation rather than a technical one. The two
-textures are the only assets in the repository that are not public domain; they are
-used under CC BY 4.0, which requires attribution to be preserved.
+`SITE-005` checks the presence and attribution of the two Solar System Scope textures. For story photographs, processed JunoCam images and the Apollo 17 scan, check the product credit and any stated reuse terms. See the [image credits](../../README.md#image-credits) and the [observation ledger](../editorial/observations.md#reuse-and-review).
 
 `SITE-016` exists because of a failure that is invisible until it is catastrophic.
 `support.js` loads the vendored bundles with an SRI digest, and SRI hashes exact

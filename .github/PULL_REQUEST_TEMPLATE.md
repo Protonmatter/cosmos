@@ -42,6 +42,6 @@ routine.
 ## Visual impact
 
 <!--
-Does this change how anything looks? If so, say which pages. Baselines are
-refreshed with the "Update visual baselines" workflow, not by hand.
+For visual changes, name the pages and viewports checked. If screenshot comparisons
+skipped, record that here. See docs/specs/visual.spec.md for baseline status.
 -->

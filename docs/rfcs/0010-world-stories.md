@@ -1,17 +1,17 @@
 ---
 rfc: 0010
 title: Ten illustrated world stories
-status: Draft
+status: Implemented
 author: Cosmos contributors
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 supersedes: LAND-010 and LAND-011 from RFC 0009
-specs: landing.spec.md, stories.spec.md
+specs: docs/specs/landing.spec.md, docs/specs/stories.spec.md
 ---
 
 # Ten illustrated world stories
 
-> The Earth story is extended to twenty chapters by [RFC 0011](0011-earth-in-twenty-chapters.md).
+> The original rollout had eight chapters per world. [RFC 0011](0011-earth-in-twenty-chapters.md) expanded Earth to twenty. All 92 chapters now meet the [chapter photograph requirement](../specs/stories.spec.md).
 
 A reader choosing Mercury now opens *Firelight and Permanent Shadow*. Eight chapters follow the polar-ice question from sunlight geometry to Arecibo radar and MESSENGER neutron measurements. The same navigation serves ten individually authored investigations. The Sun and Moon each have a place alongside the eight planets.
 
@@ -61,7 +61,7 @@ The Artemis II photograph of Vavilov gives readers a way to determine the order 
 
 ## A diagram the reader can move
 
-Chapter 3 of the Mercury story draws a cold trap. A latitude control lets the reader move the crater toward the pole and redraws the Sun, its rays, the shadow and a one-sentence readout (`STORY-010`). The drawing is a model, and the figure says so: a round bowl one fifth as deep as it is wide, on flat ground, with the Sun as a point and Mercury's 0.034° tilt taken as zero. With no tilt the Sun is highest at local noon, at 90° minus the latitude, and lower at every other hour; the bowl is round, so the Sun's direction does not change its profile. Whatever is dark at noon is therefore dark all day, which is the claim the readout makes. The geometry lives in `stories/cold-trap.js`, which only the Mercury story loads, and is unit-tested in `tests/validation/cold-trap.test.js`. The page ships the figure drawn for 85° north, so without scripting the reader sees the same drawing and sentence and no control.
+Chapter 3 of the Mercury story draws a cold trap. A latitude control lets the reader move the crater toward the pole and redraws the Sun, its rays, the shadow and a one-sentence readout (`STORY-010`). The drawing is a model, and the figure says so: a round bowl one fifth as deep as it is wide, on flat ground, with the Sun as a point and Mercury's 0.034° tilt taken as zero. At local noon the Sun stands 90° minus the latitude above the horizon. The percentage refers to the width in shadow along the noon cross-section. The shadow rotates as the Sun changes direction. Only at the bowl’s centre is the rim equally high in every direction, so if the noon Sun misses the centre, it stays dark throughout the day. The geometry lives in `stories/cold-trap.js`, which only the Mercury story loads, and is unit-tested in `tests/validation/cold-trap.test.js`. The page ships the figure drawn for 85° north, so without scripting the reader sees the same drawing and sentence and no control.
 
 ## Review
 

@@ -4,13 +4,15 @@ title: The landing page
 status: Accepted
 author: Protonmatter
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-30
 supersedes: none
-superseded-by: none
+superseded-by: RFC 0010 (LAND-010 and LAND-011 only)
 specs: docs/specs/landing.spec.md, docs/specs/journeys.spec.md
 ---
 
 # RFC 0009: The landing page
+
+> [RFC 0010](0010-world-stories.md) changed the portrait and named links to open each world’s own story. The [landing specification](../specs/landing.spec.md#landing-page) records the current navigation requirements.
 
 ## Summary
 

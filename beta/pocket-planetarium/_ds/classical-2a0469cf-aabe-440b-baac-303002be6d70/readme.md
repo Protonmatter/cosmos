@@ -5,9 +5,8 @@ Classical is an editorial, book-like system on a soft near-white ground: Cormora
 ## How to use this
 
 - Link the one stylesheet from every page — `<link rel="stylesheet" href="styles.css">` (adjust the relative path) — and take every color, font, spacing, radius and shadow from its variables (`var(--color-*)`, `var(--font-*)`, `var(--space-*)`, `var(--radius-*)`, `var(--shadow-*)`). Never hard-code a hex, a font name or a px value the tokens already carry.
-- Build with the classes below rather than inventing parallel ones; the component pages are plain HTML, so view source and copy the markup.
-- `templates/` holds starting points a consuming project can copy whole.
-- The whole system was derived from `theme.json`. To change the look, edit the tokens at the top of `styles.css` — every page, the thumbnail and this guide read from them — and keep `theme.json` and the written guidance in step so they don't drift from what the CSS actually does.
+- Use the component classes below. The example names in the table identify cards in the [design manifest](_ds_manifest.json).
+- The beta takes its tokens and component rules from [styles.css](styles.css). The manifest records the originating design system.
 
 ## Direction
 
@@ -31,7 +30,7 @@ Interactive states are themed, never browser defaults: give every interactive el
 
 ## Components
 
-| Class | What it is | Shown in |
+| Class | What it is | Card in the source design |
 | --- | --- | --- |
 | `.btn` with `.btn-primary`, `.btn-secondary`, `.btn-ghost`, `.btn-icon`, `.btn-block` | Actions — the primary is an accent outline, never a fill | components/buttons.html |
 | `.tag` with `.tag-accent`, `.tag-accent-2`, `.tag-neutral`, `.tag-outline` | Small labels tinted from the ramps (mono palette: accent-2 reads the same as accent) | components/buttons.html |
@@ -59,23 +58,9 @@ States are built in: hovers and pressed states come from the accent ramp, keyboa
 - Do not tighten the leading or crowd the margins.
 - Do not swap in a sans-serif for emphasis; weight and italics do that job.
 
-## Files
+## Files in the Cosmos export
 
-- `styles.css` — the only stylesheet: the token sheet (`:root` variables, ramps, base type) plus the component layer. Link it from every page.
-- `readme.md` — this guide.
-- `theme.json` — the parameters these files were derived from (a machine-readable record of the theme).
-- `thumbnail.html` — the project cover (brand mark + swatches).
-- `foundations/type.html` — the type scale and the heading/body pairing at real sizes.
-- `foundations/color.html` — color roles and the 100-900 tonal ramps, with usage notes.
-- `foundations/layout.html` — the spacing scale, the grid and how edges are drawn.
-- `foundations/icons.html` — the icon set at interface sizes, inline and in buttons.
-- `foundations/image.html` — how photographs and figures are treated.
-- `components/buttons.html` — buttons, icon buttons and tags in every variant and state.
-- `components/forms.html` — text fields, radios and the segmented control on native elements.
-- `components/cards.html` — content cards and the elevation steps.
-- `components/navigation.html` — the header bar pattern.
-- `components/table.html` — a data table with the themed header and row rules.
-- `components/dialog.html` — a modal over its backdrop at the top elevation.
-- `theme.html` — the theme's parameters rendered as a reference sheet.
-- `templates/landing/` — a starter page consuming the system the intended way (`index.html`, its `ds-base.js` loader, and the vendored `image-slot.js` its photograph mounts).
-- `assets/photo.jpg` — the reference photograph the imagery page treats.
+- [styles.css](styles.css) contains the design tokens and component rules.
+- [_ds_manifest.json](_ds_manifest.json) records the original component cards, templates and theme metadata. Their preview pages belong to the originating design project.
+- [_ds_bundle.js](_ds_bundle.js) initializes the design-system namespace.
+- [_adherence.oxlintrc.json](_adherence.oxlintrc.json) carries the exported lint configuration.

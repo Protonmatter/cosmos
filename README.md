@@ -8,7 +8,7 @@ Planetarium. Built as standalone HTML: no build step and nothing to install. Ope
 in a browser, or serve the folder.
 
 [`index.html`](index.html) is the landing page. It opens on the Sun, the planets and the
-Moon in a row of photographs, each a door to its own eight-chapter story, then sets out the three decks
+Moon in a row of photographs, each opening its own story. The page then sets out the three decks
 in the order they are meant to be read, the explorer, and at the end the way on to
 [Sol](https://protonmatter.github.io/sol/).
 
@@ -16,7 +16,9 @@ in the order they are meant to be read, the explorer, and at the end the way on 
 
 ## World stories
 
-Choose a portrait or a name to open the story in one step. Each story has a chapter outline, image records, presentation mode and a printable reading view. Stable chapter links work directly from disk.
+Earth has twenty chapters and the other nine worlds have eight each. All 92 chapters have a distinct photograph at least 2,000 pixels on its long side. Open a photograph to inspect it and read its credit, or use the chapter outline to jump to a scene, present it or print the story.
+
+Each Sun, Mercury and Venus chapter ends with an interactive diagram. Earth has twelve interactive figures, including eight quantitative models or data explorations. On the Moon, readers can trace overlapping crater rims, follow a landmark through an orbit, compare polar illumination and examine an Apollo 17 core scan.
 
 [Sun](stories/sun.html) · [Mercury](stories/mercury.html) · [Venus](stories/venus.html) · [Earth](stories/earth.html) · [Moon](stories/moon.html) · [Mars](stories/mars.html) · [Jupiter](stories/jupiter.html) · [Saturn](stories/saturn.html) · [Uranus](stories/uranus.html) · [Neptune](stories/neptune.html)
 
@@ -35,7 +37,7 @@ See the [editorial decisions](docs/rfcs/0010-world-stories.md) and [observation 
 | [`beta.html`](beta.html) | landing | Preview page for the beta, introducing the Pocket Planetarium |
 | [`pocket-planetarium.html`](pocket-planetarium.html) | beta / iOS | A scroll-driven journey from the Sun out to Neptune, with the moons and the JunoCam gallery below |
 
-The decks are 1920 × 1080 and scale to fit the window. The poster prints at 18 × 24 inches.
+The decks use a 1920 × 1080 stage on wide screens and a single-column layout on upright phones and small tablets. The poster prints at 18 × 24 inches.
 
 The pages are plain HTML that declare their content declaratively; `support.js`,
 `deck-stage.js` and `deck-cinema.js` provide the slide runtime, and `classical.css` the
@@ -67,13 +69,13 @@ prototype, not a release — the decks are unaffected by anything in it.
 
 ## Using them
 
-Open a file directly, or serve the folder:
+Open `index.html` directly to read the stories and follow chapter links. To use every interactive diagram, serve the folder so the browser can load the JavaScript modules. [Browser module loading](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
 
 ```
 python3 -m http.server 8000
 ```
 
-then visit `localhost:8000/` for the landing page (or any file above).
+Then visit `http://localhost:8000/` for the landing page.
 
 Arrow keys or space advance the decks. Print to PDF gives one page per slide.
 
@@ -84,7 +86,8 @@ filesystem. The tooling below tests the site; it does not build it, and nothing 
 installs is served or deployed.
 
 ```bash
-npm install
+npm ci
+npx playwright install chromium
 npm run serve   # http://localhost:8000
 npm test        # validation, traceability, functional, e2e, regression
 ```
@@ -175,8 +178,7 @@ wide. The `images/*.png` files are 960 pixel copies of the same pictures, matchi
 the previews the gallery serves. The Pocket Planetarium shows all thirty of them in
 its gallery, through `beta/pocket-planetarium/cosmos-data.js`.
 
-The Solar System deck shows four bodies from larger originals than the rest of the
-site uses, with credits given by their mission records:
+Four of the Solar System deck’s full-resolution body images are listed below with their mission records.
 
 | Body | Image | Credit |
 | --- | --- | --- |
